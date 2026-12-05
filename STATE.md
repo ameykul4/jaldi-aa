@@ -2,7 +2,7 @@
 
 > This file is the human's proof of truth. It records every locked decision, every on-the-spot change, current status, computed numbers and sources.
 > **Rule:** if this file and any other doc disagree, this file wins. Never delete history — supersede it in the change log.
-> Last updated: 2026-12-06 (Slice 1 complete)
+> Last updated: 2026-12-06 (Slice 2 complete)
 
 ---
 
@@ -12,7 +12,7 @@
 |---|---|---|---|---|
 | 0 | Repo bootstrap & guardrails | ✅ done (local green; CI pending first push) | 2026-12-05 | slice-0 |
 | 1 | Data acquisition & audit | ✅ done (open: FIFA+ URL) | 2026-12-06 | slice-1 |
-| 2 | Canonical schema, normalisation & adapters | ⬜ | | |
+| 2 | Canonical schema, normalisation & adapters | ✅ done | 2026-12-06 | slice-2 |
 | 3 | Features & labels | ⬜ | | |
 | 4 | Models | ⬜ | | |
 | 5 | Signals, triggers & table simulation | ⬜ | | |
@@ -112,6 +112,7 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 | 2026-12-06 | Slice 1 built: StatsBomb downloader+cache, competition/match registries, 2,418 event files, 360+lineups for demo, Cricsheet IPL, audit report. Decisions: train = men's club (comp ids 2,7,9,11,12,16,44,87,1238) seasons from 1999 on; test = WC2022 + Euro2024; the 2 Group E matches are tagged `demo` (still counted in `in_test`); the 9 PL 2016-05-15 matches are tagged `sandbox` and **excluded from training**; women's, national-team (other than test) and pre-1999 seasons excluded. No VAR/review events exist, so the VAR trigger is dropped. Cricket match = 1359544. | Slice 1 | Assistant | pipeline/jaldi/ingest/*, pipeline/data/*.csv, pipeline/reports/01_data_audit.md |
 | 2026-12-06 | **No scope cuts.** Quoted: "then dont cut any scope bro" and "dont cancel things bro execute evrythng". The cut order in PLAN.md is a fallback only; all slices 0–17 incl. 3D TV, cricket lite, 9-game sandbox, voice, learning loop are to be built. | Human | Human | STATE |
 | 2026-12-06 | Costa Rica v Germany YouTube link `mpVGFAbE7dE` proposed by human was checked via oEmbed: channel "Cuồng Thể Thao" (unofficial re-upload) → **rejected under CLAUDE.md rule 6**. FIFA+ URL still pending human verification. | Rights rule | Assistant | STATE |
+| 2026-12-06 | Slice 2 built: canonical schema (pydantic+pandera), StatsBomb→canonical normaliser, state reducer + versioned EventLedger (amend/delete roll back), ReplayAdapter (multi-match wall clock, injectable corrections), LiveFeedAdapter documented stub. Decisions: `t_match_s` = continuous playing time (P2 starts when P1 actually ended, stoppage included, half-time excluded); wall clock adds 900 s break before P2, 300 s before ET periods; shootout (period 5) goals never count toward score; coordinate validation tolerance ±1 (real overshoot max 120.9/80.9, values kept unclipped); events whose period goes backwards are dropped and counted (source defect in match 3825848, 2 events). Registry now carries home/away team ids. | Slice 2 | Assistant | pipeline/jaldi/normalize/*, adapters/*, tests, reports/02_normalisation.md |
 | 2026-12-05 | Task runner = **Makefile** (`just` not installed; PLAN allows either) | Tooling reality | Claude | Makefile |
 | 2026-12-06 | New process rule: after every slice, run a **genuine end-to-end verification** (real data/real run, not only unit tests) and show the output. Quoted: "after evrey single slice a test case is run a genuine one to see things are working fine". | Human | Human | STATE, CLAUDE.md §10 |
 
@@ -136,6 +137,10 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 | JPN–ESP 360 frames (median players/frame) | 3,968 (17) | same | slice-1 | 2026-12-06 |
 | CRC–GER events / 360 frames (median players/frame) | 3,869 / 3,371 (15) | same | slice-1 | 2026-12-06 |
 | Cricket match 1359544: target / runs before last over / needed in last over | 198 / 190 / 8 | `python -m jaldi.ingest.cricsheet` | slice-1 | 2026-12-06 |
+| Canonical events (matches / events), validation failures | 2,418 / 8,614,404 / 0 | `python -m jaldi.normalize` | slice-2 | 2026-12-06 |
+| Events dropped for period regression | 2 (match 3825848) | same | slice-2 | 2026-12-06 |
+| Mean shot x range across matches (orientation check) | 96.0 – 110.5 | same | slice-2 | 2026-12-06 |
+| Replay Group E final scores (JPN–ESP / CRC–GER) | 2–1 / 2–4 (as expected) | `python -m jaldi.normalize.replay_check` | slice-2 | 2026-12-06 |
 | Raw data on disk | 5.1 GB | `du -sh pipeline/data/raw` | slice-1 | 2026-12-06 |
 | *(all model/backtest metrics)* | TBD | | | |
 
