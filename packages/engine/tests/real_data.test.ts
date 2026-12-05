@@ -2,7 +2,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { initialState, tick, type Decision, type SignalFrame, type TriggerType } from "../src/index";
-import { cfg, ctx, profile } from "./helpers";
+import { DEFAULT_CONFIG } from "../src/index";
+import { ctx, profile } from "./helpers";
 
 const DATA = join(__dirname, "../../../app/public/data/demo");
 const have = existsSync(join(DATA, "ch1_signals.json"));
@@ -35,7 +36,7 @@ describe.skipIf(!have)("engine on the real Group E night (provisional config)", 
     for (let w = 0; w < end; w++) {
       const frames = tls.map((tl) => frameAt(tl, Math.min(w, tl.imminence.length - 1)));
       candidates += frames.reduce((n, f) => n + f.triggers.length, 0);
-      const out = tick({ t: w, frames, profile: p, context: ctx(mode) }, st, cfg);
+      const out = tick({ t: w, frames, profile: p, context: ctx(mode) }, st, DEFAULT_CONFIG);
       st = out.state;
       emitted.push(...out.emitted);
     }

@@ -1,6 +1,13 @@
 import { DEFAULT_CONFIG, initialState, tick, type Context, type Decision, type EngineConfig, type EngineState, type FanProfile, type SignalFrame, type TriggerType } from "../src/index";
 
-export const cfg: EngineConfig = DEFAULT_CONFIG;
+// Scenario fixtures are hand-built against these fixed values so they stay deterministic when the
+// shipped DEFAULT_CONFIG is re-calibrated (Slice 7). real_data.test.ts uses DEFAULT_CONFIG.
+export const cfg: EngineConfig = {
+  ...DEFAULT_CONFIG,
+  matchLevRef: 0.02,
+  tierMargins: { t1: 0.0, t2: 0.15, t3: 0.45 },
+  basePrice: { watching: 0.35, busy: 0.12, meeting: 0.5, asleep: 0.9 },
+};
 
 export function profile(over: Partial<FanProfile> = {}): FanProfile {
   return {

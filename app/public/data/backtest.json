@@ -1,0 +1,571 @@
+{
+ "chosen": {
+  "busy": 0.05,
+  "t1": 0.1,
+  "matchLevRef": 0.04
+ },
+ "params": {
+  "horizonS": 120,
+  "leadMinS": 10,
+  "activeAlertS": 20,
+  "tableMoveX": 0.1,
+  "tableWindowS": 2,
+  "delayS": {
+   "ott": 20,
+   "cable": 7,
+   "stadium": 1
+  }
+ },
+ "personas": {
+  "night_owl": "Night-owl fan (watching their team's game, follows the table)",
+  "office": "Office fan (busy, checks the phone)",
+  "multi_game": "Multi-game fan (watching the other game, follows their team)"
+ },
+ "n_nights": 14,
+ "groups": {
+  "jaldi|night_owl": {
+   "alerts": 10,
+   "alerts_per_match": 0.08928571428571429,
+   "precision_ahead": 0,
+   "recall_in_time": 0,
+   "f1": 0,
+   "median_lead_s": null,
+   "silent_share": 0.9994961676743468,
+   "outcome_revealing_share": 0,
+   "big_moments": 14,
+   "tiers": [
+    0,
+    10,
+    0,
+    0
+   ],
+   "runs": 56,
+   "ci95": {
+    "alerts_per_match": [
+     0.03571428571428571,
+     0.16071428571428573
+    ],
+    "precision_ahead": [
+     0,
+     0
+    ],
+    "recall_in_time": [
+     0,
+     0
+    ],
+    "silent_share": [
+     0.9991384937381049,
+     0.999804791966799
+    ]
+   }
+  },
+  "every_event|night_owl": {
+   "alerts": 292,
+   "alerts_per_match": 2.607142857142857,
+   "precision_ahead": 0.02054794520547945,
+   "recall_in_time": 0,
+   "f1": 0,
+   "median_lead_s": null,
+   "silent_share": 0.9851539557651812,
+   "outcome_revealing_share": 0.8082191780821918,
+   "big_moments": 14,
+   "tiers": [
+    0,
+    292,
+    0,
+    0
+   ],
+   "runs": 56,
+   "ci95": {
+    "alerts_per_match": [
+     2.3035714285714284,
+     2.9285714285714284
+    ],
+    "precision_ahead": [
+     0,
+     0.041666666666666664
+    ],
+    "recall_in_time": [
+     0,
+     0
+    ],
+    "silent_share": [
+     0.9833200211592568,
+     0.9869124557644527
+    ]
+   }
+  },
+  "close_game|night_owl": {
+   "alerts": 92,
+   "alerts_per_match": 0.8214285714285714,
+   "precision_ahead": 0,
+   "recall_in_time": 0,
+   "f1": 0,
+   "median_lead_s": null,
+   "silent_share": 0.9952910758823739,
+   "outcome_revealing_share": 0,
+   "big_moments": 14,
+   "tiers": [
+    0,
+    92,
+    0,
+    0
+   ],
+   "runs": 56,
+   "ci95": {
+    "alerts_per_match": [
+     0.6785714285714286,
+     0.9642857142857143
+    ],
+    "precision_ahead": [
+     0,
+     0
+    ],
+    "recall_in_time": [
+     0,
+     0
+    ],
+    "silent_share": [
+     0.9945150988793033,
+     0.9961286819900117
+    ]
+   }
+  },
+  "jaldi|office": {
+   "alerts": 281,
+   "alerts_per_match": 2.5089285714285716,
+   "precision_ahead": 0.03914590747330961,
+   "recall_in_time": 0.06521739130434782,
+   "f1": 0.04892512972572276,
+   "median_lead_s": 87.19999999999999,
+   "silent_share": 0.9856665338079521,
+   "outcome_revealing_share": 0,
+   "big_moments": 138,
+   "tiers": [
+    0,
+    213,
+    58,
+    10
+   ],
+   "runs": 56,
+   "ci95": {
+    "alerts_per_match": [
+     2.2857142857142856,
+     2.705357142857143
+    ],
+    "precision_ahead": [
+     0.017064846416382253,
+     0.0648854961832061
+    ],
+    "recall_in_time": [
+     0.027586206896551724,
+     0.11403508771929824
+    ],
+    "silent_share": [
+     0.9843846207319389,
+     0.986938952657057
+    ]
+   }
+  },
+  "every_event|office": {
+   "alerts": 292,
+   "alerts_per_match": 2.607142857142857,
+   "precision_ahead": 0.02054794520547945,
+   "recall_in_time": 0.043478260869565216,
+   "f1": 0.027906976744186046,
+   "median_lead_s": 92.9,
+   "silent_share": 0.9851539557651812,
+   "outcome_revealing_share": 0.8082191780821918,
+   "big_moments": 138,
+   "tiers": [
+    0,
+    292,
+    0,
+    0
+   ],
+   "runs": 56,
+   "ci95": {
+    "alerts_per_match": [
+     2.3035714285714284,
+     2.9285714285714284
+    ],
+    "precision_ahead": [
+     0,
+     0.041666666666666664
+    ],
+    "recall_in_time": [
+     0,
+     0.08974358974358974
+    ],
+    "silent_share": [
+     0.9833200211592568,
+     0.9869124557644527
+    ]
+   }
+  },
+  "close_game|office": {
+   "alerts": 92,
+   "alerts_per_match": 0.8214285714285714,
+   "precision_ahead": 0,
+   "recall_in_time": 0,
+   "f1": 0,
+   "median_lead_s": null,
+   "silent_share": 0.9952910758823739,
+   "outcome_revealing_share": 0,
+   "big_moments": 138,
+   "tiers": [
+    0,
+    92,
+    0,
+    0
+   ],
+   "runs": 56,
+   "ci95": {
+    "alerts_per_match": [
+     0.6785714285714286,
+     0.9642857142857143
+    ],
+    "precision_ahead": [
+     0,
+     0
+    ],
+    "recall_in_time": [
+     0,
+     0
+    ],
+    "silent_share": [
+     0.9945150988793033,
+     0.9961286819900117
+    ]
+   }
+  },
+  "jaldi|multi_game": {
+   "alerts": 135,
+   "alerts_per_match": 1.2053571428571428,
+   "precision_ahead": 0.05925925925925926,
+   "recall_in_time": 0.04032258064516129,
+   "f1": 0.04799040191961608,
+   "median_lead_s": 79.5,
+   "silent_share": 0.9931156297868065,
+   "outcome_revealing_share": 0,
+   "big_moments": 124,
+   "tiers": [
+    0,
+    111,
+    15,
+    9
+   ],
+   "runs": 56,
+   "ci95": {
+    "alerts_per_match": [
+     1.0892857142857142,
+     1.3214285714285714
+    ],
+    "precision_ahead": [
+     0.007936507936507936,
+     0.125
+    ],
+    "recall_in_time": [
+     0,
+     0.078125
+    ],
+    "silent_share": [
+     0.9924446154012715,
+     0.993828604433376
+    ]
+   }
+  },
+  "every_event|multi_game": {
+   "alerts": 292,
+   "alerts_per_match": 2.607142857142857,
+   "precision_ahead": 0.02054794520547945,
+   "recall_in_time": 0.04838709677419355,
+   "f1": 0.028846153846153844,
+   "median_lead_s": 92.9,
+   "silent_share": 0.9851539557651812,
+   "outcome_revealing_share": 0.8082191780821918,
+   "big_moments": 124,
+   "tiers": [
+    0,
+    292,
+    0,
+    0
+   ],
+   "runs": 56,
+   "ci95": {
+    "alerts_per_match": [
+     2.3035714285714284,
+     2.9285714285714284
+    ],
+    "precision_ahead": [
+     0,
+     0.041666666666666664
+    ],
+    "recall_in_time": [
+     0,
+     0.09803921568627451
+    ],
+    "silent_share": [
+     0.9833200211592568,
+     0.9869124557644527
+    ]
+   }
+  },
+  "close_game|multi_game": {
+   "alerts": 92,
+   "alerts_per_match": 0.8214285714285714,
+   "precision_ahead": 0,
+   "recall_in_time": 0,
+   "f1": 0,
+   "median_lead_s": null,
+   "silent_share": 0.9952910758823739,
+   "outcome_revealing_share": 0,
+   "big_moments": 124,
+   "tiers": [
+    0,
+    92,
+    0,
+    0
+   ],
+   "runs": 56,
+   "ci95": {
+    "alerts_per_match": [
+     0.6785714285714286,
+     0.9642857142857143
+    ],
+    "precision_ahead": [
+     0,
+     0
+    ],
+    "recall_in_time": [
+     0,
+     0
+    ],
+    "silent_share": [
+     0.9945150988793033,
+     0.9961286819900117
+    ]
+   }
+  }
+ },
+ "single_match_office": {
+  "jaldi": {
+   "alerts": 234,
+   "alerts_per_match": 2.689655172413793,
+   "precision_ahead": 0.07692307692307693,
+   "recall_in_time": 0.05263157894736842,
+   "f1": 0.0625,
+   "median_lead_s": 77.79999999999995,
+   "silent_share": 0.9921540013575862,
+   "outcome_revealing_share": 0,
+   "big_moments": 228,
+   "tiers": [
+    0,
+    187,
+    40,
+    7
+   ],
+   "runs": 87
+  },
+  "every_event": {
+   "alerts": 489,
+   "alerts_per_match": 5.620689655172414,
+   "precision_ahead": 0.012269938650306749,
+   "recall_in_time": 0.02631578947368421,
+   "f1": 0.01673640167364017,
+   "median_lead_s": 71.3,
+   "silent_share": 0.983675450693518,
+   "outcome_revealing_share": 0.8220858895705522,
+   "big_moments": 228,
+   "tiers": [
+    0,
+    489,
+    0,
+    0
+   ],
+   "runs": 87
+  },
+  "close_game": {
+   "alerts": 68,
+   "alerts_per_match": 0.7816091954022989,
+   "precision_ahead": 0.058823529411764705,
+   "recall_in_time": 0.017543859649122806,
+   "f1": 0.027027027027027025,
+   "median_lead_s": 64.54999999999973,
+   "silent_share": 0.997719846350607,
+   "outcome_revealing_share": 0,
+   "big_moments": 228,
+   "tiers": [
+    0,
+    68,
+    0,
+    0
+   ],
+   "runs": 87
+  }
+ },
+ "demo_night": {
+  "jaldi|night_owl": {
+   "alerts": 1,
+   "alerts_per_match": 0.125,
+   "precision_ahead": 0,
+   "recall_in_time": 0,
+   "f1": 0,
+   "median_lead_s": null,
+   "silent_share": 0.9992820939882551,
+   "outcome_revealing_share": 0,
+   "big_moments": 4,
+   "tiers": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "runs": 4
+  },
+  "every_event|night_owl": {
+   "alerts": 30,
+   "alerts_per_match": 3.75,
+   "precision_ahead": 0,
+   "recall_in_time": 0,
+   "f1": 0,
+   "median_lead_s": null,
+   "silent_share": 0.9784628196476517,
+   "outcome_revealing_share": 0.8666666666666667,
+   "big_moments": 4,
+   "tiers": [
+    0,
+    30,
+    0,
+    0
+   ],
+   "runs": 4
+  },
+  "close_game|night_owl": {
+   "alerts": 8,
+   "alerts_per_match": 1,
+   "precision_ahead": 0,
+   "recall_in_time": 0,
+   "f1": 0,
+   "median_lead_s": null,
+   "silent_share": 0.9942567519060405,
+   "outcome_revealing_share": 0,
+   "big_moments": 4,
+   "tiers": [
+    0,
+    8,
+    0,
+    0
+   ],
+   "runs": 4
+  },
+  "jaldi|office": {
+   "alerts": 24,
+   "alerts_per_match": 3,
+   "precision_ahead": 0.08333333333333333,
+   "recall_in_time": 0.045454545454545456,
+   "f1": 0.05882352941176471,
+   "median_lead_s": 87.39999999999998,
+   "silent_share": 0.9827702557181214,
+   "outcome_revealing_share": 0,
+   "big_moments": 22,
+   "tiers": [
+    0,
+    14,
+    9,
+    1
+   ],
+   "runs": 4
+  },
+  "every_event|office": {
+   "alerts": 30,
+   "alerts_per_match": 3.75,
+   "precision_ahead": 0,
+   "recall_in_time": 0,
+   "f1": 0,
+   "median_lead_s": null,
+   "silent_share": 0.9784628196476517,
+   "outcome_revealing_share": 0.8666666666666667,
+   "big_moments": 22,
+   "tiers": [
+    0,
+    30,
+    0,
+    0
+   ],
+   "runs": 4
+  },
+  "close_game|office": {
+   "alerts": 8,
+   "alerts_per_match": 1,
+   "precision_ahead": 0,
+   "recall_in_time": 0,
+   "f1": 0,
+   "median_lead_s": null,
+   "silent_share": 0.9942567519060405,
+   "outcome_revealing_share": 0,
+   "big_moments": 22,
+   "tiers": [
+    0,
+    8,
+    0,
+    0
+   ],
+   "runs": 4
+  },
+  "jaldi|multi_game": {
+   "alerts": 10,
+   "alerts_per_match": 1.25,
+   "precision_ahead": 0,
+   "recall_in_time": 0,
+   "f1": 0,
+   "median_lead_s": null,
+   "silent_share": 0.9928209398825506,
+   "outcome_revealing_share": 0,
+   "big_moments": 18,
+   "tiers": [
+    0,
+    10,
+    0,
+    0
+   ],
+   "runs": 4
+  },
+  "every_event|multi_game": {
+   "alerts": 30,
+   "alerts_per_match": 3.75,
+   "precision_ahead": 0,
+   "recall_in_time": 0,
+   "f1": 0,
+   "median_lead_s": null,
+   "silent_share": 0.9784628196476517,
+   "outcome_revealing_share": 0.8666666666666667,
+   "big_moments": 18,
+   "tiers": [
+    0,
+    30,
+    0,
+    0
+   ],
+   "runs": 4
+  },
+  "close_game|multi_game": {
+   "alerts": 8,
+   "alerts_per_match": 1,
+   "precision_ahead": 0,
+   "recall_in_time": 0,
+   "f1": 0,
+   "median_lead_s": null,
+   "silent_share": 0.9942567519060405,
+   "outcome_revealing_share": 0,
+   "big_moments": 18,
+   "tiers": [
+    0,
+    8,
+    0,
+    0
+   ],
+   "runs": 4
+  }
+ }
+}

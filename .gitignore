@@ -17,3 +17,4 @@ pipeline/data/canonical/
 pipeline/data/features/
 pipeline/models/
 *.parquet
+pipeline/data/backtest/

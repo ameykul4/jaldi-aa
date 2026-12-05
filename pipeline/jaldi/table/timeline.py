@@ -54,7 +54,7 @@ def build_table_timeline(
     expected_total, base = _refs()
     lam0 = danger_to_rate(base)
     live = [t for t in timelines if t is not None]
-    n = max(len(t["wp"]) * t["step_s"] for t in live)
+    n = max(len(t["imminence"]) * t["step_s"] for t in live)
     evals = list(range(0, n, eval_step_s))
     # also evaluate exactly at every goal (and 1 s after) so swings are sharp
     goal_ws = {round(m["w"]) for t in live for m in t["moments"] if m["type"] in ("goal", "own_goal")}
@@ -70,7 +70,7 @@ def build_table_timeline(
                 lam_now[k] = 1e-12
                 lam_rem[k] = lam0 * expected_total
                 continue
-            i = min(w // t["step_s"], len(t["wp"]) - 1)
+            i = min(w // t["step_s"], len(t["imminence"]) - 1)
             cur[k] = t["score"][i]
             rem = remaining_s(t, i, expected_total)
             on = t["period"][i] != 0 and rem > 0

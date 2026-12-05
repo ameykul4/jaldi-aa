@@ -30,12 +30,12 @@ export interface EngineConfig {
 
 // Values marked "provisional" are calibrated on VALIDATION matches in Slice 7 (never on test).
 export const DEFAULT_CONFIG: EngineConfig = {
-  matchLevRef: 0.02, // provisional
+  matchLevRef: 0.04, // calibrated on validation (Slice 7)
   tableLevRef: 0.25, // provisional
   playerBoost: 1.2,
   competitionFactor: 0.5,
-  tierMargins: { t1: 0.0, t2: 0.15, t3: 0.45 }, // provisional
-  basePrice: { watching: 0.35, busy: 0.12, meeting: 0.5, asleep: 0.9 }, // provisional
+  tierMargins: { t1: 0.1, t2: 0.25, t3: 0.55 }, // t1 calibrated on validation (Slice 7); t2/t3 keep default offsets
+  basePrice: { watching: 0.28, busy: 0.05, meeting: 0.43, asleep: 0.9 }, // busy calibrated on validation (Slice 7); others keep offsets
   stayFactor: 1.0,
   recencyPenalty: 0.4,
   recencyTauS: 300,
