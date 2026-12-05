@@ -186,6 +186,7 @@ If the human makes a change in conversation, record it in `STATE.md` **before** 
 
 - Acceptance criteria in `PLAN.md` met, with evidence.
 - Tests pass, lint/type-check clean, CI green.
+- **Genuine end-to-end check run and shown:** exercise the slice's real output with real data or the real running app (no mocks), and include the actual output as evidence.
 - No new rule violations (§1).
 - `STATE.md` updated.
 - Short report to the human: done / evidence / deviations / risks / next.

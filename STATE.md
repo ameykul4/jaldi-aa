@@ -73,6 +73,9 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 - LLM: server-side route handlers, zod-validated JSON, cached fallbacks, rate-limited. Provider: **Groq** (changed 2026-12-05, see change log; was TBD).
 - Hosting: Vercel. Repo: GitHub.
 
+### Process
+- **Per-slice genuine check (added 2026-12-06):** a slice is not done until a real end-to-end run (actual data / actual app, not mocks) has been executed and its output shown as evidence.
+
 ### Deliverables
 - Deployed link (no login) · 2-minute video · README · 200-word note · fan interviews (human-run).
 
@@ -107,6 +110,7 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 | 2026-12-05 | GitHub: create repo under account **ameykul4** — quoted: "u create in my name my acnt - ameykul4". Vercel deferred — quoted: "later we will se". Local `git init` — quoted: "ok u decide" (done). | Human | Human | STATE |
 | 2026-12-05 | Slice 0 built: monorepo layout, pipeline (uv, py3.13 locally), engine (vitest 5), app (Next 16 + Tailwind 4), Makefile, CI, ATTRIBUTION, research docs. Upgraded vitest to clear critical tinypool audit finding. | Slice 0 | Claude | all |
 | 2026-12-05 | Task runner = **Makefile** (`just` not installed; PLAN allows either) | Tooling reality | Claude | Makefile |
+| 2026-12-06 | New process rule: after every slice, run a **genuine end-to-end verification** (real data/real run, not only unit tests) and show the output. Quoted: "after evrey single slice a test case is run a genuine one to see things are working fine". | Human | Human | STATE, CLAUDE.md §10 |
 
 *(Every future on-the-spot change goes here first, quoting the request.)*
 
