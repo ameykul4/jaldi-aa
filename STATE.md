@@ -2,7 +2,7 @@
 
 > This file is the human's proof of truth. It records every locked decision, every on-the-spot change, current status, computed numbers and sources.
 > **Rule:** if this file and any other doc disagree, this file wins. Never delete history — supersede it in the change log.
-> Last updated: 2026-12-06 (Slice 3 complete)
+> Last updated: 2026-12-06 (Slice 4 complete)
 
 ---
 
@@ -14,7 +14,7 @@
 | 1 | Data acquisition & audit | ✅ done (open: FIFA+ URL) | 2026-12-06 | slice-1 |
 | 2 | Canonical schema, normalisation & adapters | ✅ done | 2026-12-06 | slice-2 |
 | 3 | Features & labels | ✅ done | 2026-12-06 | slice-3 |
-| 4 | Models | ⬜ | | |
+| 4 | Models | ✅ done (with honest caveats) | 2026-12-06 | slice-4 |
 | 5 | Signals, triggers & table simulation | ⬜ | | |
 | 6 | Decision engine | ⬜ | | |
 | 7 | Backtest & evaluation | ⬜ | | |
@@ -116,6 +116,7 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 | 2026-12-06 | Costa Rica v Germany YouTube link `mpVGFAbE7dE` proposed by human was checked via oEmbed: channel "Cuồng Thể Thao" (unofficial re-upload) → **rejected under CLAUDE.md rule 6**. FIFA+ URL still pending human verification. | Rights rule | Assistant | STATE |
 | 2026-12-06 | Slice 2 built: canonical schema (pydantic+pandera), StatsBomb→canonical normaliser, state reducer + versioned EventLedger (amend/delete roll back), ReplayAdapter (multi-match wall clock, injectable corrections), LiveFeedAdapter documented stub. Decisions: `t_match_s` = continuous playing time (P2 starts when P1 actually ended, stoppage included, half-time excluded); wall clock adds 900 s break before P2, 300 s before ET periods; shootout (period 5) goals never count toward score; coordinate validation tolerance ±1 (real overshoot max 120.9/80.9, values kept unclipped); events whose period goes backwards are dropped and counted (source defect in match 3825848, 2 events). Registry now carries home/away team ids. | Slice 2 | Assistant | pipeline/jaldi/normalize/*, adapters/*, tests, reports/02_normalisation.md |
 | 2026-12-06 | Slice 3 built: feature registry (62 live features, 5 registered non-live candidates that training refuses), vectorised per-match feature+label computation, grid step 10 s per period, both team perspectives. Windows clip at period start; label windows clip at period end. A leakage test caught a real bug (possession owner chosen using future events); fixed to a causal owner. Deviations: win-probability-trend feature deferred to Slice 5 (needs M-Result, as PLAN says); `under_pressure` excluded; corner awarded is not observable in open data (only the kick). Constants: grid 10 s, fast-transition speed 3.5 units/s (fixed a priori). | Slice 3 | Assistant | pipeline/jaldi/features/*, labels in compute.py, reports/03_features.md |
+| 2026-12-06 | Slice 4 built: M-Danger (60 s + 120 s, LightGBM, sigmoid calibration chosen on held-out validation matches), M-Result (LightGBM multiclass chosen over logistic on validation; isotonic OvR calibration), baselines (base rate, 2-bin set-piece/box-entry heuristic, minute+score logistic, class prior). `is_home` excluded from models (neutral-venue tournaments) — decided from validation SHAP + reasoning before touching test. Match-level 5-fold assignment (seed 42): fit 3 / early-stop 1 / validate 1. Test set (WC22+Euro24, 115 matches) evaluated once via `python -m jaldi.models final`. **Honest findings:** danger model beats baselines on log-loss/ROC-AUC/PR-AUC but NOT on Brier at 60 s (0.01212 vs 0.01207) because it over-predicts on tournaments (mean predicted 1.55% vs observed 1.22%): base-rate shift club→tournament; not recalibrated on test. Result model beats minute+score baseline only modestly on test. | Slice 4 | Assistant | pipeline/jaldi/models/*, docs/model-cards/*, reports/04_* |
 | 2026-12-05 | Task runner = **Makefile** (`just` not installed; PLAN allows either) | Tooling reality | Claude | Makefile |
 | 2026-12-06 | New process rule: after every slice, run a **genuine end-to-end verification** (real data/real run, not only unit tests) and show the output. Quoted: "after evrey single slice a test case is run a genuine one to see things are working fine". | Human | Human | STATE, CLAUDE.md §10 |
 
@@ -149,6 +150,12 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 | Base rate goal_next_60 / goal_next_120 / shot_next_30 (test) | 1.22% / 2.41% / 5.43% | same | slice-3 | 2026-12-06 |
 | Live features registered / non-live candidates refused | 62 / 5 | same | slice-3 | 2026-12-06 |
 | P(From Counter \| fast_transition=1) vs (=0), 60 test matches | 2.6% vs 0.7% | same | slice-3 | 2026-12-06 |
+| M-Danger 60 s TEST: log-loss / Brier / ROC-AUC / PR-AUC | 0.06254 / 0.01212 / 0.706 / 0.0594 | `python -m jaldi.models final` | slice-4 | 2026-12-06 |
+| M-Danger 60 s TEST baselines — base rate log-loss/Brier/PR-AUC; heuristic log-loss/ROC-AUC | 0.06620/0.01207/0.0122; 0.06603/0.539 | `python -m jaldi.models final` | slice-4 | 2026-12-06 |
+| M-Danger 120 s TEST: log-loss / Brier / ROC-AUC / PR-AUC | 0.10880 / 0.02305 / 0.660 / 0.0828 (base rate log-loss 0.11404, Brier 0.02351) | `python -m jaldi.models final` | slice-4 | 2026-12-06 |
+| M-Danger 60 s VALIDATION: log-loss / ROC-AUC / PR-AUC | 0.07370 / 0.704 / 0.0830 (base rate log-loss 0.07972) | `python -m jaldi.models final` | slice-4 | 2026-12-06 |
+| M-Result TEST: log-loss / Brier / accuracy | 0.8096 / 0.4662 / 0.630 (minute+score baseline 0.8167 / 0.4738 / 0.619; class prior log-loss 1.0982) | `python -m jaldi.models final` | slice-4 | 2026-12-06 |
+| Mean predicted vs observed goal rate on test, 60 s / 120 s | 0.01551 vs 0.01221 / 0.02965 vs 0.02406 | `python -m jaldi.models.calib_check` | slice-4 | 2026-12-06 |
 | Raw data on disk | 5.1 GB | `du -sh pipeline/data/raw` | slice-1 | 2026-12-06 |
 | *(all model/backtest metrics)* | TBD | | | |
 
