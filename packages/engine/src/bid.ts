@@ -1,0 +1,75 @@
+import type { EngineConfig } from "./config";
+import type { Context, EngineState, FanProfile, Parts, SignalFrame, TriggerType } from "./types";
+
+const clamp = (x: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, x));
+
+export interface Leverage {
+  swing: number;
+  stake: number;
+}
+
+/** PersonalLeverage = sum over affected entities of stake_weight x leverage (rivals count by magnitude). */
+export function personalLeverage(frame: SignalFrame, profile: FanProfile, cfg: EngineConfig): Leverage {
+  const swing = clamp((frame.leverage[0] + frame.leverage[1]) / cfg.matchLevRef, 0, 1.5);
+  let stake = 0;
+  for (const e of profile.entities) {
+    if (e.type === "team" && (e.id === frame.home.id || e.id === frame.away.id)) stake += e.weight * swing;
+    else if (e.type === "player" && frame.players?.includes(e.id)) stake += e.weight * swing * cfg.playerBoost;
+    else if (e.type === "competition" && e.id === frame.competitionId) stake += e.weight * swing * cfg.competitionFactor;
+  }
+  for (const s of profile.linkedStakes) {
+    const tl = frame.tableLeverage?.[s.teamId];
+    if (tl !== undefined) stake += s.weight * clamp(tl / cfg.tableLevRef, 0, 1.5);
+  }
+  return { swing, stake };
+}
+
+export function effectiveImminence(frame: SignalFrame, type: TriggerType | "peak", cfg: EngineConfig): number {
+  const base = Math.max(frame.imminence, cfg.triggerImminence[type]);
+  return clamp(base * (0.5 + 0.5 * clamp(frame.confidence, 0, 1)), 0, 1);
+}
+
+/** Can the fan still reach the moment? Lead time + stream delay vs the time needed to switch. */
+export function catchability(type: TriggerType | "peak", ctx: Context, profile: FanProfile, cfg: EngineConfig): number {
+  const delay = profile.streamDelayS[ctx.source];
+  const lead = cfg.leadS[type];
+  const x = (lead + delay - cfg.switchTimeS) / cfg.catchScaleS;
+  return 1 / (1 + Math.exp(-x));
+}
+
+export function bidParts(
+  frame: SignalFrame, type: TriggerType | "peak", profile: FanProfile, ctx: Context, cfg: EngineConfig,
+): { bid: number; parts: Omit<Parts, "cost"> } {
+  const lev = personalLeverage(frame, profile, cfg);
+  const imminence = effectiveImminence(frame, type, cfg);
+  const catchab = catchability(type, ctx, profile, cfg);
+  return { bid: lev.stake * imminence * catchab, parts: { leverage: lev.swing, stake: lev.stake, imminence, catchability: catchab } };
+}
+
+/** Ambient bid of the game the fan is watching: used by the "stay" rule. */
+export function watchedBid(frames: SignalFrame[], ctx: Context, profile: FanProfile, cfg: EngineConfig): number {
+  if (ctx.mode.kind !== "watching") return 0;
+  const matchId = ctx.mode.matchId;
+  const f = frames.find((x) => x.matchId === matchId);
+  if (!f) return 0;
+  const lev = personalLeverage(f, profile, cfg);
+  return lev.stake * effectiveImminence(f, "peak", cfg);
+}
+
+/** Fraction of the tighter budget (hourly or this match's) already spent, in [0, 1]. */
+export function budgetUsed(state: EngineState, t: number, profile: FanProfile, cfg: EngineConfig, matchId: string): number {
+  const hour = state.alerts.filter((a) => t - a.t < cfg.hourWindowS).length;
+  const match = state.alerts.filter((a) => a.matchId === matchId).length;
+  return clamp(Math.max(hour / Math.max(1, profile.budget.perHour), match / Math.max(1, profile.budget.perMatch)), 0, 1);
+}
+
+export function price(
+  state: EngineState, t: number, profile: FanProfile, ctx: Context, cfg: EngineConfig, watched: number, matchId: string,
+): number {
+  const base = cfg.basePrice[ctx.mode.kind];
+  const stay = ctx.mode.kind === "watching" ? cfg.stayFactor * watched : 0;
+  const last = state.alerts[state.alerts.length - 1];
+  const recency = last ? cfg.recencyPenalty * Math.exp(-(t - last.t) / cfg.recencyTauS) : 0;
+  const pressure = cfg.budgetPressure * budgetUsed(state, t, profile, cfg, matchId);
+  return (base + stay + recency + pressure) * profile.priceMultiplier;
+}

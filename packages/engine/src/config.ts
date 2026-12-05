@@ -1,0 +1,66 @@
+import type { TriggerType } from "./types";
+
+export interface EngineConfig {
+  matchLevRef: number;
+  tableLevRef: number;
+  playerBoost: number;
+  competitionFactor: number;
+  tierMargins: { t1: number; t2: number; t3: number };
+  basePrice: { watching: number; busy: number; meeting: number; asleep: number };
+  stayFactor: number;
+  recencyPenalty: number;
+  recencyTauS: number;
+  budgetPressure: number;
+  cooldownS: number;
+  hysteresisS: number;
+  hysteresisBidRatio: number;
+  collisionWindowS: number;
+  hourWindowS: number;
+  switchTimeS: number;
+  catchScaleS: number;
+  peakImminence: number;
+  momentWindowS: number;
+  logFloorRatio: number;
+  wakeMinTier: 3;
+  leadS: Record<TriggerType | "peak", number>;
+  triggerImminence: Record<TriggerType | "peak", number>;
+  unpredictable: TriggerType[];
+  learning: { step: number; min: number; max: number };
+}
+
+// Values marked "provisional" are calibrated on VALIDATION matches in Slice 7 (never on test).
+export const DEFAULT_CONFIG: EngineConfig = {
+  matchLevRef: 0.02, // provisional
+  tableLevRef: 0.25, // provisional
+  playerBoost: 1.2,
+  competitionFactor: 0.5,
+  tierMargins: { t1: 0.0, t2: 0.15, t3: 0.45 }, // provisional
+  basePrice: { watching: 0.35, busy: 0.12, meeting: 0.5, asleep: 0.9 }, // provisional
+  stayFactor: 1.0,
+  recencyPenalty: 0.4,
+  recencyTauS: 300,
+  budgetPressure: 0.5,
+  cooldownS: 90,
+  hysteresisS: 180,
+  hysteresisBidRatio: 1.5,
+  collisionWindowS: 1.5,
+  hourWindowS: 3600,
+  switchTimeS: 6,
+  catchScaleS: 4,
+  peakImminence: 0.9,
+  momentWindowS: 120,
+  logFloorRatio: 0.25,
+  wakeMinTier: 3,
+  leadS: {
+    penalty_awarded: 45, free_kick_danger: 25, corner_awarded: 20, red_card: 0,
+    stoppage_close_game: 60, fast_transition: 8, sustained_pressure: 20, within_one_hit: 20,
+    last_over_close: 60, milestone_near: 30, hat_trick_ball: 15, peak: 10,
+  },
+  triggerImminence: {
+    penalty_awarded: 0.95, free_kick_danger: 0.6, corner_awarded: 0.55, red_card: 0.9,
+    stoppage_close_game: 0.5, fast_transition: 0.5, sustained_pressure: 0.5, within_one_hit: 0.8,
+    last_over_close: 0.7, milestone_near: 0.6, hat_trick_ball: 0.9, peak: 0.9,
+  },
+  unpredictable: ["red_card"],
+  learning: { step: 0.15, min: 0.5, max: 2.0 },
+};
