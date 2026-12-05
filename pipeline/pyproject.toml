@@ -17,7 +17,14 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest", "ruff", "mypy", "types-requests", "pandas-stubs"]
+dev = [
+    "pytest",
+    "ruff",
+    "mypy",
+    "types-requests",
+    "pandas-stubs",
+    "jsonschema>=4.26.0",
+]
 
 [build-system]
 requires = ["hatchling"]

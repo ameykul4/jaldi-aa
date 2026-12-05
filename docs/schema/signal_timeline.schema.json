@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Jaldi Aa signal timeline (one match)",
+  "type": "object",
+  "required": ["match_id", "step_s", "home", "away", "p1_len_s", "p2_len_s", "break_s", "end_wall_s",
+               "period", "tp", "score", "wp", "danger", "danger120", "imminence", "leverage",
+               "confidence", "triggers", "moments"],
+  "properties": {
+    "match_id": {"type": "integer"},
+    "step_s": {"type": "integer", "minimum": 1},
+    "home": {"type": "object", "required": ["id", "name"]},
+    "away": {"type": "object", "required": ["id", "name"]},
+    "period": {"type": "array", "items": {"enum": [0, 1, 2]}},
+    "tp": {"type": "array", "items": {"type": "number", "minimum": 0}},
+    "score": {"type": "array", "items": {"type": "array", "items": {"type": "integer", "minimum": 0}, "minItems": 2, "maxItems": 2}},
+    "wp": {"type": "array", "items": {"type": "array", "items": {"type": "number", "minimum": 0, "maximum": 1}, "minItems": 3, "maxItems": 3}},
+    "danger": {"type": "array", "items": {"type": "array", "items": {"type": "number", "minimum": 0, "maximum": 1}, "minItems": 2, "maxItems": 2}},
+    "danger120": {"type": "array", "items": {"type": "array", "items": {"type": "number", "minimum": 0, "maximum": 1}, "minItems": 2, "maxItems": 2}},
+    "imminence": {"type": "array", "items": {"type": "number", "minimum": 0, "maximum": 1}},
+    "leverage": {"type": "array", "items": {"type": "array", "items": {"type": "number", "minimum": 0}, "minItems": 2, "maxItems": 2}},
+    "confidence": {"type": "array", "items": {"type": "number", "minimum": 0, "maximum": 1}},
+    "triggers": {"type": "array", "items": {"type": "object", "required": ["w", "type", "team"],
+      "properties": {"type": {"enum": ["penalty_awarded", "free_kick_danger", "corner_awarded", "red_card", "stoppage_close_game", "fast_transition", "sustained_pressure"]},
+                     "team": {"enum": ["home", "away", "both"]}}}},
+    "moments": {"type": "array", "items": {"type": "object", "required": ["w", "type", "team", "minute", "period", "tp"]}}
+  }
+}

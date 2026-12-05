@@ -2,7 +2,7 @@
 
 > This file is the human's proof of truth. It records every locked decision, every on-the-spot change, current status, computed numbers and sources.
 > **Rule:** if this file and any other doc disagree, this file wins. Never delete history — supersede it in the change log.
-> Last updated: 2026-12-06 (Slice 4 complete)
+> Last updated: 2026-12-06 (Slice 5 complete)
 
 ---
 
@@ -15,7 +15,7 @@
 | 2 | Canonical schema, normalisation & adapters | ✅ done | 2026-12-06 | slice-2 |
 | 3 | Features & labels | ✅ done | 2026-12-06 | slice-3 |
 | 4 | Models | ✅ done (with honest caveats) | 2026-12-06 | slice-4 |
-| 5 | Signals, triggers & table simulation | ⬜ | | |
+| 5 | Signals, triggers & table simulation | ✅ done (human to spot-check 2 video links) | 2026-12-06 | slice-5 |
 | 6 | Decision engine | ⬜ | | |
 | 7 | Backtest & evaluation | ⬜ | | |
 | 8 | Design system & visual direction | ⬜ | | |
@@ -91,6 +91,9 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 | Video time mapping | 1st half: `141 + period_timestamp_s`; 2nd half: `3011 + period_timestamp_s` | StatsBomb `timestamp` resets each period. Verify on goals in Slice 5. |
 | Deep-link lead time | 10 s before the moment | `t = max(0, mapped_t − 10)` |
 | Random seed | 42 | all training/MC unless overridden |
+| Table MC | 10,000 sims (Group E), 2,000 (PL sandbox); seed 42; τ=120 s; eval every 5 s (Group E) / 30 s (PL) + at each goal | `jaldi/table/timeline.py` |
+| Expected total play time | 5,733 s | config/stoppage_reference.json (600 training matches) |
+| Trigger cooldown (same type/team) | 30 s | `jaldi/signals/timeline.py` |
 | Feature grid step | 10 s (period time) | `jaldi/features/registry.py` GRID_STEP_S |
 | Fast-transition speed threshold | 3.5 pitch units/s, start_x<60, ≥20 units gained | `FAST_SPEED_THRESH`; fixed a priori, not tuned |
 | Collision window | 1.5 s | engine config |
@@ -117,6 +120,7 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 | 2026-12-06 | Slice 2 built: canonical schema (pydantic+pandera), StatsBomb→canonical normaliser, state reducer + versioned EventLedger (amend/delete roll back), ReplayAdapter (multi-match wall clock, injectable corrections), LiveFeedAdapter documented stub. Decisions: `t_match_s` = continuous playing time (P2 starts when P1 actually ended, stoppage included, half-time excluded); wall clock adds 900 s break before P2, 300 s before ET periods; shootout (period 5) goals never count toward score; coordinate validation tolerance ±1 (real overshoot max 120.9/80.9, values kept unclipped); events whose period goes backwards are dropped and counted (source defect in match 3825848, 2 events). Registry now carries home/away team ids. | Slice 2 | Assistant | pipeline/jaldi/normalize/*, adapters/*, tests, reports/02_normalisation.md |
 | 2026-12-06 | Slice 3 built: feature registry (62 live features, 5 registered non-live candidates that training refuses), vectorised per-match feature+label computation, grid step 10 s per period, both team perspectives. Windows clip at period start; label windows clip at period end. A leakage test caught a real bug (possession owner chosen using future events); fixed to a causal owner. Deviations: win-probability-trend feature deferred to Slice 5 (needs M-Result, as PLAN says); `under_pressure` excluded; corner awarded is not observable in open data (only the kick). Constants: grid 10 s, fast-transition speed 3.5 units/s (fixed a priori). | Slice 3 | Assistant | pipeline/jaldi/features/*, labels in compute.py, reports/03_features.md |
 | 2026-12-06 | Slice 4 built: M-Danger (60 s + 120 s, LightGBM, sigmoid calibration chosen on held-out validation matches), M-Result (LightGBM multiclass chosen over logistic on validation; isotonic OvR calibration), baselines (base rate, 2-bin set-piece/box-entry heuristic, minute+score logistic, class prior). `is_home` excluded from models (neutral-venue tournaments) — decided from validation SHAP + reasoning before touching test. Match-level 5-fold assignment (seed 42): fit 3 / early-stop 1 / validate 1. Test set (WC22+Euro24, 115 matches) evaluated once via `python -m jaldi.models final`. **Honest findings:** danger model beats baselines on log-loss/ROC-AUC/PR-AUC but NOT on Brier at 60 s (0.01212 vs 0.01207) because it over-predicts on tournaments (mean predicted 1.55% vs observed 1.22%): base-rate shift club→tournament; not recalibrated on test. Result model beats minute+score baseline only modestly on test. | Slice 4 | Assistant | pipeline/jaldi/models/*, docs/model-cards/*, reports/04_* |
+| 2026-12-06 | Slice 5 built: per-second signal timelines (wp, danger 60/120 s, imminence, leverage, confidence, triggers) for both demo matches (1 s) and the 9 PL sandbox matches (5 s); seeded Monte Carlo table simulator (Group E: top-2 qualification; PL: stake bands) with table leverage; video sync map; 360 export (home always attacks +x); cricket-lite signals (rule-based, synthetic ball times); app JSON + manifest in `app/public/data` (0.9 MB gz total). Decisions: imminence = percentile of M-Danger(60 s) on the VALIDATION fold (config/imminence_reference.json); match leverage per team = P(goal in 60 s) × |ΔV| with V = P(win)+0.5·P(draw) from M-Result with score_diff±1; MC goal rates decay from current danger to the training base rate with τ=120 s; expected total play time 5,733 s (mean of 600 training matches); 'corner awarded' is RECONSTRUCTED as the time of the event before the kick (replay simulation of a live feed's award event, never a model feature); tie-breaks = points, GD, GF, head-to-head winner bonus (pairwise only), then seeded lot (fair play cannot be simulated; 3-way h2h mini-tables approximated). Triggers fired are signals, not alerts: the engine (Slice 6) decides. Win-probability-trend feature NOT used (deferred; leverage uses M-Result counterfactuals instead). | Slice 5 | Assistant | pipeline/jaldi/signals, table, export, cricket_lite; docs/schema; app/public/data |
 | 2026-12-05 | Task runner = **Makefile** (`just` not installed; PLAN allows either) | Tooling reality | Claude | Makefile |
 | 2026-12-06 | New process rule: after every slice, run a **genuine end-to-end verification** (real data/real run, not only unit tests) and show the output. Quoted: "after evrey single slice a test case is run a genuine one to see things are working fine". | Human | Human | STATE, CLAUDE.md §10 |
 
@@ -156,6 +160,16 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 | M-Danger 60 s VALIDATION: log-loss / ROC-AUC / PR-AUC | 0.07370 / 0.704 / 0.0830 (base rate log-loss 0.07972) | `python -m jaldi.models final` | slice-4 | 2026-12-06 |
 | M-Result TEST: log-loss / Brier / accuracy | 0.8096 / 0.4662 / 0.630 (minute+score baseline 0.8167 / 0.4738 / 0.619; class prior log-loss 1.0982) | `python -m jaldi.models final` | slice-4 | 2026-12-06 |
 | Mean predicted vs observed goal rate on test, 60 s / 120 s | 0.01551 vs 0.01221 / 0.02965 vs 0.02406 | `python -m jaldi.models.calib_check` | slice-4 | 2026-12-06 |
+| Group E pre-round standings (pts / GD / GF: JPN, ESP, CRC, GER) | 3,4,3,1 / 0,+7,-6,-1 / 2,8,1,2 (computed from 4 played matches) | `python -m jaldi.export.demo` | slice-5 | 2026-12-06 |
+| P(qualify) at kick-off: JPN / ESP / CRC / GER | 0.448 / 0.862 / 0.471 / 0.219 | `python -m jaldi.export` + `jaldi.export.report` | slice-5 | 2026-12-06 |
+| P(qualify) Japan around real goals: before Doan 47' → after; after Tanaka 50' | 0.185 → 0.498; → 0.830 | same | slice-5 | 2026-12-06 |
+| P(qualify) Spain around CRC 69' own goal (Neuer) and Havertz 72' | 0.804 → 0.400; 0.414 → 0.843 | same | slice-5 | 2026-12-06 |
+| P(qualify) at full time: JPN / ESP / CRC / GER | 1.0 / 1.0 / 0.0 / 0.0 (matches reality) | same | slice-5 | 2026-12-06 |
+| Triggers fired, JPN–ESP | corner_awarded 2, fast_transition 65, free_kick_danger 6, stoppage_close_game 1, sustained_pressure 6 | same | slice-5 | 2026-12-06 |
+| Triggers fired, CRC–GER | corner_awarded 15, fast_transition 100, free_kick_danger 2, sustained_pressure 18 | same | slice-5 | 2026-12-06 |
+| Video times of JPN–ESP goals (video_t) | 802 s, 3179 s, 3325 s (links use t−10 s) — NOT yet human-verified | same | slice-5 | 2026-12-06 |
+| Export total size (gzip) | 0.9 MB (largest: ch1_360 249 kB) | `python -m jaldi.export` | slice-5 | 2026-12-06 |
+| Cricket 1359544 triggers | milestone_near (over 18), last_over_close (over 20), within_one_hit (over 20); 123 deliveries | `jaldi.cricket_lite.signals` | slice-5 | 2026-12-06 |
 | Raw data on disk | 5.1 GB | `du -sh pipeline/data/raw` | slice-1 | 2026-12-06 |
 | *(all model/backtest metrics)* | TBD | | | |
 
@@ -184,6 +198,7 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 - Hudl live football data (2,400+ events/match, live xG) — https://www.hudl.com/blog/introducing-live-football-data-by-hudl
 - Sportradar push feed match situation (safe/dangerous/attack), x/y timeline — https://developer.sportradar.com/soccer/reference/soccer-push-statistics ; https://developer.sportradar.com/soccer/reference/soccer-extended-overview
 - Sportradar deleted-event UUIDs (corrections) — https://docs.sportradar.com/live-data/introduction/change-log
+- WC 2022 group tie-break order (secondary sources; FIFA regulations PDF not read directly): https://www.dazn.com/en-US/news/soccer/world-cup-2022-how-many-teams-qualify-from-each-group/1jftqcqjvag5h10axd0685gmog ; https://global.espn.com/football/story/_/id/37634215/world-cup-22-tiebreakers-group-stage-points-level-explained ; https://www.si.com/soccer/2022/11/25/fifa-world-cup-group-tiebreaker-rules-explained
 - Cricsheet IPL archive (1,243 matches) — https://cricsheet.org/downloads/ipl_json.zip
 - FIFA+ Japan v Spain highlights — https://www.plus.fifa.com/en/content/b410c3ac-7de7-456c-91a4-38d37bd2a2a4
 
@@ -197,7 +212,9 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 4. ~~match_id~~ → 3857292. **FIFA+ highlights URL still unverified.** A search surfaced `https://www.plus.fifa.com/en/content/costa-rica-v-germany-group-e-fifa-world-cup-qatar-2022/80e0e005-8bfc-43e2-915a-a83968fafa12`, but plus.fifa.com now 301-redirects to dazn.com so I could not confirm what it is. The search also hints a full-match replay may exist on FIFA+ (contradicts the earlier "no official full match" note). → **Human to open the URL and confirm: highlights or full match, and whether it plays.** Until then CH2 "Watch the real moment" stays disabled.
 5. ~~VAR events~~ → **none exist** in the data (audit). VAR trigger dropped.
 6. ~~IPL match~~ → 1359544 (RCB v GT, 2023-05-21): GT needed 8 in the last over and won with a six in the 20th over. Per-ball timestamps do not exist (confirmed). My automatic filter was loose; selection verified by inspecting the last over by hand.
-7. Group E tie-breaker order (points, goal difference, goals scored, then head-to-head etc.) — **verify against FIFA World Cup 2022 regulations** before implementing. → Slice 5.
+7. ~~Tie-breaker order~~ → implemented: points, GD, GF, head-to-head, fair play, lots (verified against DAZN/ESPN/SI summaries; **FIFA regulations PDF itself not read** — human may confirm). Fair play is not simulated.
+9. **Human: spot-check ≥2 JPN–ESP video links** in `pipeline/reports/05_signals.md` (video sync offsets 141 s / 3011 s).
+10. PL sandbox stake bands (title, runner-up, top-4, top-5, safe-from-relegation) are an illustrative modelling choice; add a source for PL 2015/16 structure before README claims it.
 8. Fan interviews (10) — human to run; results into `docs/research/interviews.md`.
 
 ---

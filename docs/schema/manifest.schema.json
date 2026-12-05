@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Jaldi Aa data manifest",
+  "type": "object",
+  "required": ["schema_version", "files", "attribution"],
+  "properties": {
+    "schema_version": {"type": "integer"},
+    "attribution": {"type": "string"},
+    "files": {"type": "array", "items": {"type": "object", "required": ["file", "bytes", "gzip_bytes", "sha256"],
+      "properties": {"sha256": {"type": "string", "minLength": 64, "maxLength": 64}}}}
+  }
+}
