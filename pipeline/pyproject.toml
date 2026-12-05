@@ -1,0 +1,22 @@
+[project]
+name = "jaldi"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["pandas", "polars", "pyarrow", "scikit-learn", "lightgbm", "matplotlib", "pydantic", "pandera", "requests", "tqdm"]
+
+[dependency-groups]
+dev = ["pytest", "ruff", "mypy", "types-requests", "pandas-stubs"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["jaldi"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.mypy]
+strict = true
+ignore_missing_imports = true

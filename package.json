@@ -1,0 +1,5 @@
+{
+  "name": "jaldi-aa",
+  "private": true,
+  "workspaces": ["packages/*", "app"]
+}
