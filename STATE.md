@@ -2,7 +2,7 @@
 
 > This file is the human's proof of truth. It records every locked decision, every on-the-spot change, current status, computed numbers and sources.
 > **Rule:** if this file and any other doc disagree, this file wins. Never delete history — supersede it in the change log.
-> Last updated: 2026-12-06 (Slice 2 complete)
+> Last updated: 2026-12-06 (Slice 3 complete)
 
 ---
 
@@ -13,7 +13,7 @@
 | 0 | Repo bootstrap & guardrails | ✅ done (local green; CI pending first push) | 2026-12-05 | slice-0 |
 | 1 | Data acquisition & audit | ✅ done (open: FIFA+ URL) | 2026-12-06 | slice-1 |
 | 2 | Canonical schema, normalisation & adapters | ✅ done | 2026-12-06 | slice-2 |
-| 3 | Features & labels | ⬜ | | |
+| 3 | Features & labels | ✅ done | 2026-12-06 | slice-3 |
 | 4 | Models | ⬜ | | |
 | 5 | Signals, triggers & table simulation | ⬜ | | |
 | 6 | Decision engine | ⬜ | | |
@@ -91,6 +91,8 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 | Video time mapping | 1st half: `141 + period_timestamp_s`; 2nd half: `3011 + period_timestamp_s` | StatsBomb `timestamp` resets each period. Verify on goals in Slice 5. |
 | Deep-link lead time | 10 s before the moment | `t = max(0, mapped_t − 10)` |
 | Random seed | 42 | all training/MC unless overridden |
+| Feature grid step | 10 s (period time) | `jaldi/features/registry.py` GRID_STEP_S |
+| Fast-transition speed threshold | 3.5 pitch units/s, start_x<60, ≥20 units gained | `FAST_SPEED_THRESH`; fixed a priori, not tuned |
 | Collision window | 1.5 s | engine config |
 | Budget | TBD (Slice 6) | per match / per hour |
 | Tier thresholds | TBD (Slice 6/7) | calibrated on validation, not test |
@@ -113,6 +115,7 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 | 2026-12-06 | **No scope cuts.** Quoted: "then dont cut any scope bro" and "dont cancel things bro execute evrythng". The cut order in PLAN.md is a fallback only; all slices 0–17 incl. 3D TV, cricket lite, 9-game sandbox, voice, learning loop are to be built. | Human | Human | STATE |
 | 2026-12-06 | Costa Rica v Germany YouTube link `mpVGFAbE7dE` proposed by human was checked via oEmbed: channel "Cuồng Thể Thao" (unofficial re-upload) → **rejected under CLAUDE.md rule 6**. FIFA+ URL still pending human verification. | Rights rule | Assistant | STATE |
 | 2026-12-06 | Slice 2 built: canonical schema (pydantic+pandera), StatsBomb→canonical normaliser, state reducer + versioned EventLedger (amend/delete roll back), ReplayAdapter (multi-match wall clock, injectable corrections), LiveFeedAdapter documented stub. Decisions: `t_match_s` = continuous playing time (P2 starts when P1 actually ended, stoppage included, half-time excluded); wall clock adds 900 s break before P2, 300 s before ET periods; shootout (period 5) goals never count toward score; coordinate validation tolerance ±1 (real overshoot max 120.9/80.9, values kept unclipped); events whose period goes backwards are dropped and counted (source defect in match 3825848, 2 events). Registry now carries home/away team ids. | Slice 2 | Assistant | pipeline/jaldi/normalize/*, adapters/*, tests, reports/02_normalisation.md |
+| 2026-12-06 | Slice 3 built: feature registry (62 live features, 5 registered non-live candidates that training refuses), vectorised per-match feature+label computation, grid step 10 s per period, both team perspectives. Windows clip at period start; label windows clip at period end. A leakage test caught a real bug (possession owner chosen using future events); fixed to a causal owner. Deviations: win-probability-trend feature deferred to Slice 5 (needs M-Result, as PLAN says); `under_pressure` excluded; corner awarded is not observable in open data (only the kick). Constants: grid 10 s, fast-transition speed 3.5 units/s (fixed a priori). | Slice 3 | Assistant | pipeline/jaldi/features/*, labels in compute.py, reports/03_features.md |
 | 2026-12-05 | Task runner = **Makefile** (`just` not installed; PLAN allows either) | Tooling reality | Claude | Makefile |
 | 2026-12-06 | New process rule: after every slice, run a **genuine end-to-end verification** (real data/real run, not only unit tests) and show the output. Quoted: "after evrey single slice a test case is run a genuine one to see things are working fine". | Human | Human | STATE, CLAUDE.md §10 |
 
@@ -141,6 +144,11 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 | Events dropped for period regression | 2 (match 3825848) | same | slice-2 | 2026-12-06 |
 | Mean shot x range across matches (orientation check) | 96.0 – 110.5 | same | slice-2 | 2026-12-06 |
 | Replay Group E final scores (JPN–ESP / CRC–GER) | 2–1 / 2–4 (as expected) | `python -m jaldi.normalize.replay_check` | slice-2 | 2026-12-06 |
+| Feature rows train / test(+demo) | 2,618,632 / 141,138 | `python -m jaldi.features` | slice-3 | 2026-12-06 |
+| Base rate goal_next_60 / goal_next_120 / shot_next_30 (train) | 1.50% / 2.97% / 6.16% | `python -m jaldi.features.report` | slice-3 | 2026-12-06 |
+| Base rate goal_next_60 / goal_next_120 / shot_next_30 (test) | 1.22% / 2.41% / 5.43% | same | slice-3 | 2026-12-06 |
+| Live features registered / non-live candidates refused | 62 / 5 | same | slice-3 | 2026-12-06 |
+| P(From Counter \| fast_transition=1) vs (=0), 60 test matches | 2.6% vs 0.7% | same | slice-3 | 2026-12-06 |
 | Raw data on disk | 5.1 GB | `du -sh pipeline/data/raw` | slice-1 | 2026-12-06 |
 | *(all model/backtest metrics)* | TBD | | | |
 

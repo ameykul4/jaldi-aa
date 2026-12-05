@@ -57,6 +57,8 @@ def to_canonical(raw: list[dict[str, Any]], match_id: int) -> pd.DataFrame:
         outcome = (body.get("outcome") or {}).get("name")
         if etype == "Pass" and outcome is None:
             outcome = "Complete"
+        if etype == "Foul Won" and (e.get("foul_won") or {}).get("penalty"):
+            outcome = "Penalty"
         card = ((e.get("foul_committed") or {}).get("card") or (e.get("bad_behaviour") or {}).get("card"))
         t_period = parse_timestamp(e["timestamp"])
         rows.append(
