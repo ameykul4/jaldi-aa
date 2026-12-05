@@ -2,7 +2,19 @@
 name = "jaldi"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["pandas", "polars", "pyarrow", "scikit-learn", "lightgbm", "matplotlib", "pydantic", "pandera", "requests", "tqdm"]
+dependencies = [
+    "pandas",
+    "polars",
+    "pyarrow",
+    "scikit-learn",
+    "lightgbm",
+    "matplotlib",
+    "pydantic",
+    "pandera",
+    "requests",
+    "tqdm",
+    "tabulate>=0.10.0",
+]
 
 [dependency-groups]
 dev = ["pytest", "ruff", "mypy", "types-requests", "pandas-stubs"]

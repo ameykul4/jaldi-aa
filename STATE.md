@@ -2,7 +2,7 @@
 
 > This file is the human's proof of truth. It records every locked decision, every on-the-spot change, current status, computed numbers and sources.
 > **Rule:** if this file and any other doc disagree, this file wins. Never delete history — supersede it in the change log.
-> Last updated: 2026-12-05 (Slice 0 complete)
+> Last updated: 2026-12-06 (Slice 1 complete)
 
 ---
 
@@ -11,7 +11,7 @@
 | Slice | Name | Status | Date done | Tag |
 |---|---|---|---|---|
 | 0 | Repo bootstrap & guardrails | ✅ done (local green; CI pending first push) | 2026-12-05 | slice-0 |
-| 1 | Data acquisition & audit | ⬜ | | |
+| 1 | Data acquisition & audit | ✅ done (open: FIFA+ URL) | 2026-12-06 | slice-1 |
 | 2 | Canonical schema, normalisation & adapters | ⬜ | | |
 | 3 | Features & labels | ⬜ | | |
 | 4 | Models | ⬜ | | |
@@ -51,7 +51,7 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 - **Primary source:** StatsBomb Open Data (GitHub `statsbomb/open-data`). Verified 2026-12-04: 80 competition-seasons, 3,961 matches total, 2,651 men's.
 - **Demo night:** FIFA World Cup 2022, Group E final round, simultaneous kick-off (StatsBomb `match_date` 2022-12-01, `kick_off` 19:00:00):
   - CH1: **Japan 2–1 Spain** — StatsBomb `match_id` **3857255**, 360 available, 4,450 events.
-  - CH2: **Costa Rica 2–4 Germany** — match_id **TBD (Slice 1)**.
+  - CH2: **Costa Rica 2–4 Germany** — StatsBomb `match_id` **3857292** (confirmed Slice 1; kick-off 19:00:00, same as CH1; 360 available, 3,869 events).
 - **Training:** men's club competitions (incl. full 2015/16 Premier League, La Liga, Serie A, Ligue 1, Bundesliga). **Test hold-out:** FIFA World Cup 2022 + UEFA Euro 2024. Exact IDs recorded in Slice 1.
 - **Live-parity rule:** models use only live-available fields; 360 is presentation-only.
 - **Secondary (in scope, lite, not featured in the video, no dedicated data pipeline):**
@@ -109,6 +109,7 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 | 2026-12-05 | LLM provider = **Groq** (was TBD Anthropic/OpenAI) — quoted: "groq". Key supplied in chat; stored only in git-ignored `app/.env.local`, never committed. Recommend rotating it after submission since it was pasted in chat. | Human | Human | STATE, app/.env.local |
 | 2026-12-05 | GitHub: create repo under account **ameykul4** — quoted: "u create in my name my acnt - ameykul4". Vercel deferred — quoted: "later we will se". Local `git init` — quoted: "ok u decide" (done). | Human | Human | STATE |
 | 2026-12-05 | Slice 0 built: monorepo layout, pipeline (uv, py3.13 locally), engine (vitest 5), app (Next 16 + Tailwind 4), Makefile, CI, ATTRIBUTION, research docs. Upgraded vitest to clear critical tinypool audit finding. | Slice 0 | Claude | all |
+| 2026-12-06 | Slice 1 built: StatsBomb downloader+cache, competition/match registries, 2,418 event files, 360+lineups for demo, Cricsheet IPL, audit report. Decisions: train = men's club (comp ids 2,7,9,11,12,16,44,87,1238) seasons from 1999 on; test = WC2022 + Euro2024; the 2 Group E matches are tagged `demo` (still counted in `in_test`); the 9 PL 2016-05-15 matches are tagged `sandbox` and **excluded from training**; women's, national-team (other than test) and pre-1999 seasons excluded. No VAR/review events exist, so the VAR trigger is dropped. Cricket match = 1359544. | Slice 1 | Assistant | pipeline/jaldi/ingest/*, pipeline/data/*.csv, pipeline/reports/01_data_audit.md |
 | 2026-12-05 | Task runner = **Makefile** (`just` not installed; PLAN allows either) | Tooling reality | Claude | Makefile |
 | 2026-12-06 | New process rule: after every slice, run a **genuine end-to-end verification** (real data/real run, not only unit tests) and show the output. Quoted: "after evrey single slice a test case is run a genuine one to see things are working fine". | Human | Human | STATE, CLAUDE.md §10 |
 
@@ -124,6 +125,16 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 | StatsBomb matches (all / men's) | 3,961 / 2,651 | same | — | 2026-12-04 |
 | JPN–ESP events | 4,450 | same | — | 2026-12-04 |
 | PL 2015/16 final day simultaneous matches | 9 | same | — | 2026-12-04 |
+| Registry: competition-seasons / matches | 80 / 3,961 | `python -m jaldi.ingest registry` | slice-1 | 2026-12-06 |
+| Train competition-seasons / matches (incl. 9 sandbox in PL; training excludes them) | 42 / 2,303 → 2,294 trained | same | slice-1 | 2026-12-06 |
+| Test matches (WC2022 + Euro2024) | 115 (113 + 2 demo) | same | slice-1 | 2026-12-06 |
+| Events downloaded (train / test / demo / sandbox) | 8,160,174 / 414,242 / 8,319 / 31,671 | `python -m jaldi.ingest.audit` | slice-1 | 2026-12-06 |
+| Goals (shot goals + own goals), train / test / demo / sandbox | 6,382+210 / 313+12 / 8+1 / 30+1 | same | slice-1 | 2026-12-06 |
+| Penalties / red cards, train | 667 / 580 | same | slice-1 | 2026-12-06 |
+| JPN–ESP 360 frames (median players/frame) | 3,968 (17) | same | slice-1 | 2026-12-06 |
+| CRC–GER events / 360 frames (median players/frame) | 3,869 / 3,371 (15) | same | slice-1 | 2026-12-06 |
+| Cricket match 1359544: target / runs before last over / needed in last over | 198 / 190 / 8 | `python -m jaldi.ingest.cricsheet` | slice-1 | 2026-12-06 |
+| Raw data on disk | 5.1 GB | `du -sh pipeline/data/raw` | slice-1 | 2026-12-06 |
 | *(all model/backtest metrics)* | TBD | | | |
 
 ---
@@ -151,6 +162,7 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 - Hudl live football data (2,400+ events/match, live xG) — https://www.hudl.com/blog/introducing-live-football-data-by-hudl
 - Sportradar push feed match situation (safe/dangerous/attack), x/y timeline — https://developer.sportradar.com/soccer/reference/soccer-push-statistics ; https://developer.sportradar.com/soccer/reference/soccer-extended-overview
 - Sportradar deleted-event UUIDs (corrections) — https://docs.sportradar.com/live-data/introduction/change-log
+- Cricsheet IPL archive (1,243 matches) — https://cricsheet.org/downloads/ipl_json.zip
 - FIFA+ Japan v Spain highlights — https://www.plus.fifa.com/en/content/b410c3ac-7de7-456c-91a4-38d37bd2a2a4
 
 ---
@@ -160,9 +172,9 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 1. ~~Deadline~~ → provisional: 2026-12-06 EOD; **exact time still unknown**. → Human.
 2. ~~LLM provider~~ → Groq (answered). Model name to pick in Slice 12.
 3. ~~GitHub~~ → ameykul4 (repo being created). Vercel → deferred to Slice 16.
-4. Costa Rica v Germany StatsBomb `match_id` and FIFA+ highlights URL. → Slice 1.
-5. Whether StatsBomb open data contains explicit VAR/review events (do not assume). → Slice 1 audit.
-6. Which IPL match for the cricket lite channel (Cricsheet). → Slice 1 (suggest a close last-over finish).
+4. ~~match_id~~ → 3857292. **FIFA+ highlights URL still unverified.** A search surfaced `https://www.plus.fifa.com/en/content/costa-rica-v-germany-group-e-fifa-world-cup-qatar-2022/80e0e005-8bfc-43e2-915a-a83968fafa12`, but plus.fifa.com now 301-redirects to dazn.com so I could not confirm what it is. The search also hints a full-match replay may exist on FIFA+ (contradicts the earlier "no official full match" note). → **Human to open the URL and confirm: highlights or full match, and whether it plays.** Until then CH2 "Watch the real moment" stays disabled.
+5. ~~VAR events~~ → **none exist** in the data (audit). VAR trigger dropped.
+6. ~~IPL match~~ → 1359544 (RCB v GT, 2023-05-21): GT needed 8 in the last over and won with a six in the 20th over. Per-ball timestamps do not exist (confirmed). My automatic filter was loose; selection verified by inspecting the last over by hand.
 7. Group E tie-breaker order (points, goal difference, goals scored, then head-to-head etc.) — **verify against FIFA World Cup 2022 regulations** before implementing. → Slice 5.
 8. Fan interviews (10) — human to run; results into `docs/research/interviews.md`.
 
@@ -172,7 +184,8 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 
 | Risk | Mitigation |
 |---|---|
-| Open-data fields differ from assumptions | Slice 1 audit report before any modelling |
+| Open-data fields differ from assumptions | Slice 1 audit done; findings: no VAR events, play_pattern/related_events/assist flags are post-hoc (not live) |
+| Training set skew: La Liga seasons (17) and UCL seasons (15) are partial-coverage competitions (e.g. one club's matches / selected games) | Split by match; report metrics by competition in Slice 4; consider caveat in model card |
 | Scope vs deadline | Cut order in PLAN.md; never cut problem act, silence, decision log, backtest, working link |
 | 3D performance on low-end devices | Lazy-load 3D, 2D fallback, perf budget |
 | LLM outage during review | Cached responses + preset fallback |

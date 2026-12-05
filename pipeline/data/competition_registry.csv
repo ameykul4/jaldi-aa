@@ -1,0 +1,81 @@
+competition_id,season_id,competition,season,gender,n_matches,has_360,split,reason
+9,281,1. Bundesliga,2023/2024,male,34,True,train,men's club competition
+9,27,1. Bundesliga,2015/2016,male,34,False,train,men's club competition
+1267,107,African Cup of Nations,2023,male,52,True,exclude,national-team/other competition: not club training data
+16,4,Champions League,2018/2019,male,1,False,train,men's club competition
+16,1,Champions League,2017/2018,male,1,False,train,men's club competition
+16,2,Champions League,2016/2017,male,1,False,train,men's club competition
+16,27,Champions League,2015/2016,male,1,False,train,men's club competition
+16,26,Champions League,2014/2015,male,1,False,train,men's club competition
+16,25,Champions League,2013/2014,male,1,False,train,men's club competition
+16,24,Champions League,2012/2013,male,1,False,train,men's club competition
+16,23,Champions League,2011/2012,male,1,False,train,men's club competition
+16,22,Champions League,2010/2011,male,1,False,train,men's club competition
+16,21,Champions League,2009/2010,male,1,False,train,men's club competition
+16,41,Champions League,2008/2009,male,1,False,train,men's club competition
+16,39,Champions League,2006/2007,male,1,False,train,men's club competition
+16,37,Champions League,2004/2005,male,1,False,train,men's club competition
+16,44,Champions League,2003/2004,male,1,False,train,men's club competition
+16,76,Champions League,1999/2000,male,1,False,train,men's club competition
+16,277,Champions League,1972/1973,male,1,False,exclude,season before 1999: different era/coverage
+16,71,Champions League,1971/1972,male,1,False,exclude,season before 1999: different era/coverage
+16,276,Champions League,1970/1971,male,1,False,exclude,season before 1999: different era/coverage
+223,282,Copa America,2024,male,32,False,exclude,national-team/other competition: not club training data
+87,84,Copa del Rey,1983/1984,male,1,False,exclude,season before 1999: different era/coverage
+87,268,Copa del Rey,1982/1983,male,1,False,exclude,season before 1999: different era/coverage
+87,279,Copa del Rey,1977/1978,male,1,False,exclude,season before 1999: different era/coverage
+37,281,FA Women's Super League,2023/2024,female,132,False,exclude,women's competition: excluded from v1 training
+37,90,FA Women's Super League,2020/2021,female,131,False,exclude,women's competition: excluded from v1 training
+37,42,FA Women's Super League,2019/2020,female,87,False,exclude,women's competition: excluded from v1 training
+37,4,FA Women's Super League,2018/2019,female,107,False,exclude,women's competition: excluded from v1 training
+1470,274,FIFA U20 World Cup,1979,male,1,False,exclude,national-team/other competition: not club training data
+43,106,FIFA World Cup,2022,male,64,True,test,held-out test set
+43,3,FIFA World Cup,2018,male,64,False,exclude,national-team/other competition: not club training data
+43,55,FIFA World Cup,1990,male,1,False,exclude,national-team/other competition: not club training data
+43,54,FIFA World Cup,1986,male,3,False,exclude,national-team/other competition: not club training data
+43,51,FIFA World Cup,1974,male,6,False,exclude,national-team/other competition: not club training data
+43,272,FIFA World Cup,1970,male,6,False,exclude,national-team/other competition: not club training data
+43,270,FIFA World Cup,1962,male,1,False,exclude,national-team/other competition: not club training data
+43,269,FIFA World Cup,1958,male,2,False,exclude,national-team/other competition: not club training data
+135,281,Frauen Bundesliga,2023/2024,female,132,False,exclude,women's competition: excluded from v1 training
+1238,108,Indian Super league,2021/2022,male,115,False,train,men's club competition
+11,90,La Liga,2020/2021,male,35,True,train,men's club competition
+11,42,La Liga,2019/2020,male,33,False,train,men's club competition
+11,4,La Liga,2018/2019,male,34,False,train,men's club competition
+11,1,La Liga,2017/2018,male,36,False,train,men's club competition
+11,2,La Liga,2016/2017,male,34,False,train,men's club competition
+11,27,La Liga,2015/2016,male,380,False,train,men's club competition
+11,26,La Liga,2014/2015,male,38,False,train,men's club competition
+11,25,La Liga,2013/2014,male,31,False,train,men's club competition
+11,24,La Liga,2012/2013,male,32,False,train,men's club competition
+11,23,La Liga,2011/2012,male,37,False,train,men's club competition
+11,22,La Liga,2010/2011,male,33,False,train,men's club competition
+11,21,La Liga,2009/2010,male,35,False,train,men's club competition
+11,41,La Liga,2008/2009,male,31,False,train,men's club competition
+11,40,La Liga,2007/2008,male,27,False,train,men's club competition
+11,39,La Liga,2006/2007,male,26,False,train,men's club competition
+11,38,La Liga,2005/2006,male,17,False,train,men's club competition
+11,37,La Liga,2004/2005,male,7,False,train,men's club competition
+11,278,La Liga,1973/1974,male,1,False,exclude,season before 1999: different era/coverage
+182,281,Liga F,2023/2024,female,240,False,exclude,women's competition: excluded from v1 training
+81,48,Liga Profesional,1997/1998,male,1,False,exclude,national-team/other competition: not club training data
+81,275,Liga Profesional,1981,male,1,False,exclude,national-team/other competition: not club training data
+7,235,Ligue 1,2022/2023,male,32,True,train,men's club competition
+7,108,Ligue 1,2021/2022,male,26,True,train,men's club competition
+7,27,Ligue 1,2015/2016,male,377,False,train,men's club competition
+44,107,Major League Soccer,2023,male,6,True,train,men's club competition
+116,68,North American League,1977,male,1,False,exclude,national-team/other competition: not club training data
+49,107,NWSL,2023,female,137,False,exclude,women's competition: excluded from v1 training
+49,3,NWSL,2018,female,36,False,exclude,women's competition: excluded from v1 training
+2,27,Premier League,2015/2016,male,380,False,train,men's club competition
+2,44,Premier League,2003/2004,male,38,False,train,men's club competition
+12,27,Serie A,2015/2016,male,380,False,train,men's club competition
+12,86,Serie A,1986/1987,male,1,False,exclude,season before 1999: different era/coverage
+131,281,Serie A Women,2023/2024,female,130,False,exclude,women's competition: excluded from v1 training
+55,282,UEFA Euro,2024,male,51,True,test,held-out test set
+55,43,UEFA Euro,2020,male,51,True,exclude,national-team/other competition: not club training data
+35,75,UEFA Europa League,1988/1989,male,3,False,exclude,national-team/other competition: not club training data
+53,315,UEFA Women's Euro,2025,female,31,True,exclude,women's competition: excluded from v1 training
+53,106,UEFA Women's Euro,2022,female,31,True,exclude,women's competition: excluded from v1 training
+72,107,Women's World Cup,2023,female,64,True,exclude,women's competition: excluded from v1 training
+72,30,Women's World Cup,2019,female,52,False,exclude,women's competition: excluded from v1 training
