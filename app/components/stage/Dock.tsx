@@ -2,7 +2,7 @@
 import type { Decision } from "@jaldi/engine";
 import * as ToggleGroup from "@radix-ui/react-toggle-group";
 import * as Tooltip from "@radix-ui/react-tooltip";
-import { CircleHelp, Pause, Play, ScanEye, SlidersHorizontal, Volume2, VolumeX } from "lucide-react";
+import { CircleHelp, Pause, Play, ScanEye, Sparkles, Volume2, VolumeX } from "lucide-react";
 import { chOf, momentTime, TIER_LABEL } from "../../lib/alerts";
 import type { DemoData } from "../../lib/loader";
 import { sting } from "../../lib/sound";
@@ -72,7 +72,7 @@ export function Dock({ data, alerts, onGuide }: { data: DemoData; alerts: Decisi
           </ToggleGroup.Root>
           <div className="ml-auto flex gap-1 sm:gap-2">
             <button id="tour-xray" className={icon} aria-pressed={s.xray} onClick={() => s.setXray(!s.xray)}><ScanEye size={16} aria-hidden /><span className="sr-only sm:not-sr-only">X-ray</span></button>
-            <button id="tour-prefs" className={icon} onClick={() => s.setPrefsOpen(true)}><SlidersHorizontal size={16} aria-hidden /><span className="sr-only sm:not-sr-only">Personalise the AI</span></button>
+            <button id="tour-prefs" className={icon} onClick={() => { document.getElementById("tour-brief")?.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => document.getElementById("brief-text")?.focus({ preventScroll: true }), 400); }}><Sparkles size={16} aria-hidden /><span className="sr-only sm:not-sr-only">Brief the AI</span></button>
             <button className={icon} aria-pressed={s.sound} onClick={() => { s.setSound(!s.sound); if (!s.sound) sting(); }} aria-label={s.sound ? "Sound on" : "Sound off"}>
               {s.sound ? <Volume2 size={16} aria-hidden /> : <VolumeX size={16} aria-hidden />}</button>
             <button className={icon} onClick={onGuide}><CircleHelp size={16} aria-hidden /><span className="sr-only sm:not-sr-only">Guide</span></button>

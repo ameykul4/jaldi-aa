@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { DEFAULT_CONFIG, type EngineConfig } from "../src/index";
+import { DEFAULT_CONFIG, type Appetite, type EngineConfig } from "../src/index";
 import {
   PARAMS, PERSONA_LABEL, bigMoments, contextFor, emptyCounts, loadIndex, loadNight, loadTimeline, merge, runCloseGame, runEveryEvent, runJaldi, runRandom,
   score, summarize, withCfg, type Counts, type Over, type PersonaKind,
@@ -18,7 +18,7 @@ type Sys = "jaldi" | "every_event" | "close_game" | "random";
 interface NightRun { id: string; counts: Record<string, Counts> }
 
 /** Runs every night x followed team x persona with a given system; returns counts keyed "system|persona". */
-function runNights(ids: string[], systems: Sys[], cfg: EngineConfig): NightRun[] {
+function runNights(ids: string[], systems: Sys[], cfg: EngineConfig, appetite: Appetite = "big"): NightRun[] {
   const rnd = lcg(42);
   return ids.map((nid) => {
     const night = loadNight(nid), matches = night.match_ids.map(loadTimeline), counts: Record<string, Counts> = {};
@@ -27,7 +27,7 @@ function runNights(ids: string[], systems: Sys[], cfg: EngineConfig): NightRun[]
       const big = bigMoments(team, matches, night);
       for (const p of PERSONAS) {
         const ctx = contextFor(p, team, matches);
-        const jaldi = runJaldi(team, p, matches, cfg, night);
+        const jaldi = runJaldi(team, p, matches, cfg, night, appetite);
         const by: Record<Sys, () => Counts> = {
           jaldi: () => score(jaldi, big, matches, ctx, dur),
           every_event: () => score(runEveryEvent(team, matches), big, matches, ctx, dur),
@@ -140,6 +140,60 @@ function refine() {
   console.log(JSON.stringify({ chosen: best.over, recall_before_screen: best.s.recall_before_screen, precision: best.s.precision, apm: best.s.alerts_per_match, edge: res.on_grid_edge_after_refine }, null, 1));
 }
 
+/**
+ * CR-3 alert appetite. For each preset, pick the price/T1-T2 margin scale on TOURNAMENT-VALIDATION nights whose mean alerts/match
+ * (pooled over the three personas) is closest to the human's target, subject to 0 outcome-revealing alerts and T3 <= 1 per night.
+ * Then evaluate each chosen preset once on test. Output: pipeline/reports/07_appetite.json.
+ */
+function appetite() {
+  const prev = JSON.parse(readFileSync(join(OUT, "07_calibration.json"), "utf8"));
+  const base: EngineConfig = withCfg(prev.chosen as Over);
+  const TARGET = { hooked: 6.5 };
+  const grid = [1, 0.8, 0.65, 0.5, 0.4, 0.3, 0.25, 0.2, 0.15, 0.1, 0.07, 0.05];
+  const val: Record<string, unknown> = {}, chosen: Record<string, number> = { big: 1 };
+  const evalScale = (a: Appetite, scale: number, ids: string[], systems: Sys[] = ["jaldi"]) => {
+    const cfg: EngineConfig = { ...base, appetite: { ...base.appetite, [a]: { ...base.appetite[a], scale } } };
+    const runs = runNights(ids, systems, cfg, a);
+    let all = emptyCounts(); for (const p of PERSONAS) all = merge(all, pool(runs, `jaldi|${p}`));
+    return { runs, all: summarize(all), per: Object.fromEntries(PERSONAS.map((p) => [p, summarize(pool(runs, `jaldi|${p}`))])) };
+  };
+  for (const a of ["balanced", "hooked"] as const) {
+    const rows = grid.map((scale) => { const r = evalScale(a, scale, idx.nights_tourval); return { scale, apm: r.all.alerts_per_match, prec: r.all.precision, rbs: r.all.recall_before_screen, rev: r.all.outcome_revealing_share, t3x: r.all.t3_excess, per: Object.fromEntries(Object.entries(r.per).map(([k, v]) => [k, v.alerts_per_match])) }; });
+    const ok = rows.filter((r) => r.rev === 0 && r.t3x === 0);
+    // balanced = the scale that catches the most big moments before the screen; hooked = the human's 6-7 alerts per match for the
+    // casual multitasker (office persona: busy, streaming), i.e. office alerts/match closest to 6.5
+    const best = a === "balanced"
+      ? [...ok].sort((x, y) => y.rbs - x.rbs || y.prec - x.prec)[0]!
+      : [...ok].sort((x, y) => Math.abs(x.per.office! - TARGET.hooked) - Math.abs(y.per.office! - TARGET.hooked))[0]!;
+    chosen[a] = best.scale; val[a] = { rule: a === "balanced" ? "max recall_before_screen (pooled)" : "office alerts/match closest to 6.5", grid: rows, chosen: best };
+    console.log(a, "-> scale", best.scale, "val apm", best.apm.toFixed(2), "office", best.per.office!.toFixed(2), "prec", best.prec.toFixed(3), "rbs", best.rbs.toFixed(3));
+  }
+  if (process.env.VAL_ONLY === "1") { for (const a of ["balanced", "hooked"]) console.log(a, JSON.stringify((val[a] as { grid: unknown[] }).grid)); const b = evalScale("big", 1, idx.nights_tourval); console.log("VAL big", b.all.alerts_per_match.toFixed(2), b.all.precision.toFixed(3), b.all.recall_before_screen.toFixed(3)); return; }
+  const test: Record<string, unknown> = {};
+  for (const a of ["big", "balanced", "hooked"] as const) {
+    const r = evalScale(a, chosen[a]!, idx.nights_test, ["jaldi", "every_event"]);
+    const ev = (p: string) => summarize(pool(r.runs, `every_event|${p}`));
+    test[a] = { scale: chosen[a], pooled: r.all, per_persona: r.per, every_event: Object.fromEntries(PERSONAS.map((p) => [p, ev(p)])) };
+    console.log("TEST", a, Object.fromEntries(PERSONAS.map((p) => [p, { apm: +r.per[p]!.alerts_per_match.toFixed(2), prec: +r.per[p]!.precision.toFixed(3), rbs: +r.per[p]!.recall_before_screen.toFixed(3), rev: r.per[p]!.outcome_revealing_share }])));
+  }
+  writeFileSync(join(OUT, "07_appetite.json"), JSON.stringify({ method: "scale chosen on tournament-validation nights (closest mean alerts/match to target, 0 outcome-revealing, T3<=1/night); test evaluated once", chosen, validation: val, test }, null, 1));
+}
+
+/** Compact app export of the appetite test results (office + multi-game personas, Jaldi per preset and the every-event baseline). */
+function appetiteExport() {
+  const r = JSON.parse(readFileSync(join(OUT, "07_appetite.json"), "utf8"));
+  const keep = (x: Record<string, number>) => ({ alerts_per_match: x.alerts_per_match, precision: x.precision, recall_before_screen: x.recall_before_screen, outcome_revealing_share: x.outcome_revealing_share });
+  const test: Record<string, Record<string, unknown>> = {};
+  for (const a of ["big", "balanced", "hooked"]) test[a] = Object.fromEntries(["office", "multi_game"].map((p) => [p, keep(r.test[a].per_persona[p])]));
+  test.every_event = Object.fromEntries(["office", "multi_game"].map((p) => [p, keep(r.test.big.every_event[p])]));
+  const out = { source: "pipeline/reports/07_appetite.json (scripts/backtest.ts appetite)", n_nights: idx.nights_test.length, chosen: r.chosen,
+    validation_office_alerts_per_match: { balanced: r.validation.balanced.chosen.per.office, hooked: r.validation.hooked.chosen.per.office }, test };
+  writeFileSync(join(dirname(fileURLToPath(import.meta.url)), "../../../app/public/data/appetite.json"), JSON.stringify(out, null, 1));
+  console.log(JSON.stringify(out.test));
+}
+
 if (mode === "calibrate") calibrate();
+else if (mode === "appetite") { appetite(); appetiteExport(); }
+else if (mode === "appetite-export") appetiteExport();
 else if (mode === "refine") refine();
 else test(JSON.parse(process.argv[3] ?? "{}") as Over);

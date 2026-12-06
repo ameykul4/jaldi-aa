@@ -1,0 +1,71 @@
+{
+ "source": "pipeline/reports/07_appetite.json (scripts/backtest.ts appetite)",
+ "n_nights": 14,
+ "chosen": {
+  "big": 1,
+  "balanced": 0.25,
+  "hooked": 0.07
+ },
+ "validation_office_alerts_per_match": {
+  "balanced": 4.416666666666667,
+  "hooked": 6.369791666666667
+ },
+ "test": {
+  "big": {
+   "office": {
+    "alerts_per_match": 1.4107142857142858,
+    "precision": 0.7468354430379747,
+    "recall_before_screen": 0.4144736842105263,
+    "outcome_revealing_share": 0
+   },
+   "multi_game": {
+    "alerts_per_match": 0.9642857142857143,
+    "precision": 0.9629629629629629,
+    "recall_before_screen": 0.3793103448275862,
+    "outcome_revealing_share": 0
+   }
+  },
+  "balanced": {
+   "office": {
+    "alerts_per_match": 4.794642857142857,
+    "precision": 0.43947858472998136,
+    "recall_before_screen": 0.756578947368421,
+    "outcome_revealing_share": 0
+   },
+   "multi_game": {
+    "alerts_per_match": 3.4464285714285716,
+    "precision": 0.5647668393782384,
+    "recall_before_screen": 0.7344827586206897,
+    "outcome_revealing_share": 0
+   }
+  },
+  "hooked": {
+   "office": {
+    "alerts_per_match": 6.678571428571429,
+    "precision": 0.22994652406417113,
+    "recall_before_screen": 0.5032894736842105,
+    "outcome_revealing_share": 0
+   },
+   "multi_game": {
+    "alerts_per_match": 6.080357142857143,
+    "precision": 0.26138032305433184,
+    "recall_before_screen": 0.5103448275862069,
+    "outcome_revealing_share": 0
+   }
+  },
+  "every_event": {
+   "office": {
+    "alerts_per_match": 2.607142857142857,
+    "precision": 0.4452054794520548,
+    "recall_before_screen": 0.42105263157894735,
+    "outcome_revealing_share": 0.8082191780821918
+   },
+   "multi_game": {
+    "alerts_per_match": 2.607142857142857,
+    "precision": 0.4452054794520548,
+    "recall_before_screen": 0.4413793103448276,
+    "outcome_revealing_share": 0.8082191780821918
+   }
+  }
+ }
+}

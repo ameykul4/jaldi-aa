@@ -15,13 +15,15 @@ test("landing explains the problem, the product and the results from registered 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Never miss the moment that matters to you.");
   await expect(page.getByText("of Dream11 users are on a second screen during live matches.")).toBeVisible();
   await expect(page.getByRole("link", { name: "Inc42, March 2026" })).toHaveAttribute("href", /inc42\.com/);
-  const bt = JSON.parse(readFileSync("public/data/backtest.json", "utf8"));
-  const j = bt.groups["jaldi|office"], e = bt.groups["every_event|office"];
+  await expect(page.getByRole("link", { name: "Bango, June 2026" })).toHaveAttribute("href", /bango|stocktitan|globenewswire/i);
+  await expect(page.getByRole("img", { name: /Goal danger across Japan v Spain/ })).toBeVisible();
+  const ap = JSON.parse(readFileSync("public/data/appetite.json", "utf8"));
+  const pc = (x: number) => `${Math.round(x * 100)}%`;
   const results = page.locator("#results");
-  await expect(results).toContainText(j.alerts_per_match.toFixed(1));
-  await expect(results).toContainText(`vs ${e.alerts_per_match.toFixed(1)}`);
-  await expect(results).toContainText(`vs ${Math.round(e.outcome_revealing_share * 100)}%`);
-  await expect(results).toContainText(`${Math.round(j.recall_before_screen * 100)}%`);
+  await expect(results).toContainText(pc(ap.test.balanced.office.recall_before_screen));
+  await expect(results).toContainText(`vs ${pc(ap.test.every_event.office.recall_before_screen)}`);
+  await expect(results).toContainText(`vs ${pc(ap.test.every_event.office.outcome_revealing_share)}`);
+  await expect(results).toContainText(ap.test.hooked.office.alerts_per_match.toFixed(1));
 });
 
 test("story: spotlights are the engine's real pre-moment calls, with auto-pause and captions", async ({ page }) => {
@@ -32,13 +34,19 @@ test("story: spotlights are the engine's real pre-moment calls, with auto-pause 
   await page.keyboard.press("ArrowRight");
   await expect(story).toContainText("Without Jaldi Aa");
   await page.keyboard.press("ArrowRight");
-  // spotlight 1: the corner to Germany at 4627 s, called before the kick
-  await expect(story).toContainText("Corner to Germany, other game", { timeout: 20_000 });
+  // on the way, live commentary from the engine (never a static "watching…" filler)
+  await expect(story).toContainText(/Fast-forward to|Nazar rakh/);
+  // spotlight 1: a look-up nudge in the game you are watching
+  await expect(story).toContainText("Nazar rakh, in your own game", { timeout: 30_000 });
+  await expect(phone(page)).toContainText("Nazar rakh");
+  await page.getByRole("button", { name: "Next" }).click();
+  // spotlight 2: the corner to Germany at 4627 s, called before the kick
+  await expect(story).toContainText("Corner to Germany, other game", { timeout: 30_000 });
   await expect(story).toContainText(/called you \d+ s before the kick/);
   await expect(phone(page)).toContainText("Switch kar");
   await expect(phone(page)).toContainText("Corner to Germany");
   await page.getByRole("button", { name: "Next" }).click();
-  await expect(story).toContainText("Free kick to Costa Rica, other game", { timeout: 20_000 });
+  await expect(story).toContainText("Free kick to Costa Rica, other game", { timeout: 30_000 });
   await expect(story).toContainText("Spain's chance of going through");
 });
 
@@ -81,18 +89,23 @@ test("teaching it: 'Too much' raises the price; preferences parse on the rules f
   await seek(page, 5075);
   await phone(page).getByRole("button", { name: "Too much" }).click();
   await expect(phone(page)).toContainText("×0.98");
-  await page.getByRole("button", { name: "Personalise the AI" }).click();
-  const dlg = page.getByRole("dialog");
-  await dlg.getByLabel("Your preferences").fill("Germany fan, hate Spain. No voice please.");
-  await dlg.getByRole("button", { name: "Apply" }).click();
-  await expect(dlg.getByRole("list", { name: "Parsed profile" })).toContainText("Follows Germany");
-  await expect(dlg.getByRole("list", { name: "Parsed profile" })).toContainText("Against Spain");
-  await expect(dlg).toContainText("Read by rules");
+  const brief = page.getByRole("region", { name: "Brief your agent" });
+  await brief.getByLabel("Your preferences").fill("Germany fan, hate Spain. No voice please.");
+  await brief.getByRole("button", { name: "Brief it" }).click();
+  await expect(brief.getByRole("list", { name: "Parsed profile" })).toContainText("Follows Germany");
+  await expect(brief.getByRole("list", { name: "Parsed profile" })).toContainText("Against Spain");
+  await expect(brief).toContainText("Read by rules");
+  await expect(brief).toContainText("in Costa Rica v Germany"); // the whole-night plan, split per match
+  // the call appetite re-plans the night: fewer calls on "Big moments only" than on "Keep me hooked"
+  const planned = async () => Number(await brief.locator("b.display").first().textContent());
+  await brief.getByRole("radio", { name: "Keep me hooked" }).click(); await page.waitForTimeout(1500); const hooked = await planned();
+  await brief.getByRole("radio", { name: "Big moments only" }).click(); await page.waitForTimeout(1500); const big = await planned();
+  expect(hooked).toBeGreaterThan(big);
 });
 
 test("first-visit tour shows once and can be reopened", async ({ page }) => {
   await open(page, true);
-  await expect(page.locator(".driver-popover")).toContainText("This is the match you're watching.");
+  await expect(page.locator(".driver-popover")).toContainText("You're watching Japan v Spain", { timeout: 15_000 });
   await page.keyboard.press("Escape");
   await page.reload(); await page.locator("#tour-phone").waitFor(); await page.waitForTimeout(1200);
   await expect(page.locator(".driver-popover")).toHaveCount(0);

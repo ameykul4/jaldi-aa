@@ -78,3 +78,13 @@ export const backtestSchema = z.object({
 export type Backtest = z.infer<typeof backtestSchema>;
 
 export const storyTextsSchema = z.object({ source: z.string(), flavour: z.record(z.string(), z.string()) });
+
+/** CR-3 alert-appetite results (test set), exported by packages/engine/scripts/backtest.ts appetite-export. */
+const apStats = z.object({ alerts_per_match: z.number(), precision: z.number(), recall_before_screen: z.number(), outcome_revealing_share: z.number() });
+const apPersonas = z.object({ office: apStats, multi_game: apStats });
+export const appetiteSchema = z.object({
+  n_nights: z.number(), chosen: z.record(z.string(), z.number()),
+  validation_office_alerts_per_match: z.object({ balanced: z.number(), hooked: z.number() }),
+  test: z.object({ big: apPersonas, balanced: apPersonas, hooked: apPersonas, every_event: apPersonas }),
+});
+export type AppetiteFile = z.infer<typeof appetiteSchema>;

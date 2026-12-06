@@ -1,4 +1,5 @@
 export type Tier = 0 | 1 | 2 | 3;
+export type Appetite = "big" | "balanced" | "hooked";
 export type Action = "none" | "nudge" | "switch" | "open";
 export type Suppressed =
   | "threshold"
@@ -32,6 +33,8 @@ export interface FanProfile {
     wakeList: string[];
     /** CR-2: the fan asked to be called for set pieces ("call me for set pieces"). See EngineConfig.optInS. */
     callFor?: { setPieces?: boolean };
+    /** CR-3: how often the fan wants to be called. Scales the price and the T1/T2 margins (never T3). Default "big". */
+    appetite?: Appetite;
   };
   streamDelayS: { ott: number; cable: number; stadium: number };
   budget: { perMatch: number; perHour: number };

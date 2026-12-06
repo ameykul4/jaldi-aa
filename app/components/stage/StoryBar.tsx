@@ -7,6 +7,10 @@ import { fetchValidated, type DemoData } from "../../lib/loader";
 import { backtestSchema, type Backtest } from "../../lib/schemas";
 import { useScene } from "../../lib/store";
 import { liveHas, spotlightCaption, SPOTLIGHTS, type PersonaFile, type PersonaRow } from "../../lib/story";
+import { liveLine } from "../../lib/narrate";
+import { tourSeen } from "./tour";
+import { minuteAt } from "../../lib/frames";
+import { appetiteSchema, type AppetiteFile } from "../../lib/schemas";
 
 type Step = { kind: "night" | "without" | "spot" | "results"; id?: string };
 export const STEPS: Step[] = [{ kind: "night" }, { kind: "without" }, ...SPOTLIGHTS.map((id) => ({ kind: "spot" as const, id })), { kind: "results" }];
@@ -14,12 +18,14 @@ const pct = (x: number) => `${Math.round(x * 100)}%`;
 
 /** Cinema-subtitle narration under the stage. Each step sets the real engine inputs; spotlights auto-pause on real decisions. */
 export function StoryBar({ data }: { data: DemoData }) {
-  const step = useScene((s) => s.story), w = useScene((s) => s.w), alerts = useScene((s) => s.alerts), playing = useScene((s) => s.playing);
+  const step = useScene((s) => s.story), w = useScene((s) => s.w), alerts = useScene((s) => s.alerts), log = useScene((s) => s.log);
   const [rows, setRows] = useState<PersonaRow[]>([]);
   const [bt, setBt] = useState<Backtest | null>(null);
+  const [ap, setAp] = useState<AppetiteFile | null>(null);
   useEffect(() => {
     fetch("/data/demo/persona_decisions.json").then((r) => r.json()).then((j: PersonaFile) => setRows(j.watching_ch1.emitted)).catch(() => setRows([]));
     fetchValidated("backtest.json", backtestSchema).then(setBt).catch(() => setBt(null));
+    fetchValidated("appetite.json", appetiteSchema).then(setAp).catch(() => setAp(null));
   }, []);
 
   const go = (n: number) => {
@@ -27,13 +33,15 @@ export function StoryBar({ data }: { data: DemoData }) {
     if (n < 0) return;
     if (n >= STEPS.length) { st.setStory(null); return; }
     const s = STEPS[n]!;
+    if (n === 0 || st.story === null) st.resetDemo();
     st.setStory(n); st.setPlaying(false); st.setPauseAt(null); st.setXray(false);
     if (s.kind !== "results") { st.setPersona("watching"); st.resetWatch("ch1"); }
     if (s.kind === "night") { st.setWithJaldi(true); st.seek(0); }
     if (s.kind === "without") { st.setWithJaldi(false); st.seek(0); st.setSpeed(16); st.setPauseAt(4100); st.setPlaying(true); }
     if (s.kind === "spot") {
       const r = rows.find((x) => x.id === s.id); if (!r) return;
-      st.setWithJaldi(true); st.seek(Math.max(0, r.t - 16)); st.setSpeed(4); st.setPauseAt(r.t + 1); st.setPlaying(true);
+      // fast-forward the two minutes before the call at 16x with live commentary from the engine, then stop on the call
+      st.setWithJaldi(true); st.seek(Math.max(0, r.t - 120)); st.setSpeed(16); st.setPauseAt(r.t + 1); st.setPlaying(true);
     }
     if (s.kind === "results") { st.setWithJaldi(true); }
   };
@@ -47,8 +55,11 @@ export function StoryBar({ data }: { data: DemoData }) {
   });
   // start from the hero/nav buttons (#demo-story)
   useEffect(() => {
-    const start = () => { if (location.hash === "#demo-story" && rows.length) { go(0); document.getElementById("demo")?.scrollIntoView({ behavior: "smooth" }); } };
-    start(); window.addEventListener("hashchange", start); return () => window.removeEventListener("hashchange", start);
+    // a first-time visitor sees the guide first (Stage fires "jaldi:story" when it closes); a returning one goes straight in
+    const begin = () => { if (rows.length) { go(0); document.getElementById("demo")?.scrollIntoView({ behavior: "smooth" }); } };
+    const start = () => { if (location.hash === "#demo-story" && tourSeen()) begin(); };
+    start(); window.addEventListener("hashchange", start); window.addEventListener("jaldi:story", begin);
+    return () => { window.removeEventListener("hashchange", start); window.removeEventListener("jaldi:story", begin); };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- go reads the store directly
   }, [rows]);
 
@@ -71,12 +82,15 @@ export function StoryBar({ data }: { data: DemoData }) {
     const r = rows.find((x) => x.id === s.id);
     const here = r && w >= r.t && liveHas(alerts, r.id);
     if (r && here) ({ title, body } = spotlightCaption(r, data));
-    else { title = "With Jaldi Aa"; body = playing ? "Watching both games for you…" : "Press Next to continue."; }
+    else if (r) {
+      const tl = r.matchId === String(data.ch1.match_id) ? data.ch1 : data.ch2;
+      title = `Fast-forward to ${minuteAt(tl, r.t).label}`; body = liveLine(w, alerts, log, data).text;
+    } else { title = "Loading the night"; body = "Reading the engine's decisions…"; }
   }
   if (s.kind === "results") {
-    const j = bt?.groups["jaldi|office"], e = bt?.groups["every_event|office"];
+    const e = bt?.groups["every_event|office"], h = ap?.test.hooked.office, b = ap?.test.balanced.office;
     title = "Does it work?"; target = "tv";
-    body = j && e ? `On ${bt!.n_nights} unseen nights: ${j.alerts_per_match.toFixed(1)} alerts a match instead of ${e.alerts_per_match.toFixed(1)}, ${pct(j.outcome_revealing_share)} spoilers instead of ${pct(e.outcome_revealing_share)}, and the same catch rate.` : "Results are loading.";
+    body = e && h && b ? `On ${bt!.n_nights} nights the models never saw, an every-event app caught ${pct(e.recall_before_screen)} of big moments before the screen and ${pct(e.outcome_revealing_share)} of its pings told the score. Jaldi Aa on “Keep me hooked” (${h.alerts_per_match.toFixed(1)} calls a match) caught ${pct(h.recall_before_screen)}, on “Balanced” ${pct(b.recall_before_screen)}, with ${pct(h.outcome_revealing_share)} spoilers.` : "Results are loading.";
   }
   return (
     <div role="region" aria-label="Story" className="rounded-[var(--r-card)] bg-ink px-5 py-4 text-paper" data-coach={target}>

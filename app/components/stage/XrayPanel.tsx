@@ -7,15 +7,7 @@ import { frameAt, minuteAt } from "../../lib/frames";
 import type { DemoData } from "../../lib/loader";
 import { useScene } from "../../lib/store";
 import { useWhy } from "../../lib/useWhy";
-
-const HELD: Record<string, string> = {
-  threshold: "below your price", budget: "alert budget used up", cooldown: "cool-down after the last alert", collision: "a better moment at the same time",
-  stay: "you are already on the better game", repeat: "already called for this", dnd: "do not disturb", hysteresis: "no flip-flopping between games", late: "would arrive after your screen shows it",
-};
-const TRIG: Record<string, string> = {
-  peak: "peak pressure", sustained_pressure: "pressure", corner_awarded: "corner", free_kick_danger: "free kick", penalty_awarded: "penalty", goal_now: "big moment now",
-  stoppage_close_game: "stoppage time, close game", red_card: "red card", penalty_kick_now: "penalty now",
-};
+import { HELD, TRIG } from "../../lib/narrate";
 
 function Gauge({ name, bid, cost }: { name: string; bid: number; cost: number }) {
   const max = Math.max(bid, cost, 0.5) * 1.15, over = bid > cost;

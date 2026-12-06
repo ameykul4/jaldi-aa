@@ -15,7 +15,10 @@ export function useStageEngine(data: DemoData | null) {
     if (!data) return;
     const wk = new Worker(new URL("../../workers/engine.worker.ts", import.meta.url));
     worker.current = wk;
-    wk.onmessage = (e: MessageEvent<FromWorker>) => { if (e.data.type === "decisions" && e.data.reqId === req.current) setDecisions(e.data.emitted, e.data.log); };
+    wk.onmessage = (e: MessageEvent<FromWorker>) => {
+      if (e.data.type === "decisions" && e.data.reqId === req.current) setDecisions(e.data.emitted, e.data.log);
+      if (e.data.type === "plan") useScene.getState().setPlan({ byMatch: e.data.byMatch, total: e.data.total });
+    };
     const s = useScene.getState();
     wk.postMessage({ type: "init", ch1: data.ch1, ch2: data.ch2, table: data.table, profile: s.profile, context: CONTEXT } satisfies ToWorker);
     wk.postMessage({ type: "config", mode: s.mode, watchLog: s.watchLog, profile: s.profile } satisfies ToWorker);

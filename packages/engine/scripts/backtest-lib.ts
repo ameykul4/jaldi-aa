@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { DEFAULT_CONFIG, initialState, tick, type Context, type Decision, type EngineConfig, type FanProfile, type SignalFrame, type TriggerType } from "../src/index";
+import { DEFAULT_CONFIG, initialState, tick, type Appetite, type Context, type Decision, type EngineConfig, type FanProfile, type SignalFrame, type TriggerType } from "../src/index";
 
 export const BT_DIR = join(dirname(fileURLToPath(import.meta.url)), "../../../pipeline/data/backtest");
 
@@ -40,10 +40,11 @@ export const PERSONA_LABEL: Record<PersonaKind, string> = {
 };
 const PERSONA_SOURCE: Record<PersonaKind, "ott" | "cable"> = { night_owl: "cable", office: "ott", multi_game: "ott" };
 
-export function profileFor(team: string, budget = { perMatch: 3, perHour: 6 }): FanProfile {
+export function profileFor(team: string, appetite: Appetite = "big", cfg: EngineConfig = DEFAULT_CONFIG): FanProfile {
   return {
     entities: [{ type: "team", id: team, weight: 1, polarity: 1 }], linkedStakes: [{ teamId: team, weight: 1 }],
-    prefs: { tiersEnabled: { t1: true, t2: true, t3: true }, voice: true, wakeList: [] }, streamDelayS: PARAMS.delayS, budget, priceMultiplier: 1,
+    prefs: { tiersEnabled: { t1: true, t2: true, t3: true }, voice: true, wakeList: [], ...(appetite !== "big" ? { appetite } : {}) },
+    streamDelayS: PARAMS.delayS, budget: { ...cfg.appetite[appetite].budget }, priceMultiplier: 1,
   };
 }
 
@@ -115,8 +116,8 @@ const toAlert = (d: Decision, kickW: Map<string, number | null>): Alert => ({
   revealsOutcome: OUTCOME_TOKENS.test(d.copyKey.replace(/^t\d\.\w+\./, "").replace(/\.(followed|rival|player|table|other)$/, "")) && !d.copyKey.endsWith(".now"),
 });
 
-export function runJaldi(team: string, kind: PersonaKind, matches: Timeline[], cfg: EngineConfig, night?: Night): Alert[] {
-  const profile = profileFor(team), ctx = contextFor(kind, team, matches);
+export function runJaldi(team: string, kind: PersonaKind, matches: Timeline[], cfg: EngineConfig, night?: Night, appetite: Appetite = "big"): Alert[] {
+  const profile = profileFor(team, appetite, cfg), ctx = contextFor(kind, team, matches);
   const step = matches[0]!.step_s, end = Math.max(...matches.map((m) => m.end_wall_s));
   const kickW = new Map<string, number | null>();
   for (const m of matches) for (const t of m.triggers) kickW.set(`${m.match_id}:${t.type}:${t.team}:${Math.round(t.w)}`, t.kick_w ?? null);

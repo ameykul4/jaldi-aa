@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { DEFAULT_CONFIG, updateMultiplier, type Decision, type Feedback, type FanProfile } from "@jaldi/engine";
+import { DEFAULT_CONFIG, updateMultiplier, type Appetite, type Decision, type Feedback, type FanProfile } from "@jaldi/engine";
 import { DEMO_PERSONA, DEMO_PERSONA_NOTE } from "./profile";
 
 export type ChannelId = "ch1" | "ch2";
@@ -26,6 +26,8 @@ interface SceneState {
   setMode: (m: FanMode) => void; setPersona: (p: PersonaId) => void; setSound: (b: boolean) => void; dismiss: (id: string) => void;
   setDecisions: (alerts: Decision[], log: Decision[]) => void; setEnd: (w: number) => void;
   setProfile: (p: FanProfile, note: string) => void; giveFeedback: (momentId: string, fb: Feedback) => void; resetLearning: () => void;
+  resetDemo: () => void; setAppetite: (a: Appetite) => void;
+  plan: { byMatch: Record<string, number>; total: number } | null; setPlan: (p: { byMatch: Record<string, number>; total: number }) => void;
   setStory: (s: number | null) => void; setPrefsOpen: (b: boolean) => void; resetWatch: (ch: ChannelId) => void; setPauseAt: (w: number | null) => void;
 }
 
@@ -70,6 +72,11 @@ export const useScene = create<SceneState>((set, get) => ({
     set({ profile: { ...profile, priceMultiplier: updateMultiplier(profile.priceMultiplier, fb, DEFAULT_CONFIG) }, feedbackLog: [...feedbackLog, { momentId, fb }] });
   },
   resetLearning: () => set({ profile: { ...get().profile, priceMultiplier: get().baseMultiplier }, feedbackLog: [] }),
+  // the story always plays the canonical demo persona, whatever the visitor changed before
+  plan: null, setPlan: (plan) => set({ plan }),
+  resetDemo: () => set({ profile: DEMO_PERSONA, profileNote: DEMO_PERSONA_NOTE, feedbackLog: [], baseMultiplier: DEMO_PERSONA.priceMultiplier }),
+  // CR-3: alert appetite sets the preference and the preset's budget on the profile
+  setAppetite: (a) => { const p = get().profile; set({ profile: { ...p, prefs: { ...p.prefs, appetite: a }, budget: { ...DEFAULT_CONFIG.appetite[a].budget } } }); },
   setStory: (story) => set({ story }), setPrefsOpen: (prefsOpen) => set({ prefsOpen }), setPauseAt: (pauseAt) => set({ pauseAt }),
 }));
 

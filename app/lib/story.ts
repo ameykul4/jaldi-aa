@@ -8,10 +8,12 @@ import type { DemoData } from "./loader";
  * every id here is in its output; the live stage also only shows a callout when the live worker emitted the same alert.
  */
 export const SPOTLIGHTS = [
+  // CR-3 ("Keep me hooked" persona): one of each tier, in the night's own order
+  "watching_ch1:508:3857255:corner_awarded:away:507",
   "watching_ch1:4627:3857292:corner_awarded:away:4625",
   "watching_ch1:5071:3857292:free_kick_danger:home:5070",
-  "watching_ch1:5357:3857255:sustained_pressure:away:5355",
-  "watching_ch1:5598:3857292:corner_awarded:away:5597",
+  "watching_ch1:5112:3857292:goal_now:home:5110",
+  "watching_ch1:6378:3857255:stoppage_close_game:both:6376",
 ] as const;
 
 export interface PersonaRow {
@@ -30,8 +32,16 @@ export function spotlightCaption(r: PersonaRow, data: DemoData): { title: string
   const tl = r.matchId === String(data.ch1.match_id) ? data.ch1 : data.ch2;
   const team = teamOf(momentOf(r.id), tl.home.name, tl.away.name);
   const kind = r.trigger === "corner_awarded" ? "Corner" : r.trigger === "free_kick_danger" ? "Free kick" : r.trigger === "penalty_awarded" ? "Penalty" : "Pressure";
+  const qual = (t: string, w: number) => liveTable(data.table, data.ch1, data.ch2, w).find((x) => x.team === t)!.pQual;
+  if (r.trigger === "goal_now") {
+    return { title: "JALDI AA, the other game, now", body: `Something big just happened in ${tl.home.name} v ${tl.away.name}. Missed the free-kick call? This is your second chance: your stream is ~20 s behind the data, so the call lands before your screen shows it, and it never says what happened.` };
+  }
+  if (r.lookUp && r.trigger === "stoppage_close_game") {
+    return { title: "Nazar rakh, the last minutes", body: `Stoppage time in your game and it is close. Put the phone down: Japan's chance of going through is ${pct(qual("Japan", r.t))} and every second counts.` };
+  }
   if (r.lookUp) {
-    return { title: "Nazar rakh, in your own game", body: `Pressure building in ${tl.home.name} v ${tl.away.name}. A quiet nudge to look up from the chat, not a switch: you are already on this game.${r.next_moment ? "" : " Nothing came of it, which is why it was only a nudge."}` };
+    const lead = r.kick_lead_s !== null ? ` ${Math.round(r.kick_lead_s)} s before the kick` : "";
+    return { title: "Nazar rakh, in your own game", body: `${kind === "Pressure" ? `Pressure building in ${tl.home.name} v ${tl.away.name}` : `${kind} to ${team} in your game`}. A quiet nudge${lead} to look up from the chat: not a switch, you are already on this game.${r.next_moment ? "" : " Nothing came of it, which is why it was only a nudge."}` };
   }
   const lead = r.kick_lead_s !== null ? ` ${Math.round(r.kick_lead_s)} s before the kick` : "";
   let after = "";

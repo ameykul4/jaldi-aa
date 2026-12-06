@@ -71,13 +71,18 @@ export function budgetUsed(state: EngineState, t: number, profile: FanProfile, c
   return clamp(Math.max(hour / Math.max(1, profile.budget.perHour), match / Math.max(1, profile.budget.perMatch)), 0, 1);
 }
 
+/** CR-3: the fan's alert appetite (default 'big' = scale 1). */
+export const appetitePreset = (profile: FanProfile, cfg: EngineConfig) => cfg.appetite[profile.prefs.appetite ?? "big"];
+export const appetiteScale = (profile: FanProfile, cfg: EngineConfig, type?: string): number =>
+  type === "peak" ? 1 : appetitePreset(profile, cfg).scale;
+
 export function price(
-  state: EngineState, t: number, profile: FanProfile, ctx: Context, cfg: EngineConfig, watched: number, matchId: string,
+  state: EngineState, t: number, profile: FanProfile, ctx: Context, cfg: EngineConfig, watched: number, matchId: string, type?: string,
 ): number {
   const base = cfg.basePrice[ctx.mode.kind];
   const stay = ctx.mode.kind === "watching" ? cfg.stayFactor * watched : 0;
   const last = state.alerts[state.alerts.length - 1];
   const recency = last ? cfg.recencyPenalty * Math.exp(-(t - last.t) / cfg.recencyTauS) : 0;
   const pressure = cfg.budgetPressure * budgetUsed(state, t, profile, cfg, matchId);
-  return (base + stay + recency + pressure) * profile.priceMultiplier;
+  return (base + stay + recency + pressure) * profile.priceMultiplier * appetiteScale(profile, cfg, type);
 }

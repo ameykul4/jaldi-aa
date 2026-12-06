@@ -1,240 +1,260 @@
-# Jaldi Aa: never miss the moment that matters to *you*
+# Jaldi Aa ⚡ your match-day attention agent
 
-> A match-day attention companion, designed as a feature inside Dream11.
-> It watches every game you care about, predicts what is **about to** matter for you, and gets you to the right screen in time. The rest of the time it stays silent.
+> **Never miss the moment that matters to *you*.**
+> An autonomous AI agent, designed as a feature inside Dream11. It watches every live game you care about, predicts what is *about to* matter for you, and pulls you back to the right screen just in time. The rest of the time it stays silent.
 
-**Live demo:** https://jaldi-aa.vercel.app · **2-min video:** TBD (recorded by the author) · Built for the Dream11 FDE Internship assignment.
+**▶ Live demo:** https://jaldi-aa.vercel.app · **🎬 2-min walkthrough:** TBD (recorded by the author) · Built for the Dream11 FDE Internship assignment.
 
-Every number in this README is computed by code in this repo and listed, with the script that produced it, in [STATE.md › Numbers registry](STATE.md). Every claim about the world has a source in [STATE.md › Sources](STATE.md).
+Every number here is computed by code in this repo and listed, with the script that produced it, in [STATE.md › Numbers registry](STATE.md). Every claim about the world has a source in [STATE.md › Sources](STATE.md).
 
 ---
 
 ## Contents
-1. [The problem](#1-the-problem)
-2. [What fans told us](#2-what-fans-told-us)
-3. [The idea: an attention market](#3-the-idea-an-attention-market)
-4. [User journey](#4-user-journey)
-5. [How it works](#5-how-it-works)
-6. [The AI](#6-the-ai)
-7. [Does it work? Results](#7-does-it-work-results)
-8. [Try the demo](#8-try-the-demo)
-9. [Architecture](#9-architecture)
-10. [From demo to production at Dream11](#10-from-demo-to-production-at-dream11)
-11. [Design decisions](#11-design-decisions)
-12. [Limitations and honesty notes](#12-limitations-and-honesty-notes)
-13. [How I built it with AI](#13-how-i-built-it-with-ai)
-14. [Run it locally](#14-run-it-locally)
-15. [Credits and licences](#15-credits-and-licences)
+1. [😩 The problem: sport is losing the fight for attention](#-the-problem-sport-is-losing-the-fight-for-attention)
+2. [⚡ The solution: an attention agent](#-the-solution-an-attention-agent)
+3. [🧠 How the agent thinks](#-how-the-agent-thinks)
+4. [🧑‍🤝‍🧑 Human in the loop](#-human-in-the-loop)
+5. [🤖 The AI stack](#-the-ai-stack)
+6. [📊 Does it work?](#-does-it-work)
+7. [🎮 Try the demo](#-try-the-demo)
+8. [🏗️ System design: from demo to Dream11 scale](#️-system-design-from-demo-to-dream11-scale)
+9. [🛡️ Guardrails and golden scenarios](#️-guardrails-and-golden-scenarios)
+10. [⚠️ Honest notes](#️-honest-notes)
+11. [🛠️ How I built it, and how to run it](#️-how-i-built-it-and-how-to-run-it)
+12. [🙏 Credits and licences](#-credits-and-licences)
 
 ---
 
-## 1. The problem
+## 😩 The problem: sport is losing the fight for attention
 
-On a big night a fan's attention is split three ways:
+**Ninety minutes is long when a feed of reels is one thumb away.** Fans haven't stopped caring about the game. But a football match has long quiet spells, and in those spells the phone wins: reels, shorts, the group chat. The moment they care about doesn't wait for them to look up.
 
-- **Across games.** UCL league-phase Matchday 8 played all 18 matches at once, and qualification changed minute by minute ([SI](https://www.si.com/onsi/soccer/chelsea/news/why-napoli-vs-chelsea-will-kick-off-at-same-time-as-every-other-champions-league-game-revealed-01kfy4wed6rs), [Sofascore](https://www.sofascore.com/nl/news/ucl-round-8-review)).
-- **Across screens.** The match is on the TV while the watch-along and the group chat are on the phone. Dream11's own research reports that 80% of its users use a second screen ([Inc42](https://inc42.com/?p=553398)).
-- **Between the match and life.** Fans check their phones for updates at work ([Adgully](https://www.adgully.com/62-of-indian-cricket-fans-plan-to-skip-work-during-the-world-cup-60845.html)).
+- 📱 **58% of 18–34s** use a phone or tablet while watching live sport, and **about 1 in 2 young fans** (47% of 18–24s, 51% of 25–34s) say highlights are replacing live games for them ([Bango survey of 2,500 US adults, June 2026](https://www.stocktitan.net/news/BGOPF/51-of-gen-z-say-highlights-are-replacing-live-games-for-them-ilvedpygk1xf.html)).
+- 📲 **80% of Dream11 users** are on a second screen during live matches ([Dream11 research, quoted by Inc42](https://inc42.com/?p=553398)).
 
-Today's alerts fail them for six reasons:
+The live site draws this as a picture. It shows the real goal danger across Japan v Spain, minute by minute, from our model, next to where a fan's eyes go in the lulls. (The eyes track is illustrative.)
+
+Three fans we design for:
+
+- 🎞️ **The reel scroller.** The match is on and it's 0–0 in the 60th minute, so he opens reels. Then the crowd roars. By the time he looks up it's 1–0, and he gets the replay, not the moment. In football **one goal can decide the whole night**, and a replay doesn't feel the same.
+- 📺 **The multi-game fan.** Two games decide one table, like the World Cup Group E finale in this demo, or a Champions League night where **all 18 games kick off at once** ([SI](https://www.si.com/onsi/soccer/chelsea/news/why-napoli-vs-chelsea-will-kick-off-at-same-time-as-every-other-champions-league-game-revealed-01kfy4wed6rs)). A free kick in the *other* game could knock his team out, and he has no idea he should switch.
+- 💼 **The fan at work.** He's working, studying or commuting with the match in the background, and fans do check their phones at work for updates ([Adgully](https://www.adgully.com/62-of-indian-cricket-fans-plan-to-skip-work-during-the-world-cup-60845.html)). He wants to stay hooked without staring at a scorecard for 90 minutes.
+
+**Today's alerts don't bring them back. They make it worse:**
 
 | Root cause | What the fan feels |
 |---|---|
-| After the moment | The ping arrives, then they watch a replay. The tension is gone. |
-| Same for everyone | A wicket in a game they don't care about buzzes like their own team's last over. |
-| Per app, per game | Nobody compares across games. |
-| Context-blind | The same ping whether they are watching another game, in a meeting, or asleep. |
-| All look the same | They can't tell what matters without looking, so they ignore all of it. |
-| Delay-blind | The alert spoils the moment, or arrives too late to see it live. |
+| ⏰ After the moment | A "GOAL!" ping tells you what you missed, never what's coming. |
+| 📣 Equally loud | A corner in a game you don't care about buzzes like your team's last-minute penalty. |
+| 🙈 Spoilers | Data feeds run ahead of streams, and streams can lag up to ~30 s ([benjojo](https://blog.benjojo.co.uk/post/beating-the-broadcast-delay-world-cup)), so the ping lands *before* your screen shows the goal. |
+| 🧩 Per app, per game | Nobody compares across games or knows the table. |
+| 🙉 Context-blind | The same ping whether you're watching, in a meeting or asleep. |
 
-**Problem statement.** Fans juggle several live games, a second screen and their own lives, but nothing manages their attention across all of it. Alerts come from separate apps, after the moment, at the same volume for everything. So fans either drown in pings or switch them off and miss what mattered.
+So fans either mute everything and miss what they love, or drown in noise. Notification fatigue is real: one report puts opt-outs at 40% for 3–6 alerts a week ([The Tech Outlook](https://www.thetechoutlook.com/?p=225793)).
 
-**How might we** get a fan to the right screen at the right moment, across every game they care about, without ever spamming them?
+> **The question:** how do you bring a fan's attention back to the game at the right moment, across every game they care about, without ever spamming or spoiling it?
 
-## 2. What fans told us
+## ⚡ The solution: an attention agent
 
-Interviews: **TBD**. The author runs these and enters answers verbatim in [docs/research/interviews.md](docs/research/interviews.md). Nothing in this section is written until they exist, because quotes and counts only come from that file.
+**Jaldi Aa** ("come quick!", what every Indian fan yells from the TV room) is an **autonomous attention agent**. You brief it once, in your own words. From then on it:
 
-What is already sourced, from public reporting rather than interviews: notification fatigue is real (one report puts opt-out at 40% for 3 to 6 alerts a week, [source](https://www.thetechoutlook.com/?p=225793)), and spoiler-avoidance apps exist as prior art ([HideScore](https://apps.apple.com/app/hidescore/id6766885311)).
+1. **Perceives** every live game for you, event by event.
+2. **Predicts** what is about to matter: a penalty awarded, a dangerous free kick late in a tight game, a corner when one goal changes your team's qualification, a goal in the other match that moves *your* table.
+3. **Decides** whether it's worth your attention *right now*, based on how much you care, what you're doing (watching, busy, in a meeting, asleep), and whether you can still catch it.
+4. **Acts** by calling you in the right way, and only when it's worth it.
+5. **Learns** from your feedback, live.
 
-## 3. The idea: an attention market
+| Tier | Name | When | What you feel |
+|---|---|---|---|
+| 👀 T1 | **Nazar rakh** (keep an eye) | Something's building in your game | Soft nudge |
+| 🔁 T2 | **Switch kar** (switch) | The *other* game needs you | Rich card, head-start countdown to the kick, one tap switches channel |
+| 🚨 T3 | **JALDI AA** | The moment you'd never forgive missing | Room dims, phone flares, "Jaldi aa!" voice with a caption, at most once a night |
 
-*Your attention has a price. Every live game bids for it, every second. Only moments worth more than your price get through.*
+**Silence is the default.** One alert at a time, budgets per match and per hour, cool-downs, no repeats, never a spoiler.
 
-Five ideas:
+## 🧠 How the agent thinks
 
-1. **Foresight, not hindsight.** Bid on what is about to happen, not what just did.
-2. **Personal leverage.** How much a moment matters *for you*, across games and sports, on one scale.
-3. **Table leverage.** A game you don't support can matter because it moves *your* team's qualification.
-4. **Your stream delay is your head start.** Data feeds run ahead of streams (a feed leads TV by at least 4 s, HLS can be up to 30 s late, [source](https://blog.benjojo.co.uk/post/beating-the-broadcast-delay-world-cup)), so even an unpredictable moment can reach you, spoiler-free, before your screen shows it.
-5. **A signal you recognise without looking.** Three tiers, a "Jaldi aa!" voice for the rare top tier, and silence as the default.
+Jaldi Aa runs a continuous **perceive → predict → decide → act → learn** loop, every second, for every game you follow:
 
-| Tier | Name | Experience |
+```mermaid
+flowchart LR
+    A["👁️ PERCEIVE<br/>live event stream<br/>(passes, shots, fouls, cards, set pieces)"] --> B["🔮 PREDICT<br/>goal danger, win probability,<br/>table Monte Carlo"]
+    B --> C["⚖️ DECIDE<br/>attention market:<br/>bid vs your price + guardrails"]
+    C --> D["📲 ACT<br/>T1 / T2 / T3<br/>spoiler-safe, delay-aware"]
+    D --> E["🔁 LEARN<br/>Worth it? Too much?<br/>Call me more?"]
+    E --> C
+```
+
+**The core idea is an attention market.** Every live game *bids* for your attention, every second:
+
+```
+Bid   = Personal leverage × Imminence × Catchability
+Alert only if   Bid > Your price
+```
+
+- **Personal leverage:** how much this moment could swing the result *for the teams you care about*, including **table leverage** (a game you don't support that moves your team's chance of going through).
+- **Imminence:** how likely something big is in the next 60–120 s, from a calibrated goal-danger model plus set-piece triggers.
+- **Catchability:** whether you can still reach the screen in time, given your stream delay.
+- **Your price:** goes up when you're busy, already watching something bigger, or were called recently. It moves with your feedback.
+
+**🏁 Your stream delay is your head start.** Data feeds run ahead of video, so even an *unpredictable* goal can trigger a spoiler-free "look now" alert that reaches you **before your stream shows it**. If it would arrive too late, the agent stays quiet.
+
+![Decision flow](docs/architecture/2_decision.svg)
+
+## 🧑‍🤝‍🧑 Human in the loop
+
+The agent acts on its own, but the fan steers it at every step:
+
+- 🗣️ **Brief your agent.** Type or say "Japan fan, can't stand Germany, call me for set pieces, keep me hooked". An LLM turns that into a structured profile (validated JSON). If the model is unavailable, a rules parser does it. The demo shows the parsed profile and **re-plans the whole night** on the spot ("13 calls planned tonight, 7 in Japan v Spain, 6 in Costa Rica v Germany").
+- 🎚️ **Choose how often it calls you.** *Big moments only*, *Balanced* or *Keep me hooked*. Each preset is calibrated on validation data (see results).
+- 👍 **Feedback as reward.** Every alert has *Worth it / Too much / Call me more*. Each tap is a reward signal that updates your personal price **online**: "Too much" raises it by 15%, "Call me more" lowers it by 15%, bounded between 0.5× and 2×. The next decision already uses it. This is a bounded online update from human feedback, not a trained reinforcement-learning policy. That's deliberate: it is predictable, explainable and safe to ship.
+- 🔍 **X-ray: explainable decisions.** Open the agent's brain to see every game's bid against your price, every moment it held back and why, and a one-line "Why?" for each alert.
+- 🔒 **The LLM never decides whether to alert.** The deterministic engine decides. The LLM only understands you and explains the agent, and every explanation passes a spoiler guard (rule check first, model check second).
+
+## 🤖 The AI stack
+
+| Layer | What | Details |
 |---|---|---|
-| T0 | Quiet | Nothing. The default. |
-| T1 | Nazar rakh (keep an eye) | Soft nudge, eyes sticker |
-| T2 | Switch kar (switch) | Rich card, live preview, head-start countdown, one tap |
-| T3 | JALDI AA | Room dims, phone flares, voice. Rare: at most one a night. |
+| **Goal-danger model** | P(team scores in the next 60 s / 120 s) | LightGBM on 62 live-available time-series features (momentum windows, box entries, xG build-up, counter-attack speed, set-piece state). Recalibrated on held-out tournaments. |
+| **In-play result model** | P(win / draw / loss) every second | LightGBM multiclass with isotonic calibration |
+| **Table simulator** | P(qualify) for every team, live | Seeded Monte Carlo, 10,000 simulations, with points, goal difference, goals scored and head-to-head tie-breaks |
+| **Set-piece intelligence** | Which set pieces deserve your attention | Award-to-kick lead times measured on real data (median: corner 25.6 s, free kick 41.1 s, penalty 69.2 s), times a stakes score fitted on training data only |
+| **Decision engine (the agent's policy)** | The attention market | Pure, deterministic TypeScript with 83 tests and 100% branch coverage on the guardrails, running live in a Web Worker |
+| **LLM layer** | Understands *you* and explains itself | Groq-hosted model with structured output, zod-validated, versioned prompts, eval sets, cached demo paths and a deterministic fallback |
+| **Learning loop** | Adapts to each fan | Human feedback updates the per-fan price online, bounded |
 
-## 4. User journey
+**Trained on real data.** StatsBomb open event data: **2,294** men's club matches for training, **199** tournament matches for calibration and tuning (WC 2018, Euro 2020, AFCON 2023, Copa América 2024), and **115** held-out matches (WC 2022, Euro 2024) for testing. About **8.6M** events in total.
+
+**Live-parity rule.** The models only use fields a commercial *live* feed provides. 62 features are registered as live-available, and the training code refuses the 5 that aren't. So the same models would run unchanged on a real live match. StatsBomb 360 freeze-frames feed only the 3D TV, never a model.
+
+**Danger model on the test set** (60 s horizon): log-loss 0.06254 vs 0.06620 for the base rate, ROC-AUC 0.706, PR-AUC 0.0594 vs 0.0122 for the base rate. It is a usable but modest signal, so the agent leans on set pieces, table swings and the stream-delay head start too. Model cards: [docs/model-cards/](docs/model-cards/).
+
+## 📊 Does it work?
+
+Backtested on **14 held-out simultaneous group-final nights** (WC 2022 and Euro 2024), each replayed for four followed teams, office-worker persona. The baseline is an "every-event" app that pings on every goal, card and corner. Each call setting was calibrated on the validation nights and then evaluated on test once.
+
+| | Every-event app | **Big moments only** | **Balanced** | **Keep me hooked** |
+|---|---|---|---|---|
+| Alerts per match | 2.61 | **1.41** | **4.79** | **6.68** |
+| Precision (alert was a big moment) | 0.445 | **0.747** | 0.439 | 0.230 |
+| Big moments caught before they reach your screen | 0.421 | 0.414 | **0.757** | 0.503 |
+| Alerts that spoil the result | 0.808 | **0** | **0** | **0** |
+
+**The honest reading:**
+- **Balanced catches 76% of big moments before they hit your screen, against 42% for an every-event app, with zero spoilers.** The every-event app spoils 81% of the time.
+- **Big moments only** is the quiet setting. About 3 in 4 of its alerts are big moments (precision 0.747, 95% CI 0.667–0.814, about 15× random alerts at the same volume), but it catches no more than the every-event app (0.414, CI 0.359–0.481).
+- **Keep me hooked** gives about 6–7 calls a match, which is what a casual fan asked for. Past Balanced, extra calls start crowding out the big ones (recall falls from 0.757 to 0.503), so Balanced is the setting that catches the most.
+- **Recall *in advance* is low.** Most big moments are unpredictable, so most reach you as a "look now" head-start alert rather than a heads-up.
+
+Big moments were defined before any tuning: a goal, a penalty, a red card, a high-stakes set piece, a big chance (xG ≥ 0.3) in a followed team's match, or a goal elsewhere that moves a followed team's chance of qualifying by 0.10 or more. Full methodology, confidence intervals and failure cases: [pipeline/reports/07_backtest.md](pipeline/reports/07_backtest.md) and [pipeline/reports/07_appetite.json](pipeline/reports/07_appetite.json).
+
+## 🎮 Try the demo
+
+**The night:** FIFA World Cup 2022, Group E finale. **Japan v Spain** and **Costa Rica v Germany**, played at the same time. The table flipped again and again, and Germany went out. Real event data, replayed live, with the agent deciding in your browser.
+
+1. **The guide runs on your first visit.** It walks you through the TV, the phone, the brief, the timeline and X-ray, then hands over to the story.
+2. **Play the story** (about 3 minutes). It shows the night *without* Jaldi Aa (late pings, spoilers), then fast-forwards *with* it, narrating live what the agent sends and holds back, and stops on five real calls the engine made: two look-up nudges in your own game, two set pieces in the other game called before the kick, and a "JALDI AA, the other game, now" head start.
+3. **Brief your agent.** Type how you watch, pick a call setting, and watch the night re-plan.
+4. **Flip on X-ray** to see each game's bid against your price, and *why* the agent stayed quiet or called you.
+5. **Play in the sandbox** (`/sandbox`): a whole Premier League final day (nine real games at once) plus a cross-sport IPL chase.
+
+📺 The TV is reconstructed in 3D from real StatsBomb 360 tracking snapshots. **"Watch the real moment"** opens FIFA's official full match on YouTube at the exact second. Nothing is embedded or re-hosted.
 
 ![User journey](docs/architecture/1_journey.svg)
 
-The engine's eleven golden scenarios, each a passing test in `packages/engine/tests` with 100% branch coverage on the guardrails:
+## 🏗️ System design: from demo to Dream11 scale
 
-| # | Situation | What Jaldi Aa does |
+```mermaid
+flowchart TB
+    subgraph Ingest["Ingestion"]
+        F["Commercial live data feed"] --> N["Normaliser<br/>canonical events + corrections (VAR, deletions)"]
+    end
+    subgraph Stream["Real-time intelligence (per match)"]
+        N --> S["Match state service"]
+        S --> M["Model inference (in-process)"]
+        M --> T["Table simulator (per competition)"]
+    end
+    subgraph Fanout["Per-fan agent decisions"]
+        T --> G["Game-level gate<br/>(most events stop here)"]
+        G --> I["Inverted index<br/>team/player → interested fans"]
+        I --> D["Decision engine per fan<br/>budgets & cool-downs in Redis"]
+        D --> X["Collision window<br/>one alert per fan"]
+    end
+    subgraph Deliver["Delivery"]
+        X --> W["In-app (WebSocket)"]
+        X --> P["Push (FCM / APNs)<br/>time-sensitive for T3"]
+    end
+    P --> U["📱 Fan"]
+    W --> U
+    U -- "human feedback" --> D
+```
+
+- ⚡ **Latency.** Models and decisions take milliseconds. The real constraint is feed plus push delivery, which takes seconds. Success means **the alert lands before the moment reaches the fan's screen**.
+- 📈 **Scale.** Scoring millions of fans on every event doesn't work. A game-level gate drops most events, and an inverted index scores only the fans who care about that team or player.
+- 🔁 **Reliability.** Idempotent alerts (never repeated), corrections-aware (a VAR-cancelled goal rolls back), and under load T1 nudges are shed first while T3 is protected.
+- 🔌 **Pluggable sources.** A `SourceAdapter` interface. The demo uses a `ReplayAdapter` that streams real historical matches at real timing; production swaps in the live feed ([Hudl](https://www.hudl.com/blog/introducing-live-football-data-by-hudl), [Sportradar](https://developer.sportradar.com/soccer/reference/soccer-push-statistics), [deletions](https://docs.sportradar.com/live-data/introduction/change-log)). **Nothing downstream changes.**
+- 🚦 **Safe rollout, FDE-style.** Shadow mode on a live match (decide but don't send, compare with today's notifications), then internal dogfood, then a 1% A/B, behind a feature flag with a kill switch. It never touches fantasy or payments.
+- 📏 **Metrics.** Worth-it rate from the three taps, recall in time, alerts per user per match, opt-out rate, time to screen.
+
+More diagrams: [demo architecture](docs/architecture/3_demo_architecture.svg), [ML pipeline](docs/architecture/4_ml_pipeline.svg), [production](docs/architecture/5_production.svg).
+
+## 🛡️ Guardrails and golden scenarios
+
+Guardrails run in a fixed order: do not disturb, stay with the game you're watching, tier off, asleep, meeting, repeat, flip-flop, cool-down, per-match and per-hour budgets, too late. On Balanced and Keep me hooked, a stronger call (a higher tier, or a "now" moment) may follow a weaker one, and the last two budget slots are kept for strong calls.
+
+| # | Situation | What the agent does |
 |---|---|---|
-| S1 | Watching a game and texting | A moment in the game you are watching is never an alert |
+| S1 | Watching a game | A moment in your own game is never a switch alert (at most a soft look-up nudge) |
 | S2 | Busy, your team gets a penalty | Top tier |
-| S3 | Watching one game, bigger moment elsewhere | Switch alert; a smaller one stays quiet |
-| S4 | Two games of the same sport, low-stakes one watched | Switch when your team's game heats up |
+| S3 | Watching one game, a bigger moment elsewhere | Switch alert; a smaller one stays quiet |
+| S4 | Two games, the low-stakes one on screen | Switch when your team's game heats up |
 | S5 | Cross-sport: a cricket moment on a followed player | Delivered as open-only |
 | S6 | Another game moves your team's qualification | Table-leverage alert |
 | S7 | Asleep | Only the wake list, at the top tier |
 | S8 | In a meeting | Top tier only, haptic only; do not disturb blocks everything |
 | S9 | Two moments in the collision window | One alert, the stronger one |
 | S10 | You ignored one | The same moment never repeats; feedback moves your price |
-| S11 | Nothing is happening | Silence for ten minutes |
+| S11 | Nothing is happening | Silence |
 
-## 5. How it works
+Each scenario is a passing test in `packages/engine/tests`.
 
-![Decision flow](docs/architecture/2_decision.svg)
+## ⚠️ Honest notes
 
-**Bid = Personal leverage × Imminence × Catchability. Interrupt if bid > price.**
+- Historical data is replayed as live. A real-time feed replaces one adapter.
+- The learning loop is a bounded online update from human feedback, not a trained reinforcement-learning policy.
+- The 3D TV is a reconstruction from 360 snapshots, for presentation only (the models never see it).
+- Open data has no "corner awarded" event, so the award time is estimated from the event before the kick (live feeds provide it exactly). The corner lead time is less certain than the free-kick and penalty ones.
+- The notification delays in the "without Jaldi Aa" view (20, 30, 40 s) and the 20 s stream delay are illustrative, inside the sourced range. The "eyes" track in the attention picture is illustrative too.
+- The held-out test set has been evaluated four times in total: Slice 7, two CR-1 runs, and one run of the three call settings. Every tuning choice used validation nights only. This is disclosed in [STATE.md](STATE.md).
+- The demo night has no high-stakes set pieces (the closest scored 0.0116 against a cutoff of 0.01247). Set pieces in the demo are called because the demo fan opted in to them.
+- Cricket uses rule-based signals with synthetic ball timings (Cricsheet has no per-ball timestamps). The sandbox's table stakes are illustrative bands.
+- Rule and template fallbacks are evaluated: preference parsing 20/22 cases, the spoiler rule guard missed 0 of 22 outcome-revealing cases, and every "Why?" template is spoiler-safe (18/18). Details: [app/evals](app/evals).
+- Fan interviews are not in yet. Nothing here quotes a fan.
 
-- *Imminence* comes from a calibrated goal-danger model. *Catchability* is how much of the moment is still ahead of your screen, given your stream delay.
-- *Price* depends on what you are doing (watching, busy, in a meeting, asleep), on whether you are already watching something better, on how recently you were interrupted, and on what you have taught it with taps.
-- *Set pieces* are first-class moments: a penalty, a dangerous free kick or a corner is announced before it is taken, with a stakes score fitted on training data only.
-- *Head-start "now" alerts* cover the unpredictable: a goal alert says "look now", never the outcome, and is suppressed if it would arrive after your screen already shows it.
-- **Guardrails** run in a fixed order: do not disturb, stay with the game you are watching, tier off, asleep, meeting, repeat, flip-flop, cool-down, per-match and per-hour budgets, too late.
-- The engine is pure TypeScript. No DOM, no network, no clock reads: time is an input. It runs in a Web Worker in the browser.
+## 🛠️ How I built it, and how to run it
 
-## 6. The AI
-
-| Component | What it is | Where it runs |
-|---|---|---|
-| M-Danger | LightGBM, P(goal in the next 60 s / 120 s) per team, calibrated | Offline, exported as signals |
-| M-Result | Win/draw/loss model for the in-play state | Offline |
-| Set-piece stakes | P(goal within 15 s of the kick) by type and zone, times the swing in win value | Offline, fitted on train only |
-| Table simulation | Seeded Monte Carlo of the group (10,000 runs) | Offline |
-| Decision engine | Bid against price, guardrails, tiers | Browser, deterministic |
-| Preference parser | Free text or speech to a fan profile, zod-validated, rule-based fallback | Server route |
-| "Why?" explainer | One plain sentence per alert, rule-checked then model-checked for spoilers, template fallback | Server route |
-| Learning loop | Worth it / Too much / Call me more nudges the price, bounded | Browser |
-
-**The LLM never decides whether to alert.** The engine decides. The LLM only parses what you say and explains what the engine did.
-
-**Data.** StatsBomb Open Data: 80 competition-seasons and 3,961 matches in the registry; 2,294 men's club matches trained on (8,160,174 events downloaded for the training split). Only features a commercial live feed provides are allowed: 62 are registered as live-available and 5 non-live candidates are refused by the training code. StatsBomb 360 freeze-frames are used only for the 3D TV, never by a model.
-
-**Splits.** Train on men's club seasons, validate by match with grouped folds, calibrate on a separate tournament set (WC 2018, Euro 2020, AFCON 2023, Copa América 2024: 199 matches), and hold out FIFA World Cup 2022 and UEFA Euro 2024 (115 matches) as the test set. The test set was evaluated three times in total; this is disclosed in [STATE.md](STATE.md) and in `pipeline/reports/07_backtest.md`.
-
-**Danger model on the test set** (60 s horizon): log-loss 0.06254 against 0.06620 for the base rate, ROC-AUC 0.706, PR-AUC 0.0594 against 0.0122 for the base rate. After recalibrating on the tournament set the Brier score moved from 0.011944 to 0.011613; ranking did not improve (PR-AUC 0.0603 to 0.0534). The model is a usable but modest signal. Model cards: [docs/model-cards/](docs/model-cards/).
-
-## 7. Does it work? Results
-
-Held-out test: 14 simultaneous group-final nights (WC 2022 and Euro 2024), each replayed for four followed teams, office-worker persona, config frozen before the test. 95% confidence intervals resample nights (seed 42).
-
-| | Jaldi Aa | Every-event app | Random alerts, same count |
-|---|---|---|---|
-| Alerts per match | 1.41 | 2.61 | 1.41 |
-| Precision | 0.747 (0.667 to 0.814) | 0.445 | 0.050 |
-| Caught before it reached the screen | 0.414 (0.359 to 0.481) | 0.421 | 0.028 |
-| Alerts that reveal the outcome | 0 | 0.808 | 0 |
-
-How to read this honestly:
-
-- **Jaldi Aa is far more precise and far quieter.** About 15 times the precision of random alerts at the same volume, with roughly half the alerts of an every-event app and none of them spoiling the result.
-- **It does not catch more big moments than an every-event app.** Recall before the screen is 0.414 against 0.421 and the intervals overlap. The every-event baseline is deliberately generous (it notifies at the event time with zero app lag). The gain is quiet and precision, not coverage.
-- **Recall *in advance* is low** (about 0.02 on the multi-game persona). Most big moments are unpredictable, so most reach you as a "now" alert, not a heads-up.
-- With the multi-game persona, precision is 0.963 and recall before the screen is 0.379. The night-owl persona, who is already watching their own match, gets 0 alerts by the stay rule. That row is empty, not good.
-- Big moments were defined before any tuning: a goal, a penalty, a red card, a high-stakes set piece, a big chance (xG at least 0.3) in a followed team's match, or a goal elsewhere that moves a followed team's chance of qualifying by 0.10 or more.
-
-Full tables, calibration grid and failure cases: [pipeline/reports/07_backtest.md](pipeline/reports/07_backtest.md).
-
-## 8. Try the demo
-
-1. **Watch the story (about 3 minutes).** Open the app and step through Acts 0 to 3 with the arrow keys: the setup, today's apps (no Jaldi Aa), Jaldi Aa on the same night, and the measured results.
-2. **Open the X-ray.** It shows every moment the engine weighed, the bid against the price, and why it stayed quiet when it did.
-3. **Play in the sandbox** (`/sandbox`). A whole Premier League final day (nine real games at once) plus a cricket chase. Change who you are (team, busy or asleep, streaming or stadium, do not disturb, tiers, budget, or type it in your own words) and watch the night recompute live. Tap "Too much" on an alert and see the price move.
-
-"Watch the real moment" opens FIFA's official full match on YouTube at the second the moment happens. Nothing is embedded or re-hosted. The Costa Rica v Germany link stays disabled until the official FIFA+ page is verified.
-
-## 9. Architecture
-
-**Demo architecture.** The Python pipeline runs offline. The app never runs Python: it reads static JSON, and the engine runs live in the browser.
-
-![Demo architecture](docs/architecture/3_demo_architecture.svg)
-
-**Data and ML pipeline.** Sources plug in through a `SourceAdapter` protocol. The demo uses a `ReplayAdapter` over historical events; a `LiveFeedAdapter` stub marks where a real provider plugs in. The pipeline handles event corrections (for example a VAR overturn).
-
-![ML pipeline](docs/architecture/4_ml_pipeline.svg)
-
-## 10. From demo to production at Dream11
-
-![Production architecture](docs/architecture/5_production.svg)
-
-- **Feed.** Commercial live football feeds provide the signals the models use: event type, x/y location, timing, team, player, xG, cards, set pieces and substitutions ([Hudl](https://www.hudl.com/blog/introducing-live-football-data-by-hudl), [Sportradar](https://developer.sportradar.com/soccer/reference/soccer-push-statistics)). Feeds also send deletions of earlier events, which the pipeline already handles ([Sportradar change log](https://docs.sportradar.com/live-data/introduction/change-log)).
-- **Latency.** The compute is milliseconds. Feed and push delivery are seconds. Success is defined as the alert landing before the moment reaches the fan's screen.
-- **Fan-out.** A game-level gate first (is anything hot?), then an inverted index from team and player to fans, then per-fan scoring with atomic budgets, then a collision window so one fan gets one best moment.
-- **Reliability.** Idempotency keys per moment, overload shedding that drops T1 first, pre-computed audiences.
-- **Rollout.** Shadow mode on a live match, then internal, then a 1% A/B. A feature flag and a kill switch. Its own notification category. It never touches fantasy or payments.
-- **Metrics to watch.** Worth-it rate from the three taps, recall in time, alerts per user per match, opt-out rate, time to screen.
-
-## 11. Design decisions
-
-- **A living room, not a dashboard.** The visual direction is dark live-broadcast graphics: condensed display type, high contrast, one accent colour per tier, team colours as ambient light.
-- **The phone is the hero; the TV is context; the brain is hidden until X-ray.**
-- **The ticker is the attention market.** Two games, a heat meter each, and the pull of one on the other.
-- **Colour is never the only signal.** Each tier has its own icon and label. `prefers-reduced-motion` is honoured. Sound is off until you opt in, and the voice line always has a caption.
-- **Hinglish only where it is the product voice:** the tier names and the voice line.
-- **Footage rights.** Real footage appears only as an outbound deep link to official sources. The 3D TV is reconstructed from StatsBomb 360 tracking snapshots, not from video.
-- **No brand impersonation.** "Today's apps" in the demo are generic: Score app, Streaming app, Football app.
-
-## 12. Limitations and honesty notes
-
-- Historical data is replayed as live. A real provider would replace the replay adapter.
-- The 3D TV is reconstructed from 360 snapshots (presentation only).
-- **Notification delays of 20, 30 and 40 s in the "without Jaldi Aa" view are illustrative**, not measurements of real apps. The head-start ring uses a 20 s streaming delay, also illustrative, inside the sourced range.
-- **Corner awards are approximated** in the event data, so the corner lead-time (median 25.6 s) is less certain than the free-kick (41.1 s) and penalty (69.2 s) figures.
-- **Table swing for the tournament calibration set simplifies the top-2 rule.**
-- **The demo night has no high-stakes set pieces** (27 set pieces; the closest scored 0.0116 against a cutoff of 0.01247). The set-piece path is covered by tests and by the backtest, not by a demo moment.
-- Caught-before-screen is not better than an every-event app (see section 7). We do not claim every moment is caught.
-- The sandbox's table stakes are illustrative bands, not data. Cricket ball times are synthetic (Cricsheet has no per-ball timestamps) and the chase is placed on the night's clock so its last overs overlap the football; cricket uses rule-based signals, not a trained model.
-- The language-model path of the preference parser and "Why?" has not yet been run against a live key. The rule and template paths are evaluated: preference parsing 20 of 22 cases, the spoiler rule guard missed 0 of 22 outcome-revealing cases with 3 conservative false alarms, and every "Why?" template is spoiler-safe (18 of 18). Details in [app/evals](app/evals).
-- Frame rate was measured on a laptop (59 to 60 fps). A mid-range Android measurement is still to do. Lighthouse on the production build with mobile emulation and simulated 4G: performance 91, accessibility 100, best-practices 100, SEO 100; largest contentful paint 2.8 s, which is above the 2.5 s budget.
-- Fan interviews are not yet in. Section 2 will be written from them.
-
-## 13. How I built it with AI
-
-I built this with Claude Code, one slice at a time, with two files keeping it honest:
-
-- **[CLAUDE.md](CLAUDE.md)** is the rulebook: no fabricated numbers, facts or quotes; live-parity features only; no leakage and splits by match; the test set never used for tuning; footage via official links only; secrets server-side only.
-- **[STATE.md](STATE.md)** is the source of truth: locked decisions, a change log, a numbers registry (each number with the script that made it) and sources. A slice is not done until it is updated.
-
-What the AI did: wrote the pipeline, engine, app and tests; ran the real-data checks and showed the output at the end of every slice. What I decided: the product idea, the tier language, what counts as a big moment before any tuning, what to cut, and every change request recorded in STATE.md. The model is for parsing and explaining only; the decision to alert is a deterministic, tested engine.
-
-## 14. Run it locally
+Built end to end with AI-assisted development (Claude Code), one slice at a time, with two files keeping it honest. **[CLAUDE.md](CLAUDE.md)** is the rulebook: no fabricated numbers, facts or quotes; live-parity features only; no leakage; splits by match; footage only via official links; secrets server-side only. **[STATE.md](STATE.md)** is the source of truth: locked decisions, change log, numbers registry and sources. I decided the product, the tier language, what counts as a big moment before any tuning, and every change request; the AI wrote and tested the code and showed real-data evidence at the end of each slice.
 
 ```bash
-make setup      # install python + node deps
-make data       # download and normalise data (cached, about 5 GB raw)
+make setup      # python + node deps
+make data       # download and normalise StatsBomb data (cached)
 make features
-make train      # features + models
-make signals    # signals, table sim
+make train      # models
+make signals    # signals, table simulation
 make backtest
 make export     # JSON for the app
-make dev        # run the app (http://localhost:3000)
+make dev        # http://localhost:3000
 make test
 ```
 
-**Deploy (Vercel).** Import the repo, set the Root Directory to `app`, enable "Include source files outside of the Root Directory" (the app uses the `packages/engine` workspace), and add `GROQ_API_KEY` as a server-side environment variable. Nothing else is needed; the LLM paths fall back to rules and templates if it is missing.
+Set `GROQ_API_KEY` in `app/.env.local` (git-ignored, server-side only). It's optional: without it the rule and template fallbacks run. **Deploy (Vercel):** root directory `app`, include source files outside the root (the engine workspace), and `GROQ_API_KEY` as a server-side env var.
 
-The app needs no key. To enable the language-model paths, put `GROQ_API_KEY=...` in `app/.env.local` (git-ignored; server-side only). Without it the rule and template fallbacks answer, and the end-to-end tests run that way.
+**Stack:** Python · LightGBM · scikit-learn · TypeScript · Next.js · React Three Fiber · Web Workers · Groq LLM · zod · Playwright · Vercel
 
-## 15. Credits and licences
+## 🙏 Credits and licences
 
-- Football data: **StatsBomb Open Data** (used under the StatsBomb open data user agreement, non-commercial, with attribution).
-- Cricket data: **Cricsheet** (Open Data Commons Attribution).
-- Match footage: not included. Links open official FIFA sources.
-- Fonts, sounds, stickers: see [ATTRIBUTION.md](ATTRIBUTION.md).
+- Football data: [StatsBomb Open Data](https://github.com/statsbomb/open-data) (non-commercial use, attributed).
+- Cricket data: [Cricsheet](https://cricsheet.org/) (Open Data Commons Attribution).
+- No match footage is hosted; links go to official FIFA sources.
+- Fonts, sounds, stickers: [ATTRIBUTION.md](ATTRIBUTION.md).
 - Dream11 is referenced as the host product context only. No Dream11 logo or branding is used.

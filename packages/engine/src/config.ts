@@ -1,4 +1,4 @@
-import type { TriggerType } from "./types";
+import type { Appetite, TriggerType } from "./types";
 
 export interface EngineConfig {
   matchLevRef: number;
@@ -39,6 +39,13 @@ export interface EngineConfig {
   setPieceTypes: TriggerType[];
   /** CR-2 S4: opt-in stakes cutoff on S = P(goal) x |dV| (train p75; pipeline/config/setpiece_stakes.json opt_in_S). */
   optInS: number;
+  /**
+   * CR-3 alert appetite presets. `scale` multiplies the price and the T1/T2 margins for real triggers ('peak' keeps scale 1: on
+   * validation, lowering the bar for trigger-less peaks flooded the budget and cut recall). `reserve`: the last N budget slots are kept
+   * for strong alerts (T2+ or a spoiler-free 'now'). `escalation`: a weaker earlier alert does not block a stronger one through the
+   * repeat window or cooldown. `budget` is the per-match/per-hour budget the preset sets on the profile.
+   */
+  appetite: Record<Appetite, { scale: number; reserve: number; escalation: boolean; budget: { perMatch: number; perHour: number } }>;
 }
 
 // Calibrated on the TOURNAMENT-VALIDATION nights (WC18, Euro20, AFCON23, Copa24) in CR-1 A5 (never on test). asleep price is not calibrated.
@@ -83,5 +90,12 @@ export const DEFAULT_CONFIG: EngineConfig = {
   learning: { step: 0.15, min: 0.5, max: 2.0 },
   lookUpTypes: ["penalty_awarded", "free_kick_danger", "corner_awarded", "sustained_pressure", "stoppage_close_game"],
   setPieceTypes: ["penalty_awarded", "free_kick_danger", "corner_awarded"],
+  // CR-3: "big" is the CR-1 calibration, unchanged. Scales chosen on tournament-validation nights by `scripts/backtest.ts appetite`
+  // (pipeline/reports/07_appetite.json): balanced = max recall-before-screen (0.25); hooked = office alerts/match closest to 6.5 (0.07).
+  appetite: {
+    big: { scale: 1, reserve: 0, escalation: false, budget: { perMatch: 3, perHour: 6 } },
+    balanced: { scale: 0.25, reserve: 2, escalation: true, budget: { perMatch: 10, perHour: 16 } },
+    hooked: { scale: 0.07, reserve: 2, escalation: true, budget: { perMatch: 10, perHour: 16 } },
+  },
   optInS: 0.008783622413850181, // train p75 of S, same seeded sample as the p90 high-stakes cutoff (python -m jaldi.setpiece optin)
 };

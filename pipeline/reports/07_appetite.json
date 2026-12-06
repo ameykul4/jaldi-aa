@@ -1,0 +1,1295 @@
+{
+ "method": "scale chosen on tournament-validation nights (closest mean alerts/match to target, 0 outcome-revealing, T3<=1/night); test evaluated once",
+ "chosen": {
+  "big": 1,
+  "balanced": 0.25,
+  "hooked": 0.07
+ },
+ "validation": {
+  "balanced": {
+   "rule": "max recall_before_screen (pooled)",
+   "grid": [
+    {
+     "scale": 1,
+     "apm": 1.0607638888888888,
+     "prec": 0.839607201309329,
+     "rbs": 0.4970472440944882,
+     "rev": 0,
+     "t3x": 0,
+     "per": {
+      "night_owl": 0.1875,
+      "office": 1.8697916666666667,
+      "multi_game": 1.125
+     }
+    },
+    {
+     "scale": 0.8,
+     "apm": 1.1875,
+     "prec": 0.8245614035087719,
+     "rbs": 0.5344488188976378,
+     "rev": 0,
+     "t3x": 0,
+     "per": {
+      "night_owl": 0.2604166666666667,
+      "office": 2.0364583333333335,
+      "multi_game": 1.265625
+     }
+    },
+    {
+     "scale": 0.65,
+     "apm": 1.3420138888888888,
+     "prec": 0.795601552393273,
+     "rbs": 0.562007874015748,
+     "rev": 0,
+     "t3x": 0,
+     "per": {
+      "night_owl": 0.453125,
+      "office": 2.1822916666666665,
+      "multi_game": 1.390625
+     }
+    },
+    {
+     "scale": 0.5,
+     "apm": 1.5625,
+     "prec": 0.7533333333333333,
+     "rbs": 0.5994094488188977,
+     "rev": 0,
+     "t3x": 0,
+     "per": {
+      "night_owl": 0.703125,
+      "office": 2.421875,
+      "multi_game": 1.5625
+     }
+    },
+    {
+     "scale": 0.4,
+     "apm": 1.8923611111111112,
+     "prec": 0.689908256880734,
+     "rbs": 0.6427165354330708,
+     "rev": 0,
+     "t3x": 0,
+     "per": {
+      "night_owl": 1.046875,
+      "office": 2.8645833333333335,
+      "multi_game": 1.765625
+     }
+    },
+    {
+     "scale": 0.3,
+     "apm": 2.7256944444444446,
+     "prec": 0.5777070063694267,
+     "rbs": 0.7204724409448819,
+     "rev": 0,
+     "t3x": 0,
+     "per": {
+      "night_owl": 1.9479166666666667,
+      "office": 3.8177083333333335,
+      "multi_game": 2.4114583333333335
+     }
+    },
+    {
+     "scale": 0.25,
+     "apm": 3.373263888888889,
+     "prec": 0.49511065362840967,
+     "rbs": 0.7440944881889764,
+     "rev": 0,
+     "t3x": 0,
+     "per": {
+      "night_owl": 2.640625,
+      "office": 4.416666666666667,
+      "multi_game": 3.0625
+     }
+    },
+    {
+     "scale": 0.2,
+     "apm": 4.064236111111111,
+     "prec": 0.4070909867577958,
+     "rbs": 0.7234251968503937,
+     "rev": 0,
+     "t3x": 0,
+     "per": {
+      "night_owl": 3.2604166666666665,
+      "office": 4.932291666666667,
+      "multi_game": 4
+     }
+    },
+    {
+     "scale": 0.15,
+     "apm": 4.677083333333333,
+     "prec": 0.3080920564216778,
+     "rbs": 0.6171259842519685,
+     "rev": 0,
+     "t3x": 0,
+     "per": {
+      "night_owl": 3.8333333333333335,
+      "office": 5.421875,
+      "multi_game": 4.776041666666667
+     }
+    },
+    {
+     "scale": 0.1,
+     "apm": 5.149305555555555,
+     "prec": 0.24409979770734996,
+     "rbs": 0.53248031496063,
+     "rev": 0,
+     "t3x": 0,
+     "per": {
+      "night_owl": 4.109375,
+      "office": 5.96875,
+      "multi_game": 5.369791666666667
+     }
+    },
+    {
+     "scale": 0.07,
+     "apm": 5.453125,
+     "prec": 0.2209487424387138,
+     "rbs": 0.5098425196850394,
+     "rev": 0,
+     "t3x": 0,
+     "per": {
+      "night_owl": 4.203125,
+      "office": 6.369791666666667,
+      "multi_game": 5.786458333333333
+     }
+    },
+    {
+     "scale": 0.05,
+     "apm": 5.708333333333333,
+     "prec": 0.19708029197080293,
+     "rbs": 0.4793307086614173,
+     "rev": 0,
+     "t3x": 0,
+     "per": {
+      "night_owl": 4.244791666666667,
+      "office": 6.739583333333333,
+      "multi_game": 6.140625
+     }
+    }
+   ],
+   "chosen": {
+    "scale": 0.25,
+    "apm": 3.373263888888889,
+    "prec": 0.49511065362840967,
+    "rbs": 0.7440944881889764,
+    "rev": 0,
+    "t3x": 0,
+    "per": {
+     "night_owl": 2.640625,
+     "office": 4.416666666666667,
+     "multi_game": 3.0625
+    }
+   }
+  },
+  "hooked": {
+   "rule": "office alerts/match closest to 6.5",
+   "grid": [
+    {
+     "scale": 1,
+     "apm": 1.0607638888888888,
+     "prec": 0.839607201309329,
+     "rbs": 0.4970472440944882,
+     "rev": 0,
+     "t3x": 0,
+     "per": {
+      "night_owl": 0.1875,
+      "office": 1.8697916666666667,
+      "multi_game": 1.125
+     }
+    },
+    {
+     "scale": 0.8,
+     "apm": 1.1875,
+     "prec": 0.8245614035087719,
+     "rbs": 0.5344488188976378,
+     "rev": 0,
+     "t3x": 0,
+     "per": {
+      "night_owl": 0.2604166666666667,
+      "office": 2.0364583333333335,
+      "multi_game": 1.265625
+     }
+    },
+    {
+     "scale": 0.65,
+     "apm": 1.3420138888888888,
+     "prec": 0.795601552393273,
+     "rbs": 0.562007874015748,
+     "rev": 0,
+     "t3x": 0,
+     "per": {
+      "night_owl": 0.453125,
+      "office": 2.1822916666666665,
+      "multi_game": 1.390625
+     }
+    },
+    {
+     "scale": 0.5,
+     "apm": 1.5625,
+     "prec": 0.7533333333333333,
+     "rbs": 0.5994094488188977,
+     "rev": 0,
+     "t3x": 0,
+     "per": {
+      "night_owl": 0.703125,
+      "office": 2.421875,
+      "multi_game": 1.5625
+     }
+    },
+    {
+     "scale": 0.4,
+     "apm": 1.8923611111111112,
+     "prec": 0.689908256880734,
+     "rbs": 0.6427165354330708,
+     "rev": 0,
+     "t3x": 0,
+     "per": {
+      "night_owl": 1.046875,
+      "office": 2.8645833333333335,
+      "multi_game": 1.765625
+     }
+    },
+    {
+     "scale": 0.3,
+     "apm": 2.7256944444444446,
+     "prec": 0.5777070063694267,
+     "rbs": 0.7204724409448819,
+     "rev": 0,
+     "t3x": 0,
+     "per": {
+      "night_owl": 1.9479166666666667,
+      "office": 3.8177083333333335,
+      "multi_game": 2.4114583333333335
+     }
+    },
+    {
+     "scale": 0.25,
+     "apm": 3.373263888888889,
+     "prec": 0.49511065362840967,
+     "rbs": 0.7440944881889764,
+     "rev": 0,
+     "t3x": 0,
+     "per": {
+      "night_owl": 2.640625,
+      "office": 4.416666666666667,
+      "multi_game": 3.0625
+     }
+    },
+    {
+     "scale": 0.2,
+     "apm": 4.064236111111111,
+     "prec": 0.4070909867577958,
+     "rbs": 0.7234251968503937,
+     "rev": 0,
+     "t3x": 0,
+     "per": {
+      "night_owl": 3.2604166666666665,
+      "office": 4.932291666666667,
+      "multi_game": 4
+     }
+    },
+    {
+     "scale": 0.15,
+     "apm": 4.677083333333333,
+     "prec": 0.3080920564216778,
+     "rbs": 0.6171259842519685,
+     "rev": 0,
+     "t3x": 0,
+     "per": {
+      "night_owl": 3.8333333333333335,
+      "office": 5.421875,
+      "multi_game": 4.776041666666667
+     }
+    },
+    {
+     "scale": 0.1,
+     "apm": 5.149305555555555,
+     "prec": 0.24409979770734996,
+     "rbs": 0.53248031496063,
+     "rev": 0,
+     "t3x": 0,
+     "per": {
+      "night_owl": 4.109375,
+      "office": 5.96875,
+      "multi_game": 5.369791666666667
+     }
+    },
+    {
+     "scale": 0.07,
+     "apm": 5.453125,
+     "prec": 0.2209487424387138,
+     "rbs": 0.5098425196850394,
+     "rev": 0,
+     "t3x": 0,
+     "per": {
+      "night_owl": 4.203125,
+      "office": 6.369791666666667,
+      "multi_game": 5.786458333333333
+     }
+    },
+    {
+     "scale": 0.05,
+     "apm": 5.708333333333333,
+     "prec": 0.19708029197080293,
+     "rbs": 0.4793307086614173,
+     "rev": 0,
+     "t3x": 0,
+     "per": {
+      "night_owl": 4.244791666666667,
+      "office": 6.739583333333333,
+      "multi_game": 6.140625
+     }
+    }
+   ],
+   "chosen": {
+    "scale": 0.07,
+    "apm": 5.453125,
+    "prec": 0.2209487424387138,
+    "rbs": 0.5098425196850394,
+    "rev": 0,
+    "t3x": 0,
+    "per": {
+     "night_owl": 4.203125,
+     "office": 6.369791666666667,
+     "multi_game": 5.786458333333333
+    }
+   }
+  }
+ },
+ "test": {
+  "big": {
+   "scale": 1,
+   "pooled": {
+    "alerts": 292,
+    "alerts_per_match": 0.8690476190476191,
+    "precision": 0.8287671232876712,
+    "recall_in_advance": 0.046052631578947366,
+    "recall_before_screen": 0.3881578947368421,
+    "median_lead_s": 70.25,
+    "silent_share": 0.9950487343794321,
+    "outcome_revealing_share": 0,
+    "big_moments": 608,
+    "tiers": [
+     0,
+     81,
+     123,
+     88
+    ],
+    "t3_excess": 0,
+    "runs": 168,
+    "by_trigger": {
+     "penalty_awarded": 41,
+     "sustained_pressure": 10,
+     "free_kick_danger": 10,
+     "penalty_kick_now": 5,
+     "goal_now": 187,
+     "peak": 39
+    },
+    "set_piece_alerts": {
+     "high_stakes": 10,
+     "low_stakes": 0,
+     "high_share": 1
+    },
+    "pre_moment_lead_s": {
+     "penalty_awarded": {
+      "n": 29,
+      "median": 160.9000000000001
+     },
+     "free_kick_danger": {
+      "n": 10,
+      "median": 80.5
+     },
+     "penalty_kick_now": {
+      "n": 5,
+      "median": -1.099999999999909
+     },
+     "goal_now": {
+      "n": 187,
+      "median": -1
+     }
+    }
+   },
+   "per_persona": {
+    "night_owl": {
+     "alerts": 26,
+     "alerts_per_match": 0.23214285714285715,
+     "precision": 0.7692307692307693,
+     "recall_in_advance": 0,
+     "recall_before_screen": 0,
+     "median_lead_s": null,
+     "silent_share": 0.998672873453758,
+     "outcome_revealing_share": 0,
+     "big_moments": 14,
+     "tiers": [
+      0,
+      26,
+      0,
+      0
+     ],
+     "t3_excess": 0,
+     "runs": 56,
+     "by_trigger": {
+      "penalty_awarded": 14,
+      "sustained_pressure": 8,
+      "free_kick_danger": 4
+     },
+     "set_piece_alerts": {
+      "high_stakes": 4,
+      "low_stakes": 0,
+      "high_share": 1
+     },
+     "pre_moment_lead_s": {
+      "penalty_awarded": {
+       "n": 10,
+       "median": 160.9000000000001
+      },
+      "free_kick_danger": {
+       "n": 4,
+       "median": 80.90000000000009
+      }
+     }
+    },
+    "office": {
+     "alerts": 158,
+     "alerts_per_match": 1.4107142857142858,
+     "precision": 0.7468354430379747,
+     "recall_in_advance": 0.07236842105263158,
+     "recall_before_screen": 0.4144736842105263,
+     "median_lead_s": 65.80000000000018,
+     "silent_share": 0.9919608292892865,
+     "outcome_revealing_share": 0,
+     "big_moments": 304,
+     "tiers": [
+      0,
+      44,
+      72,
+      42
+     ],
+     "t3_excess": 0,
+     "runs": 56,
+     "by_trigger": {
+      "penalty_awarded": 13,
+      "penalty_kick_now": 5,
+      "goal_now": 97,
+      "peak": 35,
+      "free_kick_danger": 6,
+      "sustained_pressure": 2
+     },
+     "set_piece_alerts": {
+      "high_stakes": 6,
+      "low_stakes": 0,
+      "high_share": 1
+     },
+     "pre_moment_lead_s": {
+      "penalty_awarded": {
+       "n": 9,
+       "median": 160.9000000000001
+      },
+      "penalty_kick_now": {
+       "n": 5,
+       "median": -1.099999999999909
+      },
+      "goal_now": {
+       "n": 97,
+       "median": -1
+      },
+      "free_kick_danger": {
+       "n": 6,
+       "median": 80.5
+      }
+     }
+    },
+    "multi_game": {
+     "alerts": 108,
+     "alerts_per_match": 0.9642857142857143,
+     "precision": 0.9629629629629629,
+     "recall_in_advance": 0.020689655172413793,
+     "recall_before_screen": 0.3793103448275862,
+     "median_lead_s": 74.69999999999982,
+     "silent_share": 0.9945125003952519,
+     "outcome_revealing_share": 0,
+     "big_moments": 290,
+     "tiers": [
+      0,
+      11,
+      51,
+      46
+     ],
+     "t3_excess": 0,
+     "runs": 56,
+     "by_trigger": {
+      "penalty_awarded": 14,
+      "goal_now": 90,
+      "peak": 4
+     },
+     "set_piece_alerts": {
+      "high_stakes": 0,
+      "low_stakes": 0,
+      "high_share": null
+     },
+     "pre_moment_lead_s": {
+      "penalty_awarded": {
+       "n": 10,
+       "median": 160.9000000000001
+      },
+      "goal_now": {
+       "n": 90,
+       "median": -1.0499999999999545
+      }
+     }
+    }
+   },
+   "every_event": {
+    "night_owl": {
+     "alerts": 292,
+     "alerts_per_match": 2.607142857142857,
+     "precision": 0.4452054794520548,
+     "recall_in_advance": 0,
+     "recall_before_screen": 0,
+     "median_lead_s": null,
+     "silent_share": 0.9851539557651812,
+     "outcome_revealing_share": 0.8082191780821918,
+     "big_moments": 14,
+     "tiers": [
+      0,
+      292,
+      0,
+      0
+     ],
+     "t3_excess": 0,
+     "runs": 56,
+     "by_trigger": {
+      "ko": 56,
+      "ht": 56,
+      "goal": 112,
+      "ft": 56,
+      "own_goal": 6,
+      "red_card": 6
+     },
+     "set_piece_alerts": {
+      "high_stakes": 0,
+      "low_stakes": 0,
+      "high_share": null
+     },
+     "pre_moment_lead_s": {}
+    },
+    "office": {
+     "alerts": 292,
+     "alerts_per_match": 2.607142857142857,
+     "precision": 0.4452054794520548,
+     "recall_in_advance": 0.02631578947368421,
+     "recall_before_screen": 0.42105263157894735,
+     "median_lead_s": 79.6000000000001,
+     "silent_share": 0.9851539557651812,
+     "outcome_revealing_share": 0.8082191780821918,
+     "big_moments": 304,
+     "tiers": [
+      0,
+      292,
+      0,
+      0
+     ],
+     "t3_excess": 0,
+     "runs": 56,
+     "by_trigger": {
+      "ko": 56,
+      "ht": 56,
+      "goal": 112,
+      "ft": 56,
+      "own_goal": 6,
+      "red_card": 6
+     },
+     "set_piece_alerts": {
+      "high_stakes": 0,
+      "low_stakes": 0,
+      "high_share": null
+     },
+     "pre_moment_lead_s": {}
+    },
+    "multi_game": {
+     "alerts": 292,
+     "alerts_per_match": 2.607142857142857,
+     "precision": 0.4452054794520548,
+     "recall_in_advance": 0.027586206896551724,
+     "recall_before_screen": 0.4413793103448276,
+     "median_lead_s": 79.6000000000001,
+     "silent_share": 0.9851539557651812,
+     "outcome_revealing_share": 0.8082191780821918,
+     "big_moments": 290,
+     "tiers": [
+      0,
+      292,
+      0,
+      0
+     ],
+     "t3_excess": 0,
+     "runs": 56,
+     "by_trigger": {
+      "ko": 56,
+      "ht": 56,
+      "goal": 112,
+      "ft": 56,
+      "own_goal": 6,
+      "red_card": 6
+     },
+     "set_piece_alerts": {
+      "high_stakes": 0,
+      "low_stakes": 0,
+      "high_share": null
+     },
+     "pre_moment_lead_s": {}
+    }
+   }
+  },
+  "balanced": {
+   "scale": 0.25,
+   "pooled": {
+    "alerts": 1258,
+    "alerts_per_match": 3.744047619047619,
+    "precision": 0.47297297297297297,
+    "recall_in_advance": 0.3305921052631579,
+    "recall_before_screen": 0.7417763157894737,
+    "median_lead_s": 61.200000000000045,
+    "silent_share": 0.9786446019820181,
+    "outcome_revealing_share": 0,
+    "big_moments": 608,
+    "tiers": [
+     0,
+     506,
+     656,
+     96
+    ],
+    "t3_excess": 0,
+    "runs": 168,
+    "by_trigger": {
+     "sustained_pressure": 500,
+     "penalty_awarded": 40,
+     "free_kick_danger": 162,
+     "goal_now": 280,
+     "corner_awarded": 225,
+     "stoppage_close_game": 31,
+     "penalty_kick_now": 12,
+     "peak": 6,
+     "red_card": 2
+    },
+    "set_piece_alerts": {
+     "high_stakes": 168,
+     "low_stakes": 219,
+     "high_share": 0.43410852713178294
+    },
+    "pre_moment_lead_s": {
+     "penalty_awarded": {
+      "n": 28,
+      "median": 160.9000000000001
+     },
+     "free_kick_danger": {
+      "n": 157,
+      "median": 63.30000000000018
+     },
+     "goal_now": {
+      "n": 280,
+      "median": -1
+     },
+     "corner_awarded": {
+      "n": 225,
+      "median": 30.700000000000045
+     },
+     "penalty_kick_now": {
+      "n": 12,
+      "median": -1.099999999999909
+     }
+    }
+   },
+   "per_persona": {
+    "night_owl": {
+     "alerts": 335,
+     "alerts_per_match": 2.9910714285714284,
+     "precision": 0.4208955223880597,
+     "recall_in_advance": 0,
+     "recall_before_screen": 0.5714285714285714,
+     "median_lead_s": null,
+     "silent_share": 0.9829181550746175,
+     "outcome_revealing_share": 0,
+     "big_moments": 14,
+     "tiers": [
+      0,
+      308,
+      27,
+      0
+     ],
+     "t3_excess": 0,
+     "runs": 56,
+     "by_trigger": {
+      "sustained_pressure": 170,
+      "penalty_awarded": 13,
+      "free_kick_danger": 53,
+      "goal_now": 25,
+      "corner_awarded": 64,
+      "stoppage_close_game": 10
+     },
+     "set_piece_alerts": {
+      "high_stakes": 57,
+      "low_stakes": 60,
+      "high_share": 0.48717948717948717
+     },
+     "pre_moment_lead_s": {
+      "penalty_awarded": {
+       "n": 9,
+       "median": 160.9000000000001
+      },
+      "free_kick_danger": {
+       "n": 53,
+       "median": 63.30000000000018
+      },
+      "goal_now": {
+       "n": 25,
+       "median": -0.8000000000000114
+      },
+      "corner_awarded": {
+       "n": 64,
+       "median": 31.600000000000023
+      }
+     }
+    },
+    "office": {
+     "alerts": 537,
+     "alerts_per_match": 4.794642857142857,
+     "precision": 0.43947858472998136,
+     "recall_in_advance": 0.35855263157894735,
+     "recall_before_screen": 0.756578947368421,
+     "median_lead_s": 59,
+     "silent_share": 0.9726526293400253,
+     "outcome_revealing_share": 0,
+     "big_moments": 304,
+     "tiers": [
+      0,
+      105,
+      384,
+      48
+     ],
+     "t3_excess": 0,
+     "runs": 56,
+     "by_trigger": {
+      "corner_awarded": 123,
+      "sustained_pressure": 166,
+      "penalty_awarded": 13,
+      "penalty_kick_now": 6,
+      "goal_now": 142,
+      "free_kick_danger": 68,
+      "stoppage_close_game": 11,
+      "peak": 6,
+      "red_card": 2
+     },
+     "set_piece_alerts": {
+      "high_stakes": 59,
+      "low_stakes": 132,
+      "high_share": 0.3089005235602094
+     },
+     "pre_moment_lead_s": {
+      "corner_awarded": {
+       "n": 123,
+       "median": 30.09999999999991
+      },
+      "penalty_awarded": {
+       "n": 9,
+       "median": 160.9000000000001
+      },
+      "penalty_kick_now": {
+       "n": 6,
+       "median": -1.099999999999909
+      },
+      "goal_now": {
+       "n": 142,
+       "median": -1
+      },
+      "free_kick_danger": {
+       "n": 63,
+       "median": 60.30000000000018
+      }
+     }
+    },
+    "multi_game": {
+     "alerts": 386,
+     "alerts_per_match": 3.4464285714285716,
+     "precision": 0.5647668393782384,
+     "recall_in_advance": 0.31724137931034485,
+     "recall_before_screen": 0.7344827586206897,
+     "median_lead_s": 63.30000000000018,
+     "silent_share": 0.9803630215314117,
+     "outcome_revealing_share": 0,
+     "big_moments": 290,
+     "tiers": [
+      0,
+      93,
+      245,
+      48
+     ],
+     "t3_excess": 0,
+     "runs": 56,
+     "by_trigger": {
+      "sustained_pressure": 164,
+      "penalty_awarded": 14,
+      "penalty_kick_now": 6,
+      "goal_now": 113,
+      "free_kick_danger": 41,
+      "corner_awarded": 38,
+      "stoppage_close_game": 10
+     },
+     "set_piece_alerts": {
+      "high_stakes": 52,
+      "low_stakes": 27,
+      "high_share": 0.6582278481012658
+     },
+     "pre_moment_lead_s": {
+      "penalty_awarded": {
+       "n": 10,
+       "median": 160.9000000000001
+      },
+      "penalty_kick_now": {
+       "n": 6,
+       "median": -1.099999999999909
+      },
+      "goal_now": {
+       "n": 113,
+       "median": -1
+      },
+      "free_kick_danger": {
+       "n": 41,
+       "median": 69.70000000000005
+      },
+      "corner_awarded": {
+       "n": 38,
+       "median": 27.699999999999818
+      }
+     }
+    }
+   },
+   "every_event": {
+    "night_owl": {
+     "alerts": 292,
+     "alerts_per_match": 2.607142857142857,
+     "precision": 0.4452054794520548,
+     "recall_in_advance": 0,
+     "recall_before_screen": 0,
+     "median_lead_s": null,
+     "silent_share": 0.9851539557651812,
+     "outcome_revealing_share": 0.8082191780821918,
+     "big_moments": 14,
+     "tiers": [
+      0,
+      292,
+      0,
+      0
+     ],
+     "t3_excess": 0,
+     "runs": 56,
+     "by_trigger": {
+      "ko": 56,
+      "ht": 56,
+      "goal": 112,
+      "ft": 56,
+      "own_goal": 6,
+      "red_card": 6
+     },
+     "set_piece_alerts": {
+      "high_stakes": 0,
+      "low_stakes": 0,
+      "high_share": null
+     },
+     "pre_moment_lead_s": {}
+    },
+    "office": {
+     "alerts": 292,
+     "alerts_per_match": 2.607142857142857,
+     "precision": 0.4452054794520548,
+     "recall_in_advance": 0.02631578947368421,
+     "recall_before_screen": 0.42105263157894735,
+     "median_lead_s": 79.6000000000001,
+     "silent_share": 0.9851539557651812,
+     "outcome_revealing_share": 0.8082191780821918,
+     "big_moments": 304,
+     "tiers": [
+      0,
+      292,
+      0,
+      0
+     ],
+     "t3_excess": 0,
+     "runs": 56,
+     "by_trigger": {
+      "ko": 56,
+      "ht": 56,
+      "goal": 112,
+      "ft": 56,
+      "own_goal": 6,
+      "red_card": 6
+     },
+     "set_piece_alerts": {
+      "high_stakes": 0,
+      "low_stakes": 0,
+      "high_share": null
+     },
+     "pre_moment_lead_s": {}
+    },
+    "multi_game": {
+     "alerts": 292,
+     "alerts_per_match": 2.607142857142857,
+     "precision": 0.4452054794520548,
+     "recall_in_advance": 0.027586206896551724,
+     "recall_before_screen": 0.4413793103448276,
+     "median_lead_s": 79.6000000000001,
+     "silent_share": 0.9851539557651812,
+     "outcome_revealing_share": 0.8082191780821918,
+     "big_moments": 290,
+     "tiers": [
+      0,
+      292,
+      0,
+      0
+     ],
+     "t3_excess": 0,
+     "runs": 56,
+     "by_trigger": {
+      "ko": 56,
+      "ht": 56,
+      "goal": 112,
+      "ft": 56,
+      "own_goal": 6,
+      "red_card": 6
+     },
+     "set_piece_alerts": {
+      "high_stakes": 0,
+      "low_stakes": 0,
+      "high_share": null
+     },
+     "pre_moment_lead_s": {}
+    }
+   }
+  },
+  "hooked": {
+   "scale": 0.07,
+   "pooled": {
+    "alerts": 1909,
+    "alerts_per_match": 5.681547619047619,
+    "precision": 0.2352016762702986,
+    "recall_in_advance": 0.1875,
+    "recall_before_screen": 0.5098684210526315,
+    "median_lead_s": 75.14999999999986,
+    "silent_share": 0.9675727225683952,
+    "outcome_revealing_share": 0,
+    "big_moments": 608,
+    "tiers": [
+     0,
+     618,
+     1205,
+     86
+    ],
+    "t3_excess": 0,
+    "runs": 168,
+    "by_trigger": {
+     "corner_awarded": 619,
+     "free_kick_danger": 346,
+     "sustained_pressure": 598,
+     "penalty_awarded": 38,
+     "goal_now": 246,
+     "stoppage_close_game": 42,
+     "penalty_kick_now": 12,
+     "peak": 4,
+     "red_card": 4
+    },
+    "set_piece_alerts": {
+     "high_stakes": 87,
+     "low_stakes": 878,
+     "high_share": 0.09015544041450778
+    },
+    "pre_moment_lead_s": {
+     "corner_awarded": {
+      "n": 619,
+      "median": 30.800000000000182
+     },
+     "penalty_awarded": {
+      "n": 28,
+      "median": 160.9000000000001
+     },
+     "goal_now": {
+      "n": 246,
+      "median": -0.8000000000001819
+     },
+     "free_kick_danger": {
+      "n": 316,
+      "median": 53.80000000000007
+     },
+     "penalty_kick_now": {
+      "n": 12,
+      "median": -1.099999999999909
+     }
+    }
+   },
+   "per_persona": {
+    "night_owl": {
+     "alerts": 480,
+     "alerts_per_match": 4.285714285714286,
+     "precision": 0.20625,
+     "recall_in_advance": 0,
+     "recall_before_screen": 0.6428571428571429,
+     "median_lead_s": null,
+     "silent_share": 0.9755583090562514,
+     "outcome_revealing_share": 0,
+     "big_moments": 14,
+     "tiers": [
+      0,
+      441,
+      38,
+      1
+     ],
+     "t3_excess": 0,
+     "runs": 56,
+     "by_trigger": {
+      "corner_awarded": 190,
+      "free_kick_danger": 106,
+      "sustained_pressure": 140,
+      "penalty_awarded": 8,
+      "goal_now": 32,
+      "stoppage_close_game": 4
+     },
+     "set_piece_alerts": {
+      "high_stakes": 16,
+      "low_stakes": 280,
+      "high_share": 0.05405405405405406
+     },
+     "pre_moment_lead_s": {
+      "corner_awarded": {
+       "n": 190,
+       "median": 32.10000000000002
+      },
+      "penalty_awarded": {
+       "n": 6,
+       "median": 160.9000000000001
+      },
+      "goal_now": {
+       "n": 32,
+       "median": -0.6000000000003638
+      },
+      "free_kick_danger": {
+       "n": 96,
+       "median": 47.94999999999982
+      }
+     }
+    },
+    "office": {
+     "alerts": 748,
+     "alerts_per_match": 6.678571428571429,
+     "precision": 0.22994652406417113,
+     "recall_in_advance": 0.17105263157894737,
+     "recall_before_screen": 0.5032894736842105,
+     "median_lead_s": 77.29999999999995,
+     "silent_share": 0.9618751831950542,
+     "outcome_revealing_share": 0,
+     "big_moments": 304,
+     "tiers": [
+      0,
+      34,
+      671,
+      43
+     ],
+     "t3_excess": 0,
+     "runs": 56,
+     "by_trigger": {
+      "corner_awarded": 218,
+      "free_kick_danger": 132,
+      "sustained_pressure": 222,
+      "penalty_awarded": 15,
+      "penalty_kick_now": 6,
+      "goal_now": 130,
+      "stoppage_close_game": 19,
+      "peak": 4,
+      "red_card": 2
+     },
+     "set_piece_alerts": {
+      "high_stakes": 31,
+      "low_stakes": 319,
+      "high_share": 0.08857142857142856
+     },
+     "pre_moment_lead_s": {
+      "corner_awarded": {
+       "n": 218,
+       "median": 30.750000000000114
+      },
+      "penalty_awarded": {
+       "n": 11,
+       "median": 160.9000000000001
+      },
+      "penalty_kick_now": {
+       "n": 6,
+       "median": -1.099999999999909
+      },
+      "goal_now": {
+       "n": 130,
+       "median": -0.8000000000001819
+      },
+      "free_kick_danger": {
+       "n": 120,
+       "median": 52.30000000000018
+      }
+     }
+    },
+    "multi_game": {
+     "alerts": 681,
+     "alerts_per_match": 6.080357142857143,
+     "precision": 0.26138032305433184,
+     "recall_in_advance": 0.21379310344827587,
+     "recall_before_screen": 0.5103448275862069,
+     "median_lead_s": 63.30000000000018,
+     "silent_share": 0.9652846754538802,
+     "outcome_revealing_share": 0,
+     "big_moments": 290,
+     "tiers": [
+      0,
+      143,
+      496,
+      42
+     ],
+     "t3_excess": 0,
+     "runs": 56,
+     "by_trigger": {
+      "corner_awarded": 211,
+      "free_kick_danger": 108,
+      "sustained_pressure": 236,
+      "penalty_awarded": 15,
+      "penalty_kick_now": 6,
+      "goal_now": 84,
+      "stoppage_close_game": 19,
+      "red_card": 2
+     },
+     "set_piece_alerts": {
+      "high_stakes": 40,
+      "low_stakes": 279,
+      "high_share": 0.12539184952978055
+     },
+     "pre_moment_lead_s": {
+      "corner_awarded": {
+       "n": 211,
+       "median": 30.40000000000009
+      },
+      "penalty_awarded": {
+       "n": 11,
+       "median": 160.9000000000001
+      },
+      "penalty_kick_now": {
+       "n": 6,
+       "median": -1.099999999999909
+      },
+      "free_kick_danger": {
+       "n": 100,
+       "median": 59.59999999999991
+      },
+      "goal_now": {
+       "n": 84,
+       "median": -1
+      }
+     }
+    }
+   },
+   "every_event": {
+    "night_owl": {
+     "alerts": 292,
+     "alerts_per_match": 2.607142857142857,
+     "precision": 0.4452054794520548,
+     "recall_in_advance": 0,
+     "recall_before_screen": 0,
+     "median_lead_s": null,
+     "silent_share": 0.9851539557651812,
+     "outcome_revealing_share": 0.8082191780821918,
+     "big_moments": 14,
+     "tiers": [
+      0,
+      292,
+      0,
+      0
+     ],
+     "t3_excess": 0,
+     "runs": 56,
+     "by_trigger": {
+      "ko": 56,
+      "ht": 56,
+      "goal": 112,
+      "ft": 56,
+      "own_goal": 6,
+      "red_card": 6
+     },
+     "set_piece_alerts": {
+      "high_stakes": 0,
+      "low_stakes": 0,
+      "high_share": null
+     },
+     "pre_moment_lead_s": {}
+    },
+    "office": {
+     "alerts": 292,
+     "alerts_per_match": 2.607142857142857,
+     "precision": 0.4452054794520548,
+     "recall_in_advance": 0.02631578947368421,
+     "recall_before_screen": 0.42105263157894735,
+     "median_lead_s": 79.6000000000001,
+     "silent_share": 0.9851539557651812,
+     "outcome_revealing_share": 0.8082191780821918,
+     "big_moments": 304,
+     "tiers": [
+      0,
+      292,
+      0,
+      0
+     ],
+     "t3_excess": 0,
+     "runs": 56,
+     "by_trigger": {
+      "ko": 56,
+      "ht": 56,
+      "goal": 112,
+      "ft": 56,
+      "own_goal": 6,
+      "red_card": 6
+     },
+     "set_piece_alerts": {
+      "high_stakes": 0,
+      "low_stakes": 0,
+      "high_share": null
+     },
+     "pre_moment_lead_s": {}
+    },
+    "multi_game": {
+     "alerts": 292,
+     "alerts_per_match": 2.607142857142857,
+     "precision": 0.4452054794520548,
+     "recall_in_advance": 0.027586206896551724,
+     "recall_before_screen": 0.4413793103448276,
+     "median_lead_s": 79.6000000000001,
+     "silent_share": 0.9851539557651812,
+     "outcome_revealing_share": 0.8082191780821918,
+     "big_moments": 290,
+     "tiers": [
+      0,
+      292,
+      0,
+      0
+     ],
+     "t3_excess": 0,
+     "runs": 56,
+     "by_trigger": {
+      "ko": 56,
+      "ht": 56,
+      "goal": 112,
+      "ft": 56,
+      "own_goal": 6,
+      "red_card": 6
+     },
+     "set_piece_alerts": {
+      "high_stakes": 0,
+      "low_stakes": 0,
+      "high_share": null
+     },
+     "pre_moment_lead_s": {}
+    }
+   }
+  }
+ }
+}

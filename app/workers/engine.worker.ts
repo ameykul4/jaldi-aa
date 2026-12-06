@@ -8,7 +8,8 @@ export type ToWorker =
   | { type: "init"; ch1: Timeline; ch2: Timeline; table: GroupTable; profile: FanProfile; context: Context }
   | { type: "config"; profile?: FanProfile; context?: Context; mode?: FanMode; watchLog?: WatchEntry[] }
   | { type: "seek"; w: number; reqId: number };
-export type FromWorker = { type: "ready" } | { type: "decisions"; w: number; emitted: Decision[]; log: Decision[]; reqId: number; replayed: boolean };
+export type FromWorker = { type: "ready" } | { type: "decisions"; w: number; emitted: Decision[]; log: Decision[]; reqId: number; replayed: boolean }
+  | { type: "plan"; byMatch: Record<string, number>; total: number };
 
 let ch1: Timeline, ch2: Timeline, table: GroupTable, profile: FanProfile, context: Context;
 let mode: FanMode = "busy";
@@ -20,12 +21,26 @@ const logAll: Decision[] = [];
 
 function reset() { state = initialState(); last = -1; emittedAll.length = 0; logAll.length = 0; }
 
+const ctxAt = (t: number): Context => {
+  const watched = [...watchLog].reverse().find((e) => e.w <= t)?.ch ?? "ch1";
+  return mode === "watching" ? { ...context, mode: { kind: "watching", matchId: String((watched === "ch1" ? ch1 : ch2).match_id) } } : { ...context, mode: { kind: mode } as Context["mode"] };
+};
+
+/** CR-3: the whole night's plan for the current profile and mode (the channel stays as it is now), counted per match. */
+function plan(): FromWorker {
+  let st = initialState(); const byMatch: Record<string, number> = { [String(ch1.match_id)]: 0, [String(ch2.match_id)]: 0 };
+  const end = Math.floor(Math.max(ch1.end_wall_s, ch2.end_wall_s));
+  for (let t = 0; t <= end; t++) {
+    const out = tick({ t, frames: [frameAt(ch1, table, t), frameAt(ch2, table, t)], profile, context: ctxAt(t) }, st, DEFAULT_CONFIG);
+    st = out.state; for (const d of out.emitted) if (d.tier > 0) byMatch[d.matchId] = (byMatch[d.matchId] ?? 0) + 1;
+  }
+  return { type: "plan", byMatch, total: Object.values(byMatch).reduce((a, b) => a + b, 0) };
+}
+
 function advance(to: number): Decision[] {
   const fresh: Decision[] = [];
   for (let t = last + 1; t <= to; t++) {
-    const watched = [...watchLog].reverse().find((e) => e.w <= t)?.ch ?? "ch1";
-    const ctx: Context = mode === "watching" ? { ...context, mode: { kind: "watching", matchId: String((watched === "ch1" ? ch1 : ch2).match_id) } } : { ...context, mode: { kind: mode } as Context["mode"] };
-    const out = tick({ t, frames: [frameAt(ch1, table, t), frameAt(ch2, table, t)], profile, context: ctx }, state, DEFAULT_CONFIG);
+    const out = tick({ t, frames: [frameAt(ch1, table, t), frameAt(ch2, table, t)], profile, context: ctxAt(t) }, state, DEFAULT_CONFIG);
     state = out.state;
     emittedAll.push(...out.emitted); logAll.push(...out.log); fresh.push(...out.emitted);
   }
@@ -36,7 +51,11 @@ function advance(to: number): Decision[] {
 self.onmessage = (e: MessageEvent<ToWorker>) => {
   const m = e.data;
   if (m.type === "init") { ({ ch1, ch2, table, profile, context } = m); reset(); (self as unknown as Worker).postMessage({ type: "ready" } satisfies FromWorker); return; }
-  if (m.type === "config") { profile = m.profile ?? profile; context = m.context ?? context; mode = m.mode ?? mode; watchLog = m.watchLog ?? watchLog; reset(); return; }
+  if (m.type === "config") {
+    profile = m.profile ?? profile; context = m.context ?? context; mode = m.mode ?? mode; watchLog = m.watchLog ?? watchLog; reset();
+    (self as unknown as Worker).postMessage(plan()); // config messages only come on a change of who you are / what you watch
+    return;
+  }
   // seek: forward continues; backward replays from 0 deterministically
   const w = Math.floor(m.w);
   const replayed = w < last;

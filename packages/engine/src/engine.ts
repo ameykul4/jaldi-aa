@@ -1,4 +1,4 @@
-import { bidParts, price, watchedBid } from "./bid";
+import { appetiteScale, bidParts, price, watchedBid } from "./bid";
 import { DEFAULT_CONFIG, type EngineConfig } from "./config";
 import { firstViolation } from "./guardrails";
 import type {
@@ -20,9 +20,10 @@ export function t3Allowed(cand: { type: TriggerType | "peak"; trig?: MomentTrigg
   return cfg.t3.triggers.includes(t) || (SET_PIECES.includes(t) && cand.trig?.hs === true) || table >= cfg.t3.tableStake;
 }
 
-function tierFor(margin: number, profile: FanProfile, cfg: EngineConfig, allowT3 = true): Tier {
-  const en = profile.prefs.tiersEnabled;
-  let tier: Tier = margin >= cfg.tierMargins.t3 && allowT3 ? 3 : margin >= cfg.tierMargins.t2 ? 2 : margin >= cfg.tierMargins.t1 ? 1 : 0;
+function tierFor(margin: number, profile: FanProfile, cfg: EngineConfig, allowT3 = true, type?: string): Tier {
+  const en = profile.prefs.tiersEnabled, s = appetiteScale(profile, cfg, type);
+  // CR-3: appetite lowers the T1/T2 bar; the T3 bar never moves (loud calls stay rare whatever the appetite)
+  let tier: Tier = margin >= cfg.tierMargins.t3 && allowT3 ? 3 : margin >= cfg.tierMargins.t2 * s ? 2 : margin >= cfg.tierMargins.t1 * s ? 1 : 0;
   if (margin <= 0) return 0;
   while (tier > 0 && !(tier === 3 ? en.t3 : tier === 2 ? en.t2 : en.t1)) tier = (tier - 1) as Tier;
   return tier;
@@ -73,18 +74,19 @@ export function tick(input: TickInput, state: EngineState, cfg: EngineConfig = D
     const rel = relation(c.frame, profile);
     const m = bidParts(c.frame, c.type, profile, context, cfg, c.trig);
     // the stay term prices a pull AWAY from the watched game; a nudge about that game itself is not priced against itself
-    const pFull = price(state, t, profile, context, cfg, own ? 0 : watched, c.frame.matchId);
+    const pFull = price(state, t, profile, context, cfg, own ? 0 : watched, c.frame.matchId, c.type);
     // CR-2 S4: an opted-in set piece above the opt-in stakes cutoff is worth a switch to this fan (declared value, shown as such)
     const declared = profile.prefs.callFor?.setPieces === true && rel !== "other" && cfg.setPieceTypes.includes(c.type as TriggerType)
       && (c.trig?.lev ?? 0) >= cfg.optInS;
     // declared value = "just worth a switch" against the price WITHOUT the stay term; the watched game is then guarded once, by the
     // stay guardrail (bid vs the watched game's own bid), not twice (CR-2: counting it in the price too turned every switch into a T1)
-    const p = declared && !own ? price(state, t, profile, context, cfg, 0, c.frame.matchId) : pFull;
-    const bid = declared ? Math.max(m.bid, p + cfg.tierMargins.t2 + 1e-9) : m.bid;
+    const p = declared && !own ? price(state, t, profile, context, cfg, 0, c.frame.matchId, c.type) : pFull;
+    // CR-3: the declared value is "worth a switch at the default bar", whatever the appetite (else a lower bar would shrink it under the stay rule)
+    const bid = declared ? Math.max(m.bid, p / appetiteScale(profile, cfg, c.type) + cfg.tierMargins.t2 + 1e-9) : m.bid;
     const allowT3 = t3Allowed(c, m.table, state, cfg) && m.bid - p >= cfg.tierMargins.t3;
     // CR-2 S1: about the watched game, only pre-moment triggers the fan cares about, and only as a T1 look-up nudge
     const lookUp = own && rel !== "other" && cfg.lookUpTypes.includes(c.type as TriggerType);
-    let tier = tierFor(bid - p, profile, cfg, allowT3);
+    let tier = tierFor(bid - p, profile, cfg, allowT3, c.type);
     if (own) tier = Math.min(tier, profile.prefs.tiersEnabled.t1 ? 1 : 0) as Tier;
     const unpredictable = cfg.unpredictable.includes(c.type as TriggerType);
     const act = own ? (tier > 0 ? "nudge" : "none") : action(tier, c.frame);

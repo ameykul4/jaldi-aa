@@ -1,7 +1,8 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { loadDemo, type DemoData } from "../../lib/loader";
-import { PERSONAS, useScene } from "../../lib/store";
+import { useScene } from "../../lib/store";
+import { BriefPanel } from "./BriefPanel";
 import { ErrorBoundary } from "../ErrorBoundary";
 import { TIER_CHIPS } from "../site/HowItWorks";
 import { Dock } from "./Dock";
@@ -36,13 +37,25 @@ function Legend() {
 export default function Stage() {
   const [data, setData] = useState<DemoData | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const setEnd = useScene((s) => s.setEnd), persona = useScene((s) => s.persona), setPersona = useScene((s) => s.setPersona);
+  const setEnd = useScene((s) => s.setEnd);
   const withJaldi = useScene((s) => s.withJaldi), alerts = useScene((s) => s.alerts), story = useScene((s) => s.story);
   useEffect(() => { loadDemo().then((d) => { setData(d); setEnd(Math.floor(Math.max(d.ch1.end_wall_s, d.ch2.end_wall_s))); }).catch((e: Error) => setError(e.message)); }, [setEnd]);
   useStageEngine(data); useClock();
   // test hook: lets the e2e/screenshot scripts drive the real store (no data or decisions are injected through it)
   useEffect(() => { (window as unknown as { __jaldi?: typeof useScene }).__jaldi = useScene; }, []);
-  useEffect(() => { if (data && !tourSeen() && !location.hash.includes("story")) { const t = setTimeout(() => void runTour(), 600); return () => clearTimeout(t); } }, [data]);
+  // first visit: the guide starts by itself once the TV is actually on screen; if the visitor came for the story, it plays after
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const tv = root.current?.querySelector("#tour-tv");
+    if (!data || tourSeen() || !tv) return;
+    let t: ReturnType<typeof setTimeout> | undefined;
+    const go = () => { t = setTimeout(() => void runTour(() => { if (location.hash.includes("story")) window.dispatchEvent(new Event("jaldi:story")); }), 500); };
+    // came through a demo link ("Demo", "Watch the demo"): guide first, right away (then the story, if that was the link)
+    if (location.hash.startsWith("#demo")) { go(); return () => { if (t) clearTimeout(t); }; }
+    const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { io.disconnect(); go(); } }, { threshold: 0.3 }); // the TV, not the whole stage
+    io.observe(tv);
+    return () => { io.disconnect(); if (t) clearTimeout(t); };
+  }, [data]);
 
   if (error) return <div role="alert" className="rounded-[var(--r-card)] border border-hair bg-card p-6 text-[var(--live-text)]">Could not load the match night: {error}</div>;
   if (!data) return <div role="status" className="grid aspect-[16/7] place-items-center rounded-[var(--r-card)] border border-hair bg-card text-ink-2">Loading the match night…</div>;
@@ -50,15 +63,9 @@ export default function Stage() {
   const step = story === null ? null : STEPS[story]!;
   const coach = step ? (step.kind === "night" || step.kind === "results" ? "tv" : "phone") : null;
   return (
-    <div className="space-y-4">
+    <div ref={root} className="space-y-4">
       <RoomDim />
-      <div role="radiogroup" aria-label="You are" className="flex flex-wrap items-center gap-2">
-        <span className="mr-1 text-sm font-semibold">You are</span>
-        {PERSONAS.map((p) => (
-          <button key={p.id} role="radio" aria-checked={persona === p.id} onClick={() => setPersona(p.id)}
-            className="rounded-full border border-hair bg-card px-3.5 py-1.5 text-sm hover:border-ink/40 aria-checked:border-ink aria-checked:bg-ink aria-checked:text-paper">
-            <span className="hidden sm:inline">{p.label}</span><span className="sm:hidden">{p.short}</span></button>))}
-      </div>
+      <BriefPanel data={data} />
       <StoryBar data={data} />
       <div className="relative grid items-end gap-x-10 gap-y-8 md:grid-cols-[minmax(0,1fr)_minmax(200px,260px)] lg:grid-cols-[minmax(0,65fr)_minmax(0,25fr)]">
         <ErrorBoundary label="TV">

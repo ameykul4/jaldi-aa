@@ -1,4 +1,4 @@
-// CR-2 Part 1.3: replay the real Group E night for the demo persona and list EVERY decision the engine emits,
+// CR-2 Part 1.3 (CR-3: persona now uses the 'Keep me hooked' appetite): replay the real Group E night for the demo persona and list EVERY decision the engine emits,
 // plus the pre-moment candidates it held back. Writes app/public/data/demo/persona_decisions.json (the only source
 // the story may spotlight). Run: npx tsx scripts/persona_night.ts
 import { writeFileSync, readFileSync } from "node:fs";
@@ -19,9 +19,10 @@ const nm = (id: string) => (id === String(ch1.match_id) ? "JPN-ESP" : "CRC-GER")
 function after(d: Decision) {
   const tl = tlOf(d.matchId);
   const w0 = Number(d.momentId.split(":").pop()); // momentId = match:type:team:round(w)
-  const trig = d.triggerType === "peak" ? undefined : tl.triggers.find((x) => x.type === d.triggerType && Math.round(x.w) === w0);
+  const sp = ["corner_awarded", "free_kick_danger", "penalty_awarded"].includes(d.triggerType); // only set pieces have a kick
+  const trig = !sp ? undefined : tl.triggers.find((x) => x.type === d.triggerType && Math.round(x.w) === w0);
   const kick = (trig as { kick_w?: number | null } | undefined)?.kick_w ?? null;
-  const next = d.triggerType === "goal_now" ? null : (tl.moments.find((m) => m.w >= d.t && m.w <= d.t + 60) ?? null);
+  const next = d.triggerType === "goal_now" || d.triggerType === "penalty_kick_now" ? null : (tl.moments.find((m) => m.w >= d.t && m.w <= d.t + 60) ?? null);
   return { kick_w: kick, kick_lead_s: kick !== null ? +(kick - d.t).toFixed(1) : null,
     next_moment: next ? { type: next.type, w: next.w, lead_s: +(next.w - d.t).toFixed(1) } : null };
 }

@@ -12,13 +12,15 @@ export const PROFILE: FanProfile = {
 export const CONTEXT: Context = { mode: { kind: "busy" }, dnd: false, source: "ott" };
 
 /**
- * CR-2 demo persona: "Multi-game fan, supports Japan, follows the table, wants to be called for set pieces".
+ * CR-2 demo persona (CR-3: plus the 'Keep me hooked' appetite): "Multi-game fan, supports Japan, follows the table, wants to be called for set pieces".
  * Built only through the real paths: the set-piece opt-in preference, plus ONE "Call me more" tap through the engine's
  * own bounded learning update (price x 0.85). Nothing here edits a decision.
  */
 export const DEMO_PERSONA: FanProfile = {
   ...PROFILE,
-  prefs: { ...PROFILE.prefs, callFor: { setPieces: true } },
+  // CR-3: "Keep me hooked" appetite (the human's 6-7 alerts per match), with the preset's own budget
+  prefs: { ...PROFILE.prefs, callFor: { setPieces: true }, appetite: "hooked" },
+  budget: { ...DEFAULT_CONFIG.appetite.hooked.budget },
   priceMultiplier: updateMultiplier(PROFILE.priceMultiplier, "should_have_called", DEFAULT_CONFIG),
 };
-export const DEMO_PERSONA_NOTE = "Supports Japan · follows the Group E table · call me for set pieces";
+export const DEMO_PERSONA_NOTE = "Supports Japan · follows the Group E table · call me for set pieces · keep me hooked";

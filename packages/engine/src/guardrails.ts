@@ -1,3 +1,4 @@
+import { appetitePreset } from "./bid";
 import type { EngineConfig } from "./config";
 import type { Context, Decision, EngineState, FanProfile, Suppressed } from "./types";
 
@@ -12,16 +13,21 @@ export function firstViolation(
   if (d.tier === 0) return "threshold";
   if (ctx.mode.kind === "asleep" && !(wakeListed && d.tier >= cfg.wakeMinTier)) return "threshold";
   if (ctx.mode.kind === "meeting" && d.tier < 3) return "threshold";
-  if (state.alerts.some((a) => a.momentId === d.momentId || (a.matchId === d.matchId && d.t - a.t < cfg.momentWindowS))) {
+  // CR-3 escalation: a weaker earlier alert does not block a stronger one (higher tier, or a spoiler-free 'now' moment)
+  const ap = appetitePreset(profile, cfg);
+  const stronger = (prev: { tier?: number }) => ap.escalation && (d.tier > (prev.tier ?? 0) || cfg.unpredictable.includes(d.triggerType as never));
+  if (state.alerts.some((a) => a.momentId === d.momentId || (a.matchId === d.matchId && d.t - a.t < cfg.momentWindowS && !stronger(a)))) {
     return "repeat";
   }
   const last = state.alerts[state.alerts.length - 1];
   if (last && last.matchId !== d.matchId && d.t - last.t < cfg.hysteresisS && d.bid < last.bid * cfg.hysteresisBidRatio) {
     return "hysteresis";
   }
-  if (last && d.t - last.t < cfg.cooldownS) return "cooldown";
+  if (last && d.t - last.t < cfg.cooldownS && !stronger(last)) return "cooldown";
   const perMatch = state.alerts.filter((a) => a.matchId === d.matchId).length;
   const perHour = state.alerts.filter((a) => d.t - a.t < cfg.hourWindowS).length;
-  if (perMatch >= profile.budget.perMatch || perHour >= profile.budget.perHour) return "budget";
+  const strong = d.tier >= 2 || cfg.unpredictable.includes(d.triggerType as never);
+  const reserve = strong ? 0 : ap.reserve; // CR-3: weak alerts cannot spend the slots kept for strong ones
+  if (perMatch >= profile.budget.perMatch - reserve || perHour >= profile.budget.perHour - reserve) return "budget";
   return undefined;
 }

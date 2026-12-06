@@ -1,11 +1,11 @@
 import { Eye, Radar, Scale, BellRing, GraduationCap, Repeat2, Siren } from "lucide-react";
 
 const STEPS = [
-  { icon: Eye, name: "Perceive", line: "Reads every live event in every game you follow." },
-  { icon: Radar, name: "Predict", line: "Trained models score danger and what it means for your team." },
-  { icon: Scale, name: "Decide", line: "Calls you only when the moment is worth more than your attention." },
-  { icon: BellRing, name: "Act", line: "One alert, at the right loudness, before it reaches your screen." },
-  { icon: GraduationCap, name: "Learn", line: "“Too much” or “call me more” tunes it to you." },
+  { icon: Eye, name: "Perceive", line: "Streams every live event from every game you follow." },
+  { icon: Radar, name: "Predict", line: "Trained models forecast danger; 10,000 simulations price what it means for your table." },
+  { icon: Scale, name: "Decide", line: "Every game bids for your attention. Only bids above your price get through." },
+  { icon: BellRing, name: "Act", line: "One spoiler-free call, at the right loudness, before it reaches your screen." },
+  { icon: GraduationCap, name: "Learn", line: "Human in the loop: “Too much” or “Call me more” re-prices you, live." },
 ];
 
 export const TIER_CHIPS = [
@@ -19,7 +19,7 @@ export function HowItWorks() {
     <section id="how" aria-labelledby="how-title" className="border-t border-hair">
       <div className="mx-auto max-w-[1280px] px-5 py-20">
         <h2 id="how-title" className="display text-5xl md:text-6xl">How it works</h2>
-        <p className="mt-3 max-w-xl text-lg text-ink-2">An agent loop that runs every second for every game, and stays silent by default.</p>
+        <p className="mt-3 max-w-xl text-lg text-ink-2">An autonomous agent loop that runs every second for every game you care about, and stays silent by default.</p>
         <ol className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {STEPS.map(({ icon: Icon, name, line }, i) => (
             <li key={name} className="relative rounded-[var(--r-card)] border border-hair p-5" style={{ animation: `loop-step 7.5s step-end ${i * 1.5}s infinite` }}>

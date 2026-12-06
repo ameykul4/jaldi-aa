@@ -45,7 +45,9 @@ for (const [W, H] of widths) {
   await S("s.setPrefsOpen(false);"); await wait(400);
   // story on the free-kick spotlight (auto-pauses on the engine's 5071 s decision)
   await page.getByRole("button", { name: "Play the story" }).click(); await wait(400);
-  for (let i = 0; i < 3; i++) { await page.keyboard.press("ArrowRight"); await wait(300); }
+  // CR-3 steps: night, without, 508, 4627, 5071 (index 4), 5112, 6378, results
+  for (let i = 0; i < 4; i++) { await page.keyboard.press("ArrowRight"); await wait(300); }
+  await wait(2500); await shot("13-story-travel", stage); // fast-forwarding with live engine commentary
   await page.waitForFunction(() => !window.__jaldi.getState().playing && window.__jaldi.getState().w > 5000, null, { timeout: 30000 }); await wait(900);
   await shot("12-story-spotlight", stage);
   await S("s.setStory(null);");
