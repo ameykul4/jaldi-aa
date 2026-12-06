@@ -45,14 +45,23 @@ const trigs = ["penalty_awarded", "corner_awarded", "free_kick_danger", "red_car
 const tmpl = trigs.flatMap((trigger) => [0.1, 0.9].map((stake) => whyTemplateText({ tier: 2, trigger, stake, imminence: 0.9, catchability: 0.9, bid: 1, price: 0.5, now: false })));
 out.why_template = { safe: tmpl.filter(whySafe).length, total: tmpl.length };
 
+// Free-tier Groq rate-limits (HTTP 429): pace the calls and retry, so the eval measures the model, not the quota.
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+async function paced<T>(f: () => Promise<T>): Promise<T> {
+  for (let i = 0; ; i++) {
+    try { const r = await f(); await sleep(700); return r; }
+    catch (e) { if ((e as Error).message !== "groq_429" || i >= 6) throw e; await sleep(5000 * (i + 1)); }
+  }
+}
+
 if (process.env.GROQ_API_KEY) {
   try {
     const llm = [];
-    for (const c of pcases) { const p = await groqJson(PROFILE_PARSE_V1.system, c.text, profileOutSchema, PROFILE_PARSE_V1.maxTokens); llm.push({ id: c.id, fails: checkProfile(c, p) }); }
+    for (const c of pcases) { const p = await paced(() => groqJson(PROFILE_PARSE_V1.system, c.text, profileOutSchema, PROFILE_PARSE_V1.maxTokens, 20000)); llm.push({ id: c.id, fails: checkProfile(c, p) }); }
     out.profile_llm = { pass: llm.filter((r) => !r.fails.length).length, total: llm.length, failed: llm.filter((r) => r.fails.length) };
     const chk = z.object({ reveals_outcome: z.boolean() });
     let ok = 0;
-    for (const c of scases) { const r = await groqJson(SPOILER_CHECK_V1.system, c.text, chk, SPOILER_CHECK_V1.maxTokens); if (r.reveals_outcome === c.reveals) ok++; }
+    for (const c of scases) { const r = await paced(() => groqJson(SPOILER_CHECK_V1.system, c.text, chk, SPOILER_CHECK_V1.maxTokens, 20000)); if (r.reveals_outcome === c.reveals) ok++; }
     out.spoiler_llm = { pass: ok, total: scases.length };
   } catch (e) { out.llm_status = `LLM path not run: ${(e as Error).message}`; }
 } else out.llm_status = "LLM path not run: no GROQ_API_KEY";

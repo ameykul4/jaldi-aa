@@ -1,6 +1,6 @@
 {
  "prompts": [
-  "profile-parse.v1",
+  "profile-parse.v2",
   "spoiler-check.v1"
  ],
  "n_profile": 22,
@@ -40,5 +40,20 @@
   "safe": 18,
   "total": 18
  },
- "llm_status": "LLM path not run: groq_401"
+ "profile_llm": {
+  "pass": 21,
+  "total": 22,
+  "failed": [
+   {
+    "id": "p09",
+    "fails": [
+     "polarity"
+    ]
+   }
+  ]
+ },
+ "spoiler_llm": {
+  "pass": 20,
+  "total": 22
+ }
 }

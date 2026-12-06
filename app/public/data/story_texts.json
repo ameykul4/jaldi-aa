@@ -1,9 +1,9 @@
 {
- "source": "template",
+ "source": "llm:story.v1",
  "flavour": {
-  "act0": "Two games kick off at the same time. Your team is in one of them, and their fate depends on both.",
-  "act1": "The phone buzzes after the fact, and it tells you the score before you have seen it.",
-  "act2": "Jaldi Aa stays quiet until something is about to matter to you, then points at the right screen.",
-  "act3": "Claims here are relative and measured on matches the model never saw."
+  "act0": "Two matches roar to life together, as one club watches both battles, hoping the combined effort decides their destiny.",
+  "act1": "The crowd’s chatter swells as the app flashes the latest update, echoing the stadium’s roar before anyone can catch the moment.",
+  "act2": "A quiet guide watches, waiting until the moment matters, then gently gestures toward the right screen.",
+  "act3": "A curious fan explores an app that admits its predictions stem from unseen games, offering transparent insights"
  }
 }
