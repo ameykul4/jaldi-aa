@@ -247,3 +247,54 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 | LLM outage during review | Cached responses + preset fallback |
 | Footage rights | Deep links only, official sources only |
 - **Calibrated config emits T3 'JALDI AA' at 1:36 of Japan–Spain** (bid 0.70 vs price 0.05, a peak with no trigger). T3 rarity was not part of the calibration objective. Any retune must be done on validation matches, not by hand on the demo night. Revisit before Slice 13 (story mode).
+
+---
+
+## 9. Change request CR-1 (2026-12-06, human)
+
+Quoted in full, recorded before implementation (CLAUDE.md §9):
+
+> ok needs much
+> You'll need to do these yourself; they can't go in the prompt:
+> - Revoke the old Groq key and create a new one.
+> - Open the three Japan vs Spain links and the Costa Rica vs Germany FIFA+ link.
+> - Make the repo public before you submit.
+> - Run the fan interviews.
+>
+> Here's the single prompt with nothing cut. It deploys a working version early, which is a safety net rather than a cut.
+>
+> CHANGE REQUEST — record in STATE.md first, quoting this whole message, then execute. Nothing is cut. The deadline is today EOD, so follow the order below. Every step: show evidence, update STATE.md (status, change log, numbers registry, sources), commit with no co-author line, push. Note in STATE.md as deviations: the old "no scope cuts" entry is superseded by this plan; work went to main without branch/PR (record it, keep doing so).
+>
+> PHASE A — Correctness of the core idea (engine + pipeline)
+> A1. Big-moment definition, FIXED BEFORE ANY TUNING and written to STATE.md: goals, penalties awarded, red cards, high-stakes set pieces, big chances (shot xG >= 0.3), table swings (|ΔP(qualify)| >= current threshold) for followed teams/linked stakes. Do not change it after seeing test results.
+> A2. Set pieces are first-class moments, not goal predictors. a) Audit how corner_awarded, free_kick_danger and penalty_awarded are derived, and report each trigger's real lead time (award -> kick) in the open data. b) If corners only fire at the kick: estimate the award time from the preceding ball-out event, label it as an approximation in the code, STATE and README, and note that live feeds provide "corner awarded" explicitly. c) Add a set-piece stakes score: P(goal | set-piece type/zone, from training data) × leverage (match WP + table) for followed teams. Low-stakes set pieces stay quiet; high-stakes ones (e.g. late, one goal changes qualification) alert at T1/T2.
+> A3. Head-start path: add a post-event spoiler-free "now" alert for goals and penalties in followed games when it can still arrive before the moment reaches the fan's screen (alert_t + switch_s <= event_t + stream_delay). Copy says "now", never the outcome. Penalties awarded keep their pre-kick alert.
+> A4. T3 rarity: T3 requires a real trigger, a high-stakes set piece or a table swing; max 1 per night; never from leverage alone. fast_transition becomes model-input only (non-alerting) unless a much stricter version is justified on validation. Resolve the logged early-T3 (1:36 JPN–ESP) through these rules, not by hand-tuning on the demo night.
+> A5. Tournament calibration set: check the registry. If WC 2018, Euro 2020, AFCON 2023 and Copa América 2024 are in neither train nor test, use them as a "tournament validation" set: a) re-calibrate M-Danger on it (fix the club->tournament over-prediction); b) tune engine thresholds on their simultaneous group-final nights: price per mode, tier margins, matchLevRef (widen the grid, the old optimum was at the edge) and tableLevRef (no longer provisional). Objective: maximise caught-before-screen recall on big moments, subject to <= 3 alerts per match, T3 <= 1 per night, 0 outcome-revealing alerts. If any of those tournaments are in train/test, stop and tell me.
+> A6. Backtest re-run (test set once, after tuning): Metrics: alerts/match; precision (big moment within horizon); recall-in-advance (old metric); recall caught-before-screen (new metric, per persona stream delay); share of alert budget spent on high- vs low-stakes set pieces; outcome-revealing share; silent share; lift vs random alerts and vs both baselines (every-event, close-game); per-trigger counts and lead times; bootstrap CIs. Update M-Danger test metrics, the model card and the numbers registry. Re-export the demo signals/decisions.
+> A7. Re-run all engine tests + golden scenarios S1–S11. Add tests for the head-start path, set-piece stakes, T3 rarity and fast_transition being non-alerting.
+>
+> PHASE B — Demo truthfulness
+> B1. Deep links: "Watch the real moment" must point to the actual moment (goal/set piece/penalty), never to the alert time. If the alert's moment didn't happen, show no link. Verify second-half mapping = 3011 + period time (test with a real second-half alert). Re-list the three goal links (t=792, 3169, 3315) for me to spot-check.
+> B2. CRC–GER: keep the button disabled ("Official highlights: link pending") until I confirm the FIFA+ URL in chat; then wire it.
+> B3. Without-mode: label the 20/30/40 s generic-app delays as illustrative in the UI, STATE and README. Act 1 counters may only use counts derived from real event order and engine output.
+> B4. Make sure the night's real high-stakes set pieces and the head-start moments produce visible engine-driven alerts in the demo (not hand-placed).
+>
+> PHASE C — Safety deploy (checkpoint, not a cut). Deploy the current app to Vercel now (server-side env only; verify no key in the client bundle; LLM-off fallback works). Record the URL in STATE. Redeploy after each later phase.
+>
+> PHASE D — Remaining slices, in full
+> D1. Slice 12 LLM (Groq, model choice recorded in STATE): /api/profile-parse and /api/why with zod schemas, versioned prompts, rate limit, token caps, rule-then-LLM spoiler guard, eval sets (>= 20 cases each, pass rates in the registry). Story-mode texts pre-generated at build time; keyword/template fallbacks. Voice setup via the Web Speech API, hidden if unsupported.
+> D2. Slice 13 story mode: Acts 0–3 driven by real engine decisions and exported numbers. Act 3 shows honest relative claims (lift, budget, 0% spoilers, caught-before-screen); never "0 moments missed".
+> D3. Slice 14 sandbox in full: mode/source/profile changes recompute live; X-ray (bid vs price, decision log, Why?); learning loop (feedback -> price multiplier, visible effect); 9-game PL sandbox (2D); cricket lite channel with a cross-sport alert; voice setup. All reachable without breaking the story.
+> D4. Slice 15 quality: Playwright smoke (story, switch, X-ray, Without/With, sandbox), visual snapshots, Lighthouse scores recorded, keyboard + reduced-motion pass, bundle analysis. Record real-device fps once I test on an Android phone.
+> D5. Slice 16 final deploy + release tag.
+> D6. Slice 17: complete README (problem + evidence, interview section waiting on my quotes, attention market, user journey with S1–S11, how it works, AI + model cards, results with honest reading, production design, rollout, limitations incl. corner-award approximation and illustrative Without delays, built-with-AI), 5 Mermaid diagrams exported to SVG, 2-minute video script, 200-word note draft (word-count checked; no unregistered numbers or quotes), submission checklist.
+>
+> At the end: list what's still waiting on me (interview quotes, link checks, CRC–GER URL, public repo, new key in Vercel).
+> more polsihing that we will see later for now
+
+**Deviations recorded:** (1) the earlier "don't cut scope" instruction is superseded by this plan's order; (2) work has gone straight to `main` with tags and no branch/PR per slice (CLAUDE.md §4 says one branch/PR per slice) and will continue so.
+
+**Human-only tasks (cannot be automated):** revoke the old Groq key and create a new one; open the three Japan v Spain links and the Costa Rica v Germany FIFA+ link; make the repo public before submitting; run the fan interviews.
+
+**A1 – Big-moment definition (FIXED before any tuning; do not change after seeing results).** For a followed team or linked stake, a *big moment* is any of: (a) a goal; (b) a penalty awarded; (c) a red card; (d) a high-stakes set piece (set-piece stakes score at or above the cutoff fixed in A2c); (e) a big chance: a shot with xG ≥ 0.3; (f) a table swing: |ΔP(qualify)| ≥ 0.10 within the horizon (the existing `tableMoveX` constant, unchanged).
