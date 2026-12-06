@@ -36,3 +36,4 @@ body {
 @keyframes ripple { from { transform: scale(0.4); opacity: 0.9; } to { transform: scale(2.2); opacity: 0; } }
 @keyframes siren { 0%,100% { opacity: 0.2; } 50% { opacity: 0.85; } }
 @keyframes tune-static { 0% { opacity: 0.9; } 100% { opacity: 0; } }
+@keyframes rise { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }

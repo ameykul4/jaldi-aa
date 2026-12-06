@@ -1,0 +1,23 @@
+// Genuine check of Slice 11: real engine decisions rendered on the phone, real browser.
+import { chromium } from "playwright";
+const base = process.env.BASE ?? "http://localhost:3111", out = process.env.OUT ?? "/tmp";
+const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1300, height: 900 } });
+const errs = []; p.on("pageerror", (e) => errs.push(String(e))); p.on("console", (m) => m.type() === "error" && errs.push(m.text()));
+await p.goto(base); await p.getByRole("slider").waitFor(); await p.waitForTimeout(1200);
+const seek = async (w) => { await p.getByRole("slider").fill(String(w)); await p.waitForTimeout(900); };
+const phone = p.getByLabel("Phone", { exact: true });
+const txt = async () => (await phone.innerText()).replace(/\s+/g, " ");
+await seek(98); console.log("w=98  T3:", await txt());
+console.log("room dim opacity:", await p.evaluate(() => getComputedStyle(document.querySelector("div.fixed.inset-0.z-10")).opacity));
+await phone.screenshot({ path: `${out}/phone_t3.png` });
+await phone.getByRole("button", { name: "Why?" }).click(); console.log("why:", (await phone.getByRole("list").allInnerTexts()).join(" ").replace(/\s+/g, " ").slice(0, 400));
+await seek(256); console.log("w=256 T2:", await txt());
+console.log("deep link:", await phone.getByRole("link", { name: "Watch the real moment" }).getAttribute("href"));
+await phone.screenshot({ path: `${out}/phone_t2.png` });
+await phone.getByRole("button", { name: /Switch to CH/ }).click(); console.log("after switch, channel pressed:", await p.getByRole("button", { name: /^CH1/ }).getAttribute("aria-pressed"), await p.getByRole("button", { name: /^CH2/ }).getAttribute("aria-pressed"));
+await seek(1810); console.log("w=1810 T1:", await txt()); await phone.screenshot({ path: `${out}/phone_t1.png` });
+await p.getByRole("button", { name: "Meeting" }).click(); await seek(256); console.log("meeting @256 (expect only top tier or quiet):", await txt());
+await p.getByRole("button", { name: "Busy" }).click(); await p.getByRole("button", { name: "Without Jaldi Aa" }).click(); await seek(720);
+console.log("without Jaldi @720:", await txt()); await phone.screenshot({ path: `${out}/phone_without.png` });
+console.log("page errors:", errs.length ? errs.slice(0, 3) : "none");
+await b.close();

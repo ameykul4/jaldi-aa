@@ -2,7 +2,7 @@
 
 > This file is the human's proof of truth. It records every locked decision, every on-the-spot change, current status, computed numbers and sources.
 > **Rule:** if this file and any other doc disagree, this file wins. Never delete history — supersede it in the change log.
-> Last updated: 2026-12-06 (Slice 10 complete)
+> Last updated: 2026-12-06 (Slice 11 complete)
 
 ---
 
@@ -21,7 +21,7 @@
 | 8 | Design system & visual direction | ✅ done (voice line TBD; no visual screenshot review yet) | 2026-12-06 | slice-8 |
 | 9 | App shell & scene | ✅ done (TV and phone are placeholders until Slices 10–11) | 2026-12-06 | slice-9 |
 | 10 | 3D data-broadcast TV | ✅ done (fps measured on a laptop only) | 2026-12-06 | slice-10 |
-| 11 | Phone & alerts | ⬜ | | |
+| 11 | Phone & alerts | ✅ done (CH2 real-moment link disabled until human verifies FIFA+ URL) | 2026-12-06 | slice-11 |
 | 12 | LLM services | ⬜ | | |
 | 13 | Story mode (Acts 0–3) | ⬜ | | |
 | 14 | Sandbox & secondary features | ⬜ | | |
@@ -128,6 +128,7 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 | 2026-12-06 | Slice 8 built: tokens (app/styles/tokens.css), tier spec + sticker mapping (app/lib/tiers.ts), 7 original SVG stickers, /styleguide route, design-system.md, ATTRIBUTION.md, computed contrast table. Decisions: fonts Big Shoulders (display) + Hanken Grotesk (UI); stickers are static SVG with CSS motion (not Rive/Lottie); sound is Web Audio synthesis, no audio files; the 'Jaldi aa!' voice line is TBD (needs human recording or licensed TTS). Tier haptic patterns are design choices, not measured. | Slice 8 | Assistant | app/**, docs/design, ATTRIBUTION.md |
 | 2026-12-06 | Slice 9 built: zod-validated data loader, Zustand master clock (play/pause/speed/seek), engine in a Web Worker (forward seeks continue, backward seeks replay deterministically from 0), channel ticker with heat, live Group E table (pre-round points/GD/GF + live scores, P(top 2) from the Monte Carlo), timeline with goal and alert markers, error boundaries, loading/error states. Ticker heat = imminence × min(1, max team leverage / 0.04), thresholds 0.08/0.25/0.5 (display heuristic, not a model output). Live table order: points, GD, GF (head-to-head not applied in the live display). Playwright added as an app dev dependency. | Slice 9 | Assistant | app/{lib,workers,components,scripts}, next.config.ts |
 | 2026-12-06 | Slice 10 built: 2D canvas renderer (fallback and PiP), lazy-loaded React Three Fiber 3D renderer (instanced players, ball trail, shot lines, ball-following broadcast camera), snapshot interpolation (greedy same-team matching, smoothstep, 9 m/s cap; players absent from a snapshot fade), scorebug, CH OSD, 'REPLAY · MATCH NIGHT' bug (ours, not a broadcaster's), goal banner for 8 s after a goal, channel-switch static, PiP when the other channel's heat ≥ hot, WebGL/weak-device detection → 2D, reduced-motion → static camera, fps monitor. Ball positions are reconstructed from event start/end points (pass/carry/shot), players only where 360 snapshots exist (visible players, not all 22): the label says so. Scorebug minute = floor(minutes) to match StatsBomb goal minute. No sting audio yet (Slice 11 sound). | Slice 10 | Assistant | app/components/tv, app/lib/tvstate.ts |
+| 2026-12-06 | Slice 11 built: phone frame with status pill, screens by fan mode (watch-along chat, work app, meeting, lock screen; all original scripted content), T1/T2/T3 alert layers from real engine decisions (eyes/lightning/siren stickers, ripple, T2 head-start ring + live mini-preview + heat, T3 room dim + flare + caption), actions (switch channel; 'Watch the real moment' official deep link with timestamp = p1/p2 start + t_period − 10 s; CH2 link DISABLED, FIFA_PLUS_CRC_GER = null), 'Why?' sheet (template text; LLM in Slice 12), 'without' mode = generic 'Score/Streaming/Football app' notifications arriving 20/30/40 s after the event (illustrative lags, configurable, not claims about real apps). Engine context now follows a fan mode and a watch log (channel switches are recorded with their time, so a backward seek replays the same history). Sound: Web Audio chimes + browser speechSynthesis for the 'Jaldi aa!' voice, off until opted in, caption always shown (voice line is device TTS, not a recorded asset). Haptics are visual only (no navigator.vibrate). The head-start ring counts down the configured OTT stream delay (20 s, illustrative within the sourced range). | Slice 11 | Assistant | app/components/phone, app/lib/{alerts,profile,sound,store,use360}.ts, worker |
 | 2026-12-05 | Task runner = **Makefile** (`just` not installed; PLAN allows either) | Tooling reality | Claude | Makefile |
 | 2026-12-06 | New process rule: after every slice, run a **genuine end-to-end verification** (real data/real run, not only unit tests) and show the output. Quoted: "after evrey single slice a test case is run a genuine one to see things are working fine". | Human | Human | STATE, CLAUDE.md §10 |
 
@@ -183,6 +184,7 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 | Slice 9 real-browser check (built app, real data, worker) | w=700: Spain 7 pts 98% top-2, 3 alerts; w=3400 ticker CH2 'warm'; w=6700: JPN 2–1 ESP, table Japan 6 pts 95% / Spain 4 / Germany 4 / Costa Rica 0%; backward seek resets alerts; 0 page errors | `app/scripts/check_scene.mjs` | slice-9 | 2026-12-06 |
 | Slice 10 real-browser check: goal banner at JPN–ESP 11' goal; both channels render to full time; 2D fallback with WebGL disabled; 0 page errors | `app/scripts/check_tv.mjs` | slice-10 | 2026-12-06 |
 | TV frame rate (rolling 60 frames, 4× play) | 59–60 fps in headless Chromium on the dev laptop (3D and 2D). NOT a mid-range Android measurement. | `app/scripts/check_tv.mjs` | slice-10 | 2026-12-06 |
+| Slice 11 real-browser check (busy Japan fan, calibrated engine) | w=98 T3 alert + room dim 0.72; w=256 T2 + link …&t=384s (= 141+253−10); T2 switch moves CH; w=1810 T1 on CH2; meeting mode suppresses the T2; 'without' mode shows generic notifications after events; 0 page errors | `app/scripts/check_phone.mjs` | slice-11 | 2026-12-06 |
 | Raw data on disk | 5.1 GB | `du -sh pipeline/data/raw` | slice-1 | 2026-12-06 |
 | Validation (150 matches): Jaldi calibrated vs every-event | alerts/match 2.62 vs 6.20; precision 0.130 vs 0.024; recall 0.081 vs 0.044 | `scripts/backtest.ts calibrate` | slice-7 | 2026-12-06 |
 | Test, 14 nights, office persona: Jaldi vs every-event | alerts/match 2.51 vs 2.61; precision 0.039 vs 0.021; recall 0.065 vs 0.043; outcome-revealing 0 vs 0.808 | `scripts/backtest.ts test` (CIs in pipeline/reports/07_backtest.md) | slice-7 | 2026-12-06 |

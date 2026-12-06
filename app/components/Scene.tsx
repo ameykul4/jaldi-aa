@@ -1,22 +1,14 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import type { Context, Decision, FanProfile } from "@jaldi/engine";
+import type { Decision } from "@jaldi/engine";
+import { CONTEXT, PROFILE } from "../lib/profile";
 import { loadDemo, type DemoData } from "../lib/loader";
 import { useScene } from "../lib/store";
 import type { FromWorker, ToWorker } from "../workers/engine.worker";
 import { ErrorBoundary } from "./ErrorBoundary";
+import { Phone, RoomDim } from "./phone/Phone";
 import { Tv } from "./tv/Tv";
 import { Controls, TableView, Ticker, Timeline } from "./panels";
-
-const PROFILE: FanProfile = {
-  entities: [{ type: "team", id: "Japan", weight: 1, polarity: 1 }],
-  linkedStakes: [{ teamId: "Japan", weight: 1 }],
-  prefs: { tiersEnabled: { t1: true, t2: true, t3: true }, voice: true, wakeList: [] },
-  streamDelayS: { ott: 20, cable: 7, stadium: 1 },
-  budget: { perMatch: 3, perHour: 6 },
-  priceMultiplier: 1,
-};
-const CONTEXT: Context = { mode: { kind: "busy" }, dnd: false, source: "ott" };
 
 function useEngine(data: DemoData | null) {
   const setDecisions = useScene((s) => s.setDecisions);
@@ -35,10 +27,16 @@ function useEngine(data: DemoData | null) {
     wk.postMessage({ type: "init", ch1: data.ch1, ch2: data.ch2, table: data.table, profile: PROFILE, context: CONTEXT } satisfies ToWorker);
     return () => { wk.terminate(); worker.current = null; ready.current = false; };
   }, [data, setDecisions]);
+  const mode = useScene((s) => s.mode);
+  const watchLog = useScene((s) => s.watchLog);
   const sec = Math.floor(w);
+  // a new mode or watch history re-runs the night from 0 so the replay stays deterministic
+  useEffect(() => {
+    if (worker.current) worker.current.postMessage({ type: "config", mode, watchLog } satisfies ToWorker);
+  }, [mode, watchLog, data]);
   useEffect(() => {
     if (worker.current) worker.current.postMessage({ type: "seek", w: sec, reqId: ++req.current } satisfies ToWorker);
-  }, [sec, data]);
+  }, [sec, data, mode, watchLog]);
 }
 
 function useClock() {
@@ -64,8 +62,10 @@ export function Scene() {
 
   if (error) return <div role="alert" className="p-6 text-t3">Could not load the match night: {error}</div>;
   if (!data) return <div role="status" className="p-6 text-dim">Loading match night…</div>;
-  const shown: Decision[] = withJaldi ? alerts : [];
+  const shown: Decision[] = withJaldi ? alerts.filter((d) => d.tier > 0) : [];
   return (
+    <>
+    <RoomDim />
     <div className="mx-auto grid w-full max-w-6xl gap-5 p-4 lg:grid-cols-[1fr_320px]">
       <ErrorBoundary label="TV">
         <section aria-label="TV" className="order-2 lg:order-1 space-y-3">
@@ -77,19 +77,11 @@ export function Scene() {
       </ErrorBoundary>
       <ErrorBoundary label="Phone">
         <aside aria-label="Phone and table" className="order-1 lg:order-2 space-y-4">
-          <div className="rounded-[var(--r-phone)] border border-line bg-surface p-4" style={{ transform: "perspective(900px) rotateY(-6deg)" }}>
-            <p className="display text-2xl">Phone</p>
-            {shown.length === 0 ? <p className="mt-2 text-sm text-dim">{withJaldi ? "Quiet. Nothing worth your attention yet." : "Jaldi Aa is off."}</p> : (
-              <ul className="mt-2 space-y-2 text-sm" aria-live="polite">
-                {shown.slice(-3).reverse().map((d) => (
-                  <li key={d.momentId} className="tier tier-edge p-2" data-tier={d.tier}>T{d.tier} · {d.copyKey.replace(/_/g, " ")} · {Math.floor(d.t / 60)}:{String(d.t % 60).padStart(2, "0")}</li>
-                ))}
-              </ul>
-            )}
-          </div>
+          <Phone data={data} />
           <div className="rounded-[var(--r-card)] bg-surface p-3"><TableView data={data} /></div>
         </aside>
       </ErrorBoundary>
     </div>
+    </>
   );
 }

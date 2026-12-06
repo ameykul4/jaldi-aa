@@ -1,9 +1,9 @@
 "use client";
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
-import { fetchValidated, type DemoData } from "../../lib/loader";
+import { useState } from "react";
+import type { DemoData } from "../../lib/loader";
+import { use360 } from "../../lib/use360";
 import { heatAt, minuteAt, scoreAt } from "../../lib/frames";
-import { threeSixtySchema, type ThreeSixty } from "../../lib/schemas";
 import { useScene, type ChannelId } from "../../lib/store";
 import { kit } from "../../lib/tvstate";
 import { Pitch2D } from "./Pitch2D";
@@ -25,16 +25,10 @@ const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matc
 
 export function Tv({ data }: { data: DemoData }) {
   const { w, channel } = useScene();
-  const [d360, setD360] = useState<Record<ChannelId, ThreeSixty> | null>(null);
+  const { data: d360, error: err } = use360();
   // Tv only mounts client-side (Scene renders it after data loads), so browser APIs are safe in initialisers.
   const [caps] = useState(() => ({ gl: webglOk(), still: reduced() }));
   const [mode, setMode] = useState<"2d" | "3d">(() => (webglOk() && !weak() ? "3d" : "2d"));
-  const [err, setErr] = useState<string | null>(null);
-
-  useEffect(() => {
-    Promise.all([fetchValidated("demo/ch1_360.json", threeSixtySchema), fetchValidated("demo/ch2_360.json", threeSixtySchema)])
-      .then(([ch1, ch2]) => setD360({ ch1, ch2 })).catch((e: Error) => setErr(e.message));
-  }, []);
 
   const tl = channel === "ch1" ? data.ch1 : data.ch2;
   const other: ChannelId = channel === "ch1" ? "ch2" : "ch1";
