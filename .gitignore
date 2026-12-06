@@ -21,3 +21,4 @@ pipeline/data/backtest/
 
 app/test-results/
 app/playwright-report/
+.vercel

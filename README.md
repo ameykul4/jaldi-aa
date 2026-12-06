@@ -3,7 +3,7 @@
 > A match-day attention companion, designed as a feature inside Dream11.
 > It watches every game you care about, predicts what is **about to** matter for you, and gets you to the right screen in time. The rest of the time it stays silent.
 
-**Live demo:** TBD (added after the Vercel deploy) · **2-min video:** TBD (recorded by the author) · Built for the Dream11 FDE Internship assignment.
+**Live demo:** https://jaldi-aa.vercel.app · **2-min video:** TBD (recorded by the author) · Built for the Dream11 FDE Internship assignment.
 
 Every number in this README is computed by code in this repo and listed, with the script that produced it, in [STATE.md › Numbers registry](STATE.md). Every claim about the world has a source in [STATE.md › Sources](STATE.md).
 

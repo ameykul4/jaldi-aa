@@ -1,0 +1,9 @@
+pipeline
+docs
+**/node_modules
+**/.next
+app/tests
+app/.env*
+.git
+*.md
+packages/engine/coverage
