@@ -55,7 +55,9 @@ def test_classify() -> None:
     assert classify(comp(55, 282, "2024"))[0] == "test"
     assert classify(comp(2, 27, "2015/2016"))[0] == "train"
     assert classify(comp(16, 276, "1970/1971"))[0] == "exclude"
-    assert classify(comp(43, 3, "2018"))[0] == "exclude"
+    assert classify(comp(43, 3, "2018"))[0] == "tourval"
+    assert classify(comp(43, 55, "1990"))[0] == "exclude"
+    assert classify(comp(223, 282, "2024"))[0] == "tourval"
     assert classify(comp(2, 27, "2015/2016", "female"))[0] == "exclude"
 
 

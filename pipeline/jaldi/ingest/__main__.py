@@ -86,7 +86,7 @@ def main(argv: list[str]) -> None:
     matches.to_csv(DATA / "match_registry.csv", index=False)
     print(matches.groupby("split").size().to_string())
     if cmd == "events":
-        need = matches[matches.split.isin(["train", "test", "demo", "sandbox"])]
+        need = matches[matches.split.isin(["train", "test", "demo", "sandbox", "tourval"])]
         failed = download_events(client, need.match_id.tolist())
         print("failed:", failed)
 

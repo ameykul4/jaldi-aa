@@ -1,7 +1,7 @@
 competition_id,season_id,competition,season,gender,n_matches,has_360,split,reason
 9,281,1. Bundesliga,2023/2024,male,34,True,train,men's club competition
 9,27,1. Bundesliga,2015/2016,male,34,False,train,men's club competition
-1267,107,African Cup of Nations,2023,male,52,True,exclude,national-team/other competition: not club training data
+1267,107,African Cup of Nations,2023,male,52,True,tourval,"tournament validation (calibration of M-Danger and engine thresholds; not train, not test)"
 16,4,Champions League,2018/2019,male,1,False,train,men's club competition
 16,1,Champions League,2017/2018,male,1,False,train,men's club competition
 16,2,Champions League,2016/2017,male,1,False,train,men's club competition
@@ -20,7 +20,7 @@ competition_id,season_id,competition,season,gender,n_matches,has_360,split,reaso
 16,277,Champions League,1972/1973,male,1,False,exclude,season before 1999: different era/coverage
 16,71,Champions League,1971/1972,male,1,False,exclude,season before 1999: different era/coverage
 16,276,Champions League,1970/1971,male,1,False,exclude,season before 1999: different era/coverage
-223,282,Copa America,2024,male,32,False,exclude,national-team/other competition: not club training data
+223,282,Copa America,2024,male,32,False,tourval,"tournament validation (calibration of M-Danger and engine thresholds; not train, not test)"
 87,84,Copa del Rey,1983/1984,male,1,False,exclude,season before 1999: different era/coverage
 87,268,Copa del Rey,1982/1983,male,1,False,exclude,season before 1999: different era/coverage
 87,279,Copa del Rey,1977/1978,male,1,False,exclude,season before 1999: different era/coverage
@@ -30,7 +30,7 @@ competition_id,season_id,competition,season,gender,n_matches,has_360,split,reaso
 37,4,FA Women's Super League,2018/2019,female,107,False,exclude,women's competition: excluded from v1 training
 1470,274,FIFA U20 World Cup,1979,male,1,False,exclude,national-team/other competition: not club training data
 43,106,FIFA World Cup,2022,male,64,True,test,held-out test set
-43,3,FIFA World Cup,2018,male,64,False,exclude,national-team/other competition: not club training data
+43,3,FIFA World Cup,2018,male,64,False,tourval,"tournament validation (calibration of M-Danger and engine thresholds; not train, not test)"
 43,55,FIFA World Cup,1990,male,1,False,exclude,national-team/other competition: not club training data
 43,54,FIFA World Cup,1986,male,3,False,exclude,national-team/other competition: not club training data
 43,51,FIFA World Cup,1974,male,6,False,exclude,national-team/other competition: not club training data
@@ -73,7 +73,7 @@ competition_id,season_id,competition,season,gender,n_matches,has_360,split,reaso
 12,86,Serie A,1986/1987,male,1,False,exclude,season before 1999: different era/coverage
 131,281,Serie A Women,2023/2024,female,130,False,exclude,women's competition: excluded from v1 training
 55,282,UEFA Euro,2024,male,51,True,test,held-out test set
-55,43,UEFA Euro,2020,male,51,True,exclude,national-team/other competition: not club training data
+55,43,UEFA Euro,2020,male,51,True,tourval,"tournament validation (calibration of M-Danger and engine thresholds; not train, not test)"
 35,75,UEFA Europa League,1988/1989,male,3,False,exclude,national-team/other competition: not club training data
 53,315,UEFA Women's Euro,2025,female,31,True,exclude,women's competition: excluded from v1 training
 53,106,UEFA Women's Euro,2022,female,31,True,exclude,women's competition: excluded from v1 training

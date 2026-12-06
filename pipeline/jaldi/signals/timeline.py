@@ -17,6 +17,7 @@ import pandas as pd
 
 from jaldi.features.compute import compute_match_features
 from jaldi.normalize.clock import DEFAULT_BREAKS_S
+from jaldi.setpiece.extract import extract as extract_set_pieces
 
 ROOT = Path(__file__).resolve().parents[2]
 BREAK_S = DEFAULT_BREAKS_S[2]
@@ -26,8 +27,15 @@ TRIGGER_COOLDOWN_S = 30.0  # min gap between same-type/same-team triggers
 @lru_cache(maxsize=1)
 def models() -> tuple[Any, Any, Any]:
     m = ROOT / "models"
-    return (joblib.load(m / "m_danger_60.joblib"), joblib.load(m / "m_danger_120.joblib"),
+    # M-Danger re-calibrated on tournament validation (jaldi.models.recalibrate); M-Result unchanged
+    return (joblib.load(m / "m_danger_60_tour.joblib"), joblib.load(m / "m_danger_120_tour.joblib"),
             joblib.load(m / "m_result.joblib"))
+
+
+@lru_cache(maxsize=1)
+def setpiece_cfg() -> dict[str, Any]:
+    cfg: dict[str, Any] = json.loads((ROOT / "config" / "setpiece_stakes.json").read_text())
+    return cfg
 
 
 @lru_cache(maxsize=1)
@@ -132,25 +140,52 @@ def build_timeline(events: pd.DataFrame, home_id: int, away_id: int, names: dict
     triggers: list[dict[str, Any]] = []
     last_t: dict[tuple[str, str], float] = {}
 
-    def add(w: float, kind: str, side: str, tp_s: float, period_n: int) -> None:
+    def add(w: float, kind: str, side: str, tp_s: float, period_n: int, extra: dict[str, Any] | None = None) -> None:
         k = (kind, side)
-        if w - last_t.get(k, -1e9) < TRIGGER_COOLDOWN_S:
+        if kind not in ("goal_now", "penalty_kick_now") and w - last_t.get(k, -1e9) < TRIGGER_COOLDOWN_S:
             return
         last_t[k] = w
-        triggers.append({"w": round(float(w), 1), "type": kind, "team": side, "period": period_n, "tp": round(float(tp_s), 1)})
+        triggers.append({"w": round(float(w), 1), "type": kind, "team": side, "period": period_n, "tp": round(float(tp_s), 1), **(extra or {})})
 
+    # Set pieces are first-class moments (award time -> kick time). Stakes = P(goal | type/zone) x |dV| for the team that
+    # won the set piece. fast_transition is a model-input signal only and is NOT emitted as a trigger.
+    sp_cfg = setpiece_cfg()
+    dv_up, dv_dn = np.abs(vu - v0), np.abs(vd - v0)
+
+    def dv(w: float, side: str) -> float:
+        i = int(np.clip(np.searchsorted(w_rows, w, side="right") - 1, 0, len(w_rows) - 1))
+        return float((dv_up if side == "home" else dv_dn)[i])
+
+    def sp_extra(kind: str, zone: str, w: float, side: str, kick_w: float) -> dict[str, Any]:
+        pg = sp_cfg["p_goal"][kind].get(zone, sp_cfg["p_goal"][kind]["_type"])
+        lev = float(pg) * dv(w, side)
+        return {"p_goal": round(float(pg), 4), "lev": round(lev, 5), "hs": bool(lev >= sp_cfg["high_stakes_S"]),
+                "kick_w": None if not np.isfinite(kick_w) else round(float(kick_w), 1)}
+
+    for r in extract_set_pieces(ev).itertuples():
+        side = "home" if int(r.team_id) == home_id else "away"
+        w_a = float(r.t_award if r.period == 1 else l1 + BREAK_S + r.t_award)
+        w_k = float(r.t_kick if r.period == 1 else l1 + BREAK_S + r.t_kick) if np.isfinite(r.t_kick) else float("nan")
+        kind = {"corner": "corner_awarded", "free_kick": "free_kick_danger", "penalty": "penalty_awarded"}[str(r.kind)]
+        add(w_a, kind, side, float(r.t_award), int(r.period), sp_extra(str(r.kind), str(r.zone), w_a, side, w_k))
     for side, df in (("home", home), ("away", away)):
         ww = wall(df.period, df.t_period_s)
-        for name, col in (("penalty_awarded", "pend_pen_for"), ("free_kick_danger", "pend_fk_for"),
-                          ("fast_transition", "fast_transition_for")):
-            for i in edges(df[col].to_numpy()):
-                add(float(ww[i]), name, side, float(df.t_period_s[i]), int(df.period[i]))
         press = ((df.box_entries_for_60 >= 2) | (df.xg_for_120 >= 0.35)).to_numpy().astype(float)
         for i in edges(press):
             add(float(ww[i]), "sustained_pressure", side, float(df.t_period_s[i]), int(df.period[i]))
-    for period_n, t_p, team in corner_awarded_times(ev):
-        w_c = t_p if period_n == 1 else l1 + BREAK_S + t_p
-        add(float(w_c), "corner_awarded", "home" if team == home_id else "away", t_p, period_n)
+    # post-event "now" triggers (goal, penalty kick): fire at the feed time of the event, copy never carries the outcome
+    for _, r in ev[(ev.is_goal | ev.is_own_goal) & (ev.period <= 2)].iterrows():
+        w_g = float(r.t_period_s if r.period == 1 else l1 + BREAK_S + r.t_period_s)
+        scorer_home = (r.team_id == home_id) != bool(r.is_own_goal)
+        g_side = "home" if scorer_home else "away"
+        add(w_g, "goal_now", g_side, float(r.t_period_s), int(r.period),
+            {"p_goal": 1.0, "lev": round(dv(w_g, g_side), 5), "hs": True, "kick_w": round(w_g, 1)})
+    for _, r in ev[(ev.type == "Shot") & (ev.subtype == "Penalty") & (ev.period <= 2)].iterrows():
+        w_p = float(r.t_period_s if r.period == 1 else l1 + BREAK_S + r.t_period_s)
+        p_side = "home" if r.team_id == home_id else "away"
+        pg_pen = float(sp_cfg["p_goal"]["penalty"]["_type"])
+        add(w_p, "penalty_kick_now", p_side, float(r.t_period_s), int(r.period),
+            {"p_goal": round(pg_pen, 4), "lev": round(pg_pen * dv(w_p, p_side), 5), "hs": True, "kick_w": round(w_p, 1)})
     for _, r in ev[ev.card.isin(["Red Card", "Second Yellow"])].iterrows():
         w_r = float(r.t_period_s if r.period == 1 else l1 + BREAK_S + r.t_period_s)
         add(w_r, "red_card", "home" if r.team_id == home_id else "away", float(r.t_period_s), int(r.period))
@@ -172,7 +207,6 @@ def build_timeline(events: pd.DataFrame, home_id: int, away_id: int, names: dict
                         "minute": int(r.minute), "period": int(r.period), "tp": round(float(r.t_period_s), 1)})
     moments.sort(key=lambda m: m["w"])
 
-    lambda a: np.round(a.astype(float), 4)
     return {
         "match_id": int(ev.match_id.iloc[0]), "step_s": step_s,
         "home": {"id": home_id, "name": names[home_id]}, "away": {"id": away_id, "name": names[away_id]},

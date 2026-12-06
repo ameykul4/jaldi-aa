@@ -1,0 +1,29 @@
+{
+ "p_goal": {
+  "corner": {
+   "corner": 0.02922021535255297,
+   "_type": 0.02922021535255297
+  },
+  "free_kick": {
+   "fk_far_central": 0.013798948119455737,
+   "fk_far_wide": 0.008857253599616194,
+   "fk_mid_central": 0.025924885727355348,
+   "fk_mid_wide": 0.023223609354169835,
+   "fk_near_central": 0.09417048512913001,
+   "fk_near_wide": 0.037905634837340024,
+   "_type": 0.02693286881950958
+  },
+  "penalty": {
+   "penalty": 0.7822736030828517,
+   "_type": 0.7822736030828517
+  }
+ },
+ "goal_window_s": 15,
+ "fk_min_x": 70,
+ "high_stakes_S": 0.012470736536931752,
+ "high_stakes_quantile": 0.9,
+ "n_train_set_pieces": 45940,
+ "n_sample_matches": 300,
+ "seed": 42,
+ "fit_split": "train"
+}

@@ -4,4 +4,4 @@ export * from "./config";
 export * from "./bid";
 export * from "./guardrails";
 export * from "./learning";
-export { tick, initialState } from "./engine";
+export { tick, initialState, t3Allowed } from "./engine";

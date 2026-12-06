@@ -8,7 +8,8 @@ export type Suppressed =
   | "stay"
   | "repeat"
   | "dnd"
-  | "hysteresis";
+  | "hysteresis"
+  | "late";
 
 export interface Entity {
   type: "team" | "player" | "competition";
@@ -58,12 +59,18 @@ export type TriggerType =
   | "within_one_hit"
   | "last_over_close"
   | "milestone_near"
-  | "hat_trick_ball";
+  | "hat_trick_ball"
+  | "goal_now"
+  | "penalty_kick_now";
 
 export interface MomentTrigger {
   type: TriggerType;
   team: "home" | "away" | "both";
   w: number;
+  /** Set pieces / post-event moments: P(goal), P(goal) x |dV| for the team concerned, and the high-stakes flag (STATE A1d). */
+  pGoal?: number;
+  lev?: number;
+  hs?: boolean;
 }
 
 export interface SignalFrame {
@@ -105,9 +112,11 @@ export interface Decision {
   copyKey: string;
   copySlots: Record<string, string>;
   spoilerSafe: boolean;
+  highStakes?: boolean;
 }
 
 export interface AlertRecord {
+  tier?: Tier;
   t: number;
   matchId: string;
   momentId: string;

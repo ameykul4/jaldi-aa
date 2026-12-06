@@ -41,7 +41,7 @@ def one(mid: int) -> dict[str, Any]:
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     reg = pd.read_csv(ROOT / "data" / "match_registry.csv")
-    ids = reg[reg.split.isin(["train", "test", "demo", "sandbox"])].match_id.tolist()
+    ids = reg[reg.split.isin(["train", "test", "demo", "sandbox", "tourval"])].match_id.tolist()
     with ProcessPoolExecutor() as ex:
         res = list(ex.map(one, ids, chunksize=20))
     bad = [r for r in res if r["err"]]

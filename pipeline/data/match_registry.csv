@@ -67,58 +67,58 @@ match_id,competition_id,season_id,match_date,kick_off,home_team_id,away_team_id,
 3890278,9,27,2015-08-29,18:30:00.000,169,904,Bayern Munich,Bayer Leverkusen,3,0,Regular Season,train,False
 3890273,9,27,2015-08-22,15:30:00.000,178,904,Hannover 96,Bayer Leverkusen,0,1,Regular Season,train,False
 3890260,9,27,2015-08-15,15:30:00.000,904,175,Bayer Leverkusen,Hoffenheim,2,1,Regular Season,train,False
-3922240,1267,107,2024-01-28,20:00:00.000,774,4881,Egypt,Congo DR,1,1,Round of 16,exclude,False
-3920399,1267,107,2024-01-19,14:00:00.000,4924,4978,Cape Verde Islands,Mozambique,3,0,Group Stage,exclude,False
-3920413,1267,107,2024-01-23,17:00:00.000,4934,2722,Gambia,Cameroon,2,3,Group Stage,exclude,False
-3920400,1267,107,2024-01-19,17:00:00.000,787,2722,Senegal,Cameroon,3,1,Group Stage,exclude,False
-3920409,1267,107,2024-01-22,17:00:00.000,4894,775,Guinea-Bissau,Nigeria,0,1,Group Stage,exclude,False
-3920417,1267,107,2024-01-24,17:00:00.000,4980,4930,Namibia,Mali,0,0,Group Stage,exclude,False
-3920395,1267,107,2024-01-17,20:00:00.000,4881,4963,Congo DR,Zambia,1,1,Group Stage,exclude,False
-3920407,1267,107,2024-01-21,20:00:00.000,4976,4980,South Africa,Namibia,4,0,Group Stage,exclude,False
-3920412,1267,107,2024-01-23,17:00:00.000,4892,787,Guinea,Senegal,0,2,Group Stage,exclude,False
-3920415,1267,107,2024-01-23,20:00:00.000,4932,4898,Mauritania,Algeria,1,0,Group Stage,exclude,False
-3920404,1267,107,2024-01-20,20:00:00.000,777,4930,Tunisia,Mali,1,1,Group Stage,exclude,False
-3920389,1267,107,2024-01-15,17:00:00.000,2722,4892,Cameroon,Guinea,1,1,Group Stage,exclude,False
-3920393,1267,107,2024-01-16,17:00:00.000,777,4980,Tunisia,Namibia,0,1,Group Stage,exclude,False
-3920403,1267,107,2024-01-20,17:00:00.000,4932,4901,Mauritania,Angola,2,3,Group Stage,exclude,False
-3920394,1267,107,2024-01-17,17:00:00.000,788,4953,Morocco,Tanzania,3,0,Group Stage,exclude,False
-3920402,1267,107,2024-01-20,14:00:00.000,4898,4921,Algeria,Burkina Faso,2,2,Group Stage,exclude,False
-3920414,1267,107,2024-01-23,20:00:00.000,4901,4921,Angola,Burkina Faso,2,0,Group Stage,exclude,False
-3920405,1267,107,2024-01-21,14:00:00.000,788,4881,Morocco,Congo DR,1,1,Group Stage,exclude,False
-3920416,1267,107,2024-01-24,17:00:00.000,4976,777,South Africa,Tunisia,0,0,Group Stage,exclude,False
-3922658,1267,107,2024-02-03,20:00:00.000,4924,4976,Cape Verde Islands,South Africa,0,0,Quarter-finals,exclude,False
-3920386,1267,107,2024-01-14,14:00:00.000,775,4992,Nigeria,Equatorial Guinea,1,1,Group Stage,exclude,False
-3920408,1267,107,2024-01-22,17:00:00.000,4992,3374,Equatorial Guinea,Côte d'Ivoire,4,0,Group Stage,exclude,False
-3920397,1267,107,2024-01-18,14:00:00.000,4992,4894,Equatorial Guinea,Guinea-Bissau,4,2,Group Stage,exclude,False
-3920410,1267,107,2024-01-22,20:00:00.000,4978,4885,Mozambique,Ghana,2,2,Group Stage,exclude,False
-3923881,1267,107,2024-02-11,20:00:00.000,775,3374,Nigeria,Côte d'Ivoire,1,2,Final,exclude,False
-3923880,1267,107,2024-02-10,20:00:00.000,4976,4881,South Africa,Congo DR,0,0,3rd Place Final,exclude,False
-3922838,1267,107,2024-02-07,22:00:00.000,3374,4881,Côte d'Ivoire,Congo DR,1,0,Semi-finals,exclude,False
-3922837,1267,107,2024-02-07,17:00:00.000,775,4976,Nigeria,South Africa,1,1,Semi-finals,exclude,False
-3922242,1267,107,2024-01-29,20:00:00.000,787,3374,Senegal,Côte d'Ivoire,1,1,Round of 16,exclude,False
-3922239,1267,107,2024-01-28,17:00:00.000,4992,4892,Equatorial Guinea,Guinea,0,1,Round of 16,exclude,False
-3922659,1267,107,2024-02-03,17:00:00.000,4930,3374,Mali,Côte d'Ivoire,1,2,Quarter-finals,exclude,False
-3922244,1267,107,2024-01-30,17:00:00.000,4930,4921,Mali,Burkina Faso,2,1,Round of 16,exclude,False
-3922356,1267,107,2024-02-02,20:00:00.000,4881,4892,Congo DR,Guinea,3,1,Quarter-finals,exclude,False
-3922321,1267,107,2024-02-02,17:00:00.000,775,4901,Nigeria,Angola,1,0,Quarter-finals,exclude,False
-3922237,1267,107,2024-01-27,17:00:00.000,4901,4980,Angola,Namibia,3,0,Round of 16,exclude,False
-3922243,1267,107,2024-01-30,20:00:00.000,788,4976,Morocco,South Africa,0,2,Round of 16,exclude,False
-3922241,1267,107,2024-01-29,17:00:00.000,4924,4932,Cape Verde Islands,Mauritania,1,0,Round of 16,exclude,False
-3922238,1267,107,2024-01-27,20:00:00.000,775,2722,Nigeria,Cameroon,2,0,Round of 16,exclude,False
-3920396,1267,107,2024-01-18,20:00:00.000,774,4885,Egypt,Ghana,2,2,Group Stage,exclude,False
-3920385,1267,107,2024-01-14,17:00:00.000,774,4978,Egypt,Mozambique,2,2,Group Stage,exclude,False
-3920387,1267,107,2024-01-14,20:00:00.000,4885,4924,Ghana,Cape Verde Islands,1,2,Group Stage,exclude,False
-3920419,1267,107,2024-01-24,20:00:00.000,4963,788,Zambia,Morocco,0,1,Group Stage,exclude,False
-3920418,1267,107,2024-01-24,20:00:00.000,4953,4881,Tanzania,Congo DR,0,0,Group Stage,exclude,False
-3920411,1267,107,2024-01-22,20:00:00.000,4924,774,Cape Verde Islands,Egypt,2,2,Group Stage,exclude,False
-3920406,1267,107,2024-01-21,17:00:00.000,4963,4953,Zambia,Tanzania,1,1,Group Stage,exclude,False
-3920401,1267,107,2024-01-19,20:00:00.000,4892,4934,Guinea,Gambia,1,0,Group Stage,exclude,False
-3920398,1267,107,2024-01-18,19:00:00.000,3374,775,Côte d'Ivoire,Nigeria,0,1,Group Stage,exclude,False
-3920392,1267,107,2024-01-16,14:00:00.000,4921,4932,Burkina Faso,Mauritania,1,0,Group Stage,exclude,False
-3920391,1267,107,2024-01-16,20:00:00.000,4930,4976,Mali,South Africa,2,0,Group Stage,exclude,False
-3920390,1267,107,2024-01-15,20:00:00.000,4898,4901,Algeria,Angola,1,1,Group Stage,exclude,False
-3920388,1267,107,2024-01-15,14:00:00.000,787,4934,Senegal,Gambia,3,0,Group Stage,exclude,False
-3920384,1267,107,2024-01-13,22:00:00.000,3374,4894,Côte d'Ivoire,Guinea-Bissau,2,0,Group Stage,exclude,False
+3922240,1267,107,2024-01-28,20:00:00.000,774,4881,Egypt,Congo DR,1,1,Round of 16,tourval,False
+3920399,1267,107,2024-01-19,14:00:00.000,4924,4978,Cape Verde Islands,Mozambique,3,0,Group Stage,tourval,False
+3920413,1267,107,2024-01-23,17:00:00.000,4934,2722,Gambia,Cameroon,2,3,Group Stage,tourval,False
+3920400,1267,107,2024-01-19,17:00:00.000,787,2722,Senegal,Cameroon,3,1,Group Stage,tourval,False
+3920409,1267,107,2024-01-22,17:00:00.000,4894,775,Guinea-Bissau,Nigeria,0,1,Group Stage,tourval,False
+3920417,1267,107,2024-01-24,17:00:00.000,4980,4930,Namibia,Mali,0,0,Group Stage,tourval,False
+3920395,1267,107,2024-01-17,20:00:00.000,4881,4963,Congo DR,Zambia,1,1,Group Stage,tourval,False
+3920407,1267,107,2024-01-21,20:00:00.000,4976,4980,South Africa,Namibia,4,0,Group Stage,tourval,False
+3920412,1267,107,2024-01-23,17:00:00.000,4892,787,Guinea,Senegal,0,2,Group Stage,tourval,False
+3920415,1267,107,2024-01-23,20:00:00.000,4932,4898,Mauritania,Algeria,1,0,Group Stage,tourval,False
+3920404,1267,107,2024-01-20,20:00:00.000,777,4930,Tunisia,Mali,1,1,Group Stage,tourval,False
+3920389,1267,107,2024-01-15,17:00:00.000,2722,4892,Cameroon,Guinea,1,1,Group Stage,tourval,False
+3920393,1267,107,2024-01-16,17:00:00.000,777,4980,Tunisia,Namibia,0,1,Group Stage,tourval,False
+3920403,1267,107,2024-01-20,17:00:00.000,4932,4901,Mauritania,Angola,2,3,Group Stage,tourval,False
+3920394,1267,107,2024-01-17,17:00:00.000,788,4953,Morocco,Tanzania,3,0,Group Stage,tourval,False
+3920402,1267,107,2024-01-20,14:00:00.000,4898,4921,Algeria,Burkina Faso,2,2,Group Stage,tourval,False
+3920414,1267,107,2024-01-23,20:00:00.000,4901,4921,Angola,Burkina Faso,2,0,Group Stage,tourval,False
+3920405,1267,107,2024-01-21,14:00:00.000,788,4881,Morocco,Congo DR,1,1,Group Stage,tourval,False
+3920416,1267,107,2024-01-24,17:00:00.000,4976,777,South Africa,Tunisia,0,0,Group Stage,tourval,False
+3922658,1267,107,2024-02-03,20:00:00.000,4924,4976,Cape Verde Islands,South Africa,0,0,Quarter-finals,tourval,False
+3920386,1267,107,2024-01-14,14:00:00.000,775,4992,Nigeria,Equatorial Guinea,1,1,Group Stage,tourval,False
+3920408,1267,107,2024-01-22,17:00:00.000,4992,3374,Equatorial Guinea,Côte d'Ivoire,4,0,Group Stage,tourval,False
+3920397,1267,107,2024-01-18,14:00:00.000,4992,4894,Equatorial Guinea,Guinea-Bissau,4,2,Group Stage,tourval,False
+3920410,1267,107,2024-01-22,20:00:00.000,4978,4885,Mozambique,Ghana,2,2,Group Stage,tourval,False
+3923881,1267,107,2024-02-11,20:00:00.000,775,3374,Nigeria,Côte d'Ivoire,1,2,Final,tourval,False
+3923880,1267,107,2024-02-10,20:00:00.000,4976,4881,South Africa,Congo DR,0,0,3rd Place Final,tourval,False
+3922838,1267,107,2024-02-07,22:00:00.000,3374,4881,Côte d'Ivoire,Congo DR,1,0,Semi-finals,tourval,False
+3922837,1267,107,2024-02-07,17:00:00.000,775,4976,Nigeria,South Africa,1,1,Semi-finals,tourval,False
+3922242,1267,107,2024-01-29,20:00:00.000,787,3374,Senegal,Côte d'Ivoire,1,1,Round of 16,tourval,False
+3922239,1267,107,2024-01-28,17:00:00.000,4992,4892,Equatorial Guinea,Guinea,0,1,Round of 16,tourval,False
+3922659,1267,107,2024-02-03,17:00:00.000,4930,3374,Mali,Côte d'Ivoire,1,2,Quarter-finals,tourval,False
+3922244,1267,107,2024-01-30,17:00:00.000,4930,4921,Mali,Burkina Faso,2,1,Round of 16,tourval,False
+3922356,1267,107,2024-02-02,20:00:00.000,4881,4892,Congo DR,Guinea,3,1,Quarter-finals,tourval,False
+3922321,1267,107,2024-02-02,17:00:00.000,775,4901,Nigeria,Angola,1,0,Quarter-finals,tourval,False
+3922237,1267,107,2024-01-27,17:00:00.000,4901,4980,Angola,Namibia,3,0,Round of 16,tourval,False
+3922243,1267,107,2024-01-30,20:00:00.000,788,4976,Morocco,South Africa,0,2,Round of 16,tourval,False
+3922241,1267,107,2024-01-29,17:00:00.000,4924,4932,Cape Verde Islands,Mauritania,1,0,Round of 16,tourval,False
+3922238,1267,107,2024-01-27,20:00:00.000,775,2722,Nigeria,Cameroon,2,0,Round of 16,tourval,False
+3920396,1267,107,2024-01-18,20:00:00.000,774,4885,Egypt,Ghana,2,2,Group Stage,tourval,False
+3920385,1267,107,2024-01-14,17:00:00.000,774,4978,Egypt,Mozambique,2,2,Group Stage,tourval,False
+3920387,1267,107,2024-01-14,20:00:00.000,4885,4924,Ghana,Cape Verde Islands,1,2,Group Stage,tourval,False
+3920419,1267,107,2024-01-24,20:00:00.000,4963,788,Zambia,Morocco,0,1,Group Stage,tourval,False
+3920418,1267,107,2024-01-24,20:00:00.000,4953,4881,Tanzania,Congo DR,0,0,Group Stage,tourval,False
+3920411,1267,107,2024-01-22,20:00:00.000,4924,774,Cape Verde Islands,Egypt,2,2,Group Stage,tourval,False
+3920406,1267,107,2024-01-21,17:00:00.000,4963,4953,Zambia,Tanzania,1,1,Group Stage,tourval,False
+3920401,1267,107,2024-01-19,20:00:00.000,4892,4934,Guinea,Gambia,1,0,Group Stage,tourval,False
+3920398,1267,107,2024-01-18,19:00:00.000,3374,775,Côte d'Ivoire,Nigeria,0,1,Group Stage,tourval,False
+3920392,1267,107,2024-01-16,14:00:00.000,4921,4932,Burkina Faso,Mauritania,1,0,Group Stage,tourval,False
+3920391,1267,107,2024-01-16,20:00:00.000,4930,4976,Mali,South Africa,2,0,Group Stage,tourval,False
+3920390,1267,107,2024-01-15,20:00:00.000,4898,4901,Algeria,Angola,1,1,Group Stage,tourval,False
+3920388,1267,107,2024-01-15,14:00:00.000,787,4934,Senegal,Gambia,3,0,Group Stage,tourval,False
+3920384,1267,107,2024-01-13,22:00:00.000,3374,4894,Côte d'Ivoire,Guinea-Bissau,2,0,Group Stage,tourval,False
 22912,16,4,2019-06-01,21:00:00.000,38,24,Tottenham Hotspur,Liverpool,0,2,Final,train,False
 18245,16,1,2018-05-26,20:45:00.000,220,24,Real Madrid,Liverpool,3,1,Final,train,False
 18244,16,2,2017-06-03,20:45:00.000,224,220,Juventus,Real Madrid,1,4,Final,train,False
@@ -137,38 +137,38 @@ match_id,competition_id,season_id,match_date,kick_off,home_team_id,away_team_id,
 3888706,16,277,1973-05-30,22:30:00.000,806,224,Ajax,Juventus,1,0,Final,exclude,False
 3750235,16,71,1972-05-31,,806,238,Ajax,Inter Milan,2,0,Final,exclude,False
 3888711,16,276,1971-06-02,22:45:00.000,806,952,Ajax,Panathinaikos,2,0,Final,exclude,False
-3939991,223,282,2024-07-03,01:00:00.000,781,769,Brazil,Colombia,1,1,Group Stage,exclude,False
-3939987,223,282,2024-07-01,00:00:00.000,2305,3563,Jamaica,Venezuela,0,3,Group Stage,exclude,False
-3939982,223,282,2024-06-28,01:00:00.000,783,3564,Uruguay,Bolivia,5,0,Group Stage,exclude,False
-3939970,223,282,2024-06-22,00:00:00.000,784,3562,Peru,Chile,0,0,Group Stage,exclude,False
-3939980,223,282,2024-06-26,22:00:00.000,3565,2305,Ecuador,Jamaica,3,1,Group Stage,exclude,False
-3939977,223,282,2024-06-26,01:00:00.000,3562,779,Chile,Argentina,0,1,Group Stage,exclude,False
-3939975,223,282,2024-06-24,22:00:00.000,769,3567,Colombia,Paraguay,2,1,Group Stage,exclude,False
-3939974,223,282,2024-06-23,22:00:00.000,1839,3564,United States,Bolivia,2,0,Group Stage,exclude,False
-3939986,223,282,2024-06-30,00:00:00.000,779,784,Argentina,Peru,2,0,Group Stage,exclude,False
-3939971,223,282,2024-06-23,01:00:00.000,794,2305,Mexico,Jamaica,1,0,Group Stage,exclude,False
-3939979,223,282,2024-06-27,01:00:00.000,3563,794,Venezuela,Mexico,1,0,Group Stage,exclude,False
-3939988,223,282,2024-07-01,00:00:00.000,794,3565,Mexico,Ecuador,0,0,Group Stage,exclude,False
-3939990,223,282,2024-07-02,01:00:00.000,1839,783,United States,Uruguay,0,1,Group Stage,exclude,False
-3939983,223,282,2024-06-29,01:00:00.000,3567,781,Paraguay,Brazil,1,4,Group Stage,exclude,False
-3939972,223,282,2024-06-22,22:00:00.000,3565,3563,Ecuador,Venezuela,1,2,Group Stage,exclude,False
-3939978,223,282,2024-06-25,22:00:00.000,784,1833,Peru,Canada,0,1,Group Stage,exclude,False
-3939976,223,282,2024-06-25,01:00:00.000,781,795,Brazil,Costa Rica,0,0,Group Stage,exclude,False
-3939992,223,282,2024-07-03,01:00:00.000,795,3567,Costa Rica,Paraguay,2,1,Group Stage,exclude,False
-3942416,223,282,2024-07-06,22:00:00.000,769,798,Colombia,Panama,5,0,Quarter-finals,exclude,False
-3943077,223,282,2024-07-15,01:15:00.000,779,769,Argentina,Colombia,1,0,Final,exclude,False
-3943076,223,282,2024-07-14,00:00:00.000,1833,783,Canada,Uruguay,2,2,3rd Place Final,exclude,False
-3942852,223,282,2024-07-11,00:00:00.000,783,769,Uruguay,Colombia,0,1,Semi-finals,exclude,False
-3942785,223,282,2024-07-10,00:00:00.000,779,1833,Argentina,Canada,2,0,Semi-finals,exclude,False
-3942415,223,282,2024-07-07,01:00:00.000,783,781,Uruguay,Brazil,0,0,Quarter-finals,exclude,False
-3939973,223,282,2024-06-24,01:00:00.000,783,798,Uruguay,Panama,3,1,Group Stage,exclude,False
-3942229,223,282,2024-07-06,01:00:00.000,3563,1833,Venezuela,Canada,1,1,Quarter-finals,exclude,False
-3942228,223,282,2024-07-05,01:00:00.000,779,3565,Argentina,Ecuador,1,1,Quarter-finals,exclude,False
-3939985,223,282,2024-06-30,00:00:00.000,1833,3562,Canada,Chile,0,0,Group Stage,exclude,False
-3939984,223,282,2024-06-28,22:00:00.000,769,795,Colombia,Costa Rica,3,0,Group Stage,exclude,False
-3939981,223,282,2024-06-27,22:00:00.000,798,1839,Panama,United States,2,1,Group Stage,exclude,False
-3939989,223,282,2024-07-02,01:00:00.000,3564,798,Bolivia,Panama,1,3,Group Stage,exclude,False
-3939969,223,282,2024-06-21,00:00:00.000,779,1833,Argentina,Canada,2,0,Group Stage,exclude,False
+3939991,223,282,2024-07-03,01:00:00.000,781,769,Brazil,Colombia,1,1,Group Stage,tourval,False
+3939987,223,282,2024-07-01,00:00:00.000,2305,3563,Jamaica,Venezuela,0,3,Group Stage,tourval,False
+3939982,223,282,2024-06-28,01:00:00.000,783,3564,Uruguay,Bolivia,5,0,Group Stage,tourval,False
+3939970,223,282,2024-06-22,00:00:00.000,784,3562,Peru,Chile,0,0,Group Stage,tourval,False
+3939980,223,282,2024-06-26,22:00:00.000,3565,2305,Ecuador,Jamaica,3,1,Group Stage,tourval,False
+3939977,223,282,2024-06-26,01:00:00.000,3562,779,Chile,Argentina,0,1,Group Stage,tourval,False
+3939975,223,282,2024-06-24,22:00:00.000,769,3567,Colombia,Paraguay,2,1,Group Stage,tourval,False
+3939974,223,282,2024-06-23,22:00:00.000,1839,3564,United States,Bolivia,2,0,Group Stage,tourval,False
+3939986,223,282,2024-06-30,00:00:00.000,779,784,Argentina,Peru,2,0,Group Stage,tourval,False
+3939971,223,282,2024-06-23,01:00:00.000,794,2305,Mexico,Jamaica,1,0,Group Stage,tourval,False
+3939979,223,282,2024-06-27,01:00:00.000,3563,794,Venezuela,Mexico,1,0,Group Stage,tourval,False
+3939988,223,282,2024-07-01,00:00:00.000,794,3565,Mexico,Ecuador,0,0,Group Stage,tourval,False
+3939990,223,282,2024-07-02,01:00:00.000,1839,783,United States,Uruguay,0,1,Group Stage,tourval,False
+3939983,223,282,2024-06-29,01:00:00.000,3567,781,Paraguay,Brazil,1,4,Group Stage,tourval,False
+3939972,223,282,2024-06-22,22:00:00.000,3565,3563,Ecuador,Venezuela,1,2,Group Stage,tourval,False
+3939978,223,282,2024-06-25,22:00:00.000,784,1833,Peru,Canada,0,1,Group Stage,tourval,False
+3939976,223,282,2024-06-25,01:00:00.000,781,795,Brazil,Costa Rica,0,0,Group Stage,tourval,False
+3939992,223,282,2024-07-03,01:00:00.000,795,3567,Costa Rica,Paraguay,2,1,Group Stage,tourval,False
+3942416,223,282,2024-07-06,22:00:00.000,769,798,Colombia,Panama,5,0,Quarter-finals,tourval,False
+3943077,223,282,2024-07-15,01:15:00.000,779,769,Argentina,Colombia,1,0,Final,tourval,False
+3943076,223,282,2024-07-14,00:00:00.000,1833,783,Canada,Uruguay,2,2,3rd Place Final,tourval,False
+3942852,223,282,2024-07-11,00:00:00.000,783,769,Uruguay,Colombia,0,1,Semi-finals,tourval,False
+3942785,223,282,2024-07-10,00:00:00.000,779,1833,Argentina,Canada,2,0,Semi-finals,tourval,False
+3942415,223,282,2024-07-07,01:00:00.000,783,781,Uruguay,Brazil,0,0,Quarter-finals,tourval,False
+3939973,223,282,2024-06-24,01:00:00.000,783,798,Uruguay,Panama,3,1,Group Stage,tourval,False
+3942229,223,282,2024-07-06,01:00:00.000,3563,1833,Venezuela,Canada,1,1,Quarter-finals,tourval,False
+3942228,223,282,2024-07-05,01:00:00.000,779,3565,Argentina,Ecuador,1,1,Quarter-finals,tourval,False
+3939985,223,282,2024-06-30,00:00:00.000,1833,3562,Canada,Chile,0,0,Group Stage,tourval,False
+3939984,223,282,2024-06-28,22:00:00.000,769,795,Colombia,Costa Rica,3,0,Group Stage,tourval,False
+3939981,223,282,2024-06-27,22:00:00.000,798,1839,Panama,United States,2,1,Group Stage,tourval,False
+3939989,223,282,2024-07-02,01:00:00.000,3564,798,Bolivia,Panama,1,3,Group Stage,tourval,False
+3939969,223,282,2024-06-21,00:00:00.000,779,1833,Argentina,Canada,2,0,Group Stage,tourval,False
 3750248,87,84,1984-05-05,20:15:00.000,215,217,Athletic Club,Barcelona,1,0,Final,exclude,False
 3888721,87,268,1983-06-04,22:15:00.000,217,220,Barcelona,Real Madrid,2,1,Final,exclude,False
 3888754,87,279,1978-04-19,21:00:00.000,217,208,Barcelona,Las Palmas,3,1,Final,exclude,False
@@ -694,70 +694,70 @@ match_id,competition_id,season_id,match_date,kick_off,home_team_id,away_team_id,
 3857280,43,106,2022-12-02,19:00:00.000,2722,781,Cameroon,Brazil,1,0,Group Stage,test,True
 3857279,43,106,2022-11-22,19:00:00.000,771,792,France,Australia,4,1,Group Stage,test,True
 3857262,43,106,2022-12-02,15:00:00.000,791,780,South Korea,Portugal,2,1,Group Stage,test,True
-8650,43,3,2018-07-06,18:00:00.000,781,782,Brazil,Belgium,1,2,Quarter-finals,exclude,False
-7584,43,3,2018-07-02,18:00:00.000,782,778,Belgium,Japan,3,2,Round of 16,exclude,False
-7554,43,3,2018-06-24,12:00:00.000,768,798,England,Panama,6,1,Group Stage,exclude,False
-7539,43,3,2018-06-19,15:00:00.000,789,787,Poland,Senegal,1,2,Group Stage,exclude,False
-7550,43,3,2018-06-22,18:00:00.000,786,773,Serbia,Switzerland,1,2,Group Stage,exclude,False
-7538,43,3,2018-06-18,12:00:00.000,790,791,Sweden,South Korea,1,0,Group Stage,exclude,False
-7534,43,3,2018-06-17,15:00:00.000,770,794,Germany,Mexico,0,1,Group Stage,exclude,False
-7543,43,3,2018-06-20,18:00:00.000,797,772,Iran,Spain,0,1,Group Stage,exclude,False
-7544,43,3,2018-06-20,15:00:00.000,783,799,Uruguay,Saudi Arabia,1,0,Group Stage,exclude,False
-7546,43,3,2018-06-21,15:00:00.000,771,784,France,Peru,1,0,Group Stage,exclude,False
-7545,43,3,2018-06-21,18:00:00.000,779,785,Argentina,Croatia,0,3,Group Stage,exclude,False
-7585,43,3,2018-07-03,18:00:00.000,769,768,Colombia,England,1,1,Round of 16,exclude,False
-7569,43,3,2018-06-28,18:00:00.000,798,777,Panama,Tunisia,1,2,Group Stage,exclude,False
-7572,43,3,2018-06-28,14:00:00.000,778,789,Japan,Poland,0,1,Group Stage,exclude,False
-7561,43,3,2018-06-26,18:00:00.000,793,785,Iceland,Croatia,1,2,Group Stage,exclude,False
-7540,43,3,2018-06-19,18:00:00.000,796,774,Russia,Egypt,3,1,Group Stage,exclude,False
-7531,43,3,2018-06-16,13:00:00.000,779,793,Argentina,Iceland,1,1,Group Stage,exclude,False
-7570,43,3,2018-06-28,18:00:00.000,768,782,England,Belgium,0,1,Group Stage,exclude,False
-7586,43,3,2018-07-03,14:00:00.000,790,773,Sweden,Switzerland,1,0,Round of 16,exclude,False
-7557,43,3,2018-06-25,18:00:00.000,797,780,Iran,Portugal,1,1,Group Stage,exclude,False
-7542,43,3,2018-06-20,12:00:00.000,780,788,Portugal,Morocco,1,0,Group Stage,exclude,False
-8656,43,3,2018-07-11,18:00:00.000,785,768,Croatia,England,2,1,Semi-finals,exclude,False
-7548,43,3,2018-06-22,12:00:00.000,781,795,Brazil,Costa Rica,2,0,Group Stage,exclude,False
-7578,43,3,2018-06-15,12:00:00.000,774,783,Egypt,Uruguay,0,1,Group Stage,exclude,False
-7553,43,3,2018-06-23,15:00:00.000,791,794,South Korea,Mexico,1,2,Group Stage,exclude,False
-7536,43,3,2018-06-18,15:00:00.000,782,798,Belgium,Panama,3,0,Group Stage,exclude,False
-7555,43,3,2018-06-24,18:00:00.000,789,769,Poland,Colombia,0,3,Group Stage,exclude,False
-7576,43,3,2018-06-15,18:00:00.000,780,772,Portugal,Spain,3,3,Group Stage,exclude,False
-7565,43,3,2018-06-27,18:00:00.000,786,781,Serbia,Brazil,0,2,Group Stage,exclude,False
-7551,43,3,2018-06-23,18:00:00.000,770,790,Germany,Sweden,2,1,Group Stage,exclude,False
-7537,43,3,2018-06-18,18:00:00.000,777,768,Tunisia,England,1,2,Group Stage,exclude,False
-7580,43,3,2018-06-30,14:00:00.000,771,779,France,Argentina,4,3,Round of 16,exclude,False
-7581,43,3,2018-07-01,18:00:00.000,785,776,Croatia,Denmark,1,1,Round of 16,exclude,False
-7549,43,3,2018-06-22,15:00:00.000,775,793,Nigeria,Iceland,2,0,Group Stage,exclude,False
-7529,43,3,2018-06-16,19:00:00.000,785,775,Croatia,Nigeria,2,0,Group Stage,exclude,False
-7562,43,3,2018-06-26,14:00:00.000,792,784,Australia,Peru,0,2,Group Stage,exclude,False
-7571,43,3,2018-06-28,14:00:00.000,787,769,Senegal,Colombia,0,1,Group Stage,exclude,False
-7568,43,3,2018-06-27,18:00:00.000,773,795,Switzerland,Costa Rica,2,2,Group Stage,exclude,False
-7530,43,3,2018-06-16,10:00:00.000,771,792,France,Australia,2,1,Group Stage,exclude,False
-7558,43,3,2018-06-25,14:00:00.000,783,796,Uruguay,Russia,3,0,Group Stage,exclude,False
-7583,43,3,2018-07-02,14:00:00.000,781,794,Brazil,Mexico,2,0,Round of 16,exclude,False
-7547,43,3,2018-06-21,12:00:00.000,776,792,Denmark,Australia,1,1,Group Stage,exclude,False
-7535,43,3,2018-06-17,12:00:00.000,795,786,Costa Rica,Serbia,0,1,Group Stage,exclude,False
-8649,43,3,2018-07-06,14:00:00.000,783,771,Uruguay,France,0,2,Quarter-finals,exclude,False
-8658,43,3,2018-07-15,17:00:00.000,771,785,France,Croatia,4,2,Final,exclude,False
-7582,43,3,2018-07-01,14:00:00.000,772,796,Spain,Russia,1,1,Round of 16,exclude,False
-7552,43,3,2018-06-23,12:00:00.000,782,777,Belgium,Tunisia,5,2,Group Stage,exclude,False
-7532,43,3,2018-06-16,16:00:00.000,784,776,Peru,Denmark,0,1,Group Stage,exclude,False
-7560,43,3,2018-06-25,18:00:00.000,772,788,Spain,Morocco,2,2,Group Stage,exclude,False
-7533,43,3,2018-06-17,18:00:00.000,781,773,Brazil,Switzerland,1,1,Group Stage,exclude,False
-7564,43,3,2018-06-26,18:00:00.000,775,779,Nigeria,Argentina,1,2,Group Stage,exclude,False
-7579,43,3,2018-06-30,18:00:00.000,783,780,Uruguay,Portugal,2,1,Round of 16,exclude,False
-7577,43,3,2018-06-15,15:00:00.000,788,797,Morocco,Iran,0,1,Group Stage,exclude,False
-7525,43,3,2018-06-14,15:00:00.000,796,799,Russia,Saudi Arabia,5,0,Group Stage,exclude,False
-7566,43,3,2018-06-27,14:00:00.000,794,790,Mexico,Sweden,0,3,Group Stage,exclude,False
-8651,43,3,2018-07-07,14:00:00.000,790,768,Sweden,England,0,2,Quarter-finals,exclude,False
-7567,43,3,2018-06-27,14:00:00.000,791,770,South Korea,Germany,2,0,Group Stage,exclude,False
-7541,43,3,2018-06-19,12:00:00.000,769,778,Colombia,Japan,1,2,Group Stage,exclude,False
-8655,43,3,2018-07-10,18:00:00.000,771,782,France,Belgium,1,0,Semi-finals,exclude,False
-8657,43,3,2018-07-14,16:00:00.000,782,768,Belgium,England,2,0,3rd Place Final,exclude,False
-8652,43,3,2018-07-07,18:00:00.000,796,785,Russia,Croatia,2,2,Quarter-finals,exclude,False
-7563,43,3,2018-06-26,14:00:00.000,776,771,Denmark,France,0,0,Group Stage,exclude,False
-7556,43,3,2018-06-24,15:00:00.000,778,787,Japan,Senegal,2,2,Group Stage,exclude,False
-7559,43,3,2018-06-25,14:00:00.000,799,774,Saudi Arabia,Egypt,2,1,Group Stage,exclude,False
+8650,43,3,2018-07-06,18:00:00.000,781,782,Brazil,Belgium,1,2,Quarter-finals,tourval,False
+7584,43,3,2018-07-02,18:00:00.000,782,778,Belgium,Japan,3,2,Round of 16,tourval,False
+7554,43,3,2018-06-24,12:00:00.000,768,798,England,Panama,6,1,Group Stage,tourval,False
+7539,43,3,2018-06-19,15:00:00.000,789,787,Poland,Senegal,1,2,Group Stage,tourval,False
+7550,43,3,2018-06-22,18:00:00.000,786,773,Serbia,Switzerland,1,2,Group Stage,tourval,False
+7538,43,3,2018-06-18,12:00:00.000,790,791,Sweden,South Korea,1,0,Group Stage,tourval,False
+7534,43,3,2018-06-17,15:00:00.000,770,794,Germany,Mexico,0,1,Group Stage,tourval,False
+7543,43,3,2018-06-20,18:00:00.000,797,772,Iran,Spain,0,1,Group Stage,tourval,False
+7544,43,3,2018-06-20,15:00:00.000,783,799,Uruguay,Saudi Arabia,1,0,Group Stage,tourval,False
+7546,43,3,2018-06-21,15:00:00.000,771,784,France,Peru,1,0,Group Stage,tourval,False
+7545,43,3,2018-06-21,18:00:00.000,779,785,Argentina,Croatia,0,3,Group Stage,tourval,False
+7585,43,3,2018-07-03,18:00:00.000,769,768,Colombia,England,1,1,Round of 16,tourval,False
+7569,43,3,2018-06-28,18:00:00.000,798,777,Panama,Tunisia,1,2,Group Stage,tourval,False
+7572,43,3,2018-06-28,14:00:00.000,778,789,Japan,Poland,0,1,Group Stage,tourval,False
+7561,43,3,2018-06-26,18:00:00.000,793,785,Iceland,Croatia,1,2,Group Stage,tourval,False
+7540,43,3,2018-06-19,18:00:00.000,796,774,Russia,Egypt,3,1,Group Stage,tourval,False
+7531,43,3,2018-06-16,13:00:00.000,779,793,Argentina,Iceland,1,1,Group Stage,tourval,False
+7570,43,3,2018-06-28,18:00:00.000,768,782,England,Belgium,0,1,Group Stage,tourval,False
+7586,43,3,2018-07-03,14:00:00.000,790,773,Sweden,Switzerland,1,0,Round of 16,tourval,False
+7557,43,3,2018-06-25,18:00:00.000,797,780,Iran,Portugal,1,1,Group Stage,tourval,False
+7542,43,3,2018-06-20,12:00:00.000,780,788,Portugal,Morocco,1,0,Group Stage,tourval,False
+8656,43,3,2018-07-11,18:00:00.000,785,768,Croatia,England,2,1,Semi-finals,tourval,False
+7548,43,3,2018-06-22,12:00:00.000,781,795,Brazil,Costa Rica,2,0,Group Stage,tourval,False
+7578,43,3,2018-06-15,12:00:00.000,774,783,Egypt,Uruguay,0,1,Group Stage,tourval,False
+7553,43,3,2018-06-23,15:00:00.000,791,794,South Korea,Mexico,1,2,Group Stage,tourval,False
+7536,43,3,2018-06-18,15:00:00.000,782,798,Belgium,Panama,3,0,Group Stage,tourval,False
+7555,43,3,2018-06-24,18:00:00.000,789,769,Poland,Colombia,0,3,Group Stage,tourval,False
+7576,43,3,2018-06-15,18:00:00.000,780,772,Portugal,Spain,3,3,Group Stage,tourval,False
+7565,43,3,2018-06-27,18:00:00.000,786,781,Serbia,Brazil,0,2,Group Stage,tourval,False
+7551,43,3,2018-06-23,18:00:00.000,770,790,Germany,Sweden,2,1,Group Stage,tourval,False
+7537,43,3,2018-06-18,18:00:00.000,777,768,Tunisia,England,1,2,Group Stage,tourval,False
+7580,43,3,2018-06-30,14:00:00.000,771,779,France,Argentina,4,3,Round of 16,tourval,False
+7581,43,3,2018-07-01,18:00:00.000,785,776,Croatia,Denmark,1,1,Round of 16,tourval,False
+7549,43,3,2018-06-22,15:00:00.000,775,793,Nigeria,Iceland,2,0,Group Stage,tourval,False
+7529,43,3,2018-06-16,19:00:00.000,785,775,Croatia,Nigeria,2,0,Group Stage,tourval,False
+7562,43,3,2018-06-26,14:00:00.000,792,784,Australia,Peru,0,2,Group Stage,tourval,False
+7571,43,3,2018-06-28,14:00:00.000,787,769,Senegal,Colombia,0,1,Group Stage,tourval,False
+7568,43,3,2018-06-27,18:00:00.000,773,795,Switzerland,Costa Rica,2,2,Group Stage,tourval,False
+7530,43,3,2018-06-16,10:00:00.000,771,792,France,Australia,2,1,Group Stage,tourval,False
+7558,43,3,2018-06-25,14:00:00.000,783,796,Uruguay,Russia,3,0,Group Stage,tourval,False
+7583,43,3,2018-07-02,14:00:00.000,781,794,Brazil,Mexico,2,0,Round of 16,tourval,False
+7547,43,3,2018-06-21,12:00:00.000,776,792,Denmark,Australia,1,1,Group Stage,tourval,False
+7535,43,3,2018-06-17,12:00:00.000,795,786,Costa Rica,Serbia,0,1,Group Stage,tourval,False
+8649,43,3,2018-07-06,14:00:00.000,783,771,Uruguay,France,0,2,Quarter-finals,tourval,False
+8658,43,3,2018-07-15,17:00:00.000,771,785,France,Croatia,4,2,Final,tourval,False
+7582,43,3,2018-07-01,14:00:00.000,772,796,Spain,Russia,1,1,Round of 16,tourval,False
+7552,43,3,2018-06-23,12:00:00.000,782,777,Belgium,Tunisia,5,2,Group Stage,tourval,False
+7532,43,3,2018-06-16,16:00:00.000,784,776,Peru,Denmark,0,1,Group Stage,tourval,False
+7560,43,3,2018-06-25,18:00:00.000,772,788,Spain,Morocco,2,2,Group Stage,tourval,False
+7533,43,3,2018-06-17,18:00:00.000,781,773,Brazil,Switzerland,1,1,Group Stage,tourval,False
+7564,43,3,2018-06-26,18:00:00.000,775,779,Nigeria,Argentina,1,2,Group Stage,tourval,False
+7579,43,3,2018-06-30,18:00:00.000,783,780,Uruguay,Portugal,2,1,Round of 16,tourval,False
+7577,43,3,2018-06-15,15:00:00.000,788,797,Morocco,Iran,0,1,Group Stage,tourval,False
+7525,43,3,2018-06-14,15:00:00.000,796,799,Russia,Saudi Arabia,5,0,Group Stage,tourval,False
+7566,43,3,2018-06-27,14:00:00.000,794,790,Mexico,Sweden,0,3,Group Stage,tourval,False
+8651,43,3,2018-07-07,14:00:00.000,790,768,Sweden,England,0,2,Quarter-finals,tourval,False
+7567,43,3,2018-06-27,14:00:00.000,791,770,South Korea,Germany,2,0,Group Stage,tourval,False
+7541,43,3,2018-06-19,12:00:00.000,769,778,Colombia,Japan,1,2,Group Stage,tourval,False
+8655,43,3,2018-07-10,18:00:00.000,771,782,France,Belgium,1,0,Semi-finals,tourval,False
+8657,43,3,2018-07-14,16:00:00.000,782,768,Belgium,England,2,0,3rd Place Final,tourval,False
+8652,43,3,2018-07-07,18:00:00.000,796,785,Russia,Croatia,2,2,Quarter-finals,tourval,False
+7563,43,3,2018-06-26,14:00:00.000,776,771,Denmark,France,0,0,Group Stage,tourval,False
+7556,43,3,2018-06-24,15:00:00.000,778,787,Japan,Senegal,2,2,Group Stage,tourval,False
+7559,43,3,2018-06-25,14:00:00.000,799,774,Saudi Arabia,Egypt,2,1,Group Stage,tourval,False
 3793185,43,55,1990-06-24,17:00:00.000,781,779,Brazil,Argentina,0,1,Round of 16,exclude,False
 3889148,43,54,1986-06-25,21:00:00.000,779,782,Argentina,Belgium,2,0,Semi-finals,exclude,False
 3889149,43,54,1986-06-29,17:00:00.000,779,770,Argentina,Germany,3,2,Semi-finals,exclude,False
@@ -3728,57 +3728,57 @@ match_id,competition_id,season_id,match_date,kick_off,home_team_id,away_team_id,
 3930183,55,282,2024-06-26,16:00:00.000,908,905,Slovakia,Romania,1,1,Group Stage,test,True
 3930175,55,282,2024-06-22,19:00:00.000,782,905,Belgium,Romania,2,0,Group Stage,test,True
 3930158,55,282,2024-06-14,19:00:00.000,770,942,Germany,Scotland,5,1,Group Stage,test,True
-3788758,55,43,2021-06-17,13:00:00.000,911,2358,Ukraine,North Macedonia,2,1,Group Stage,exclude,False
-3788773,55,43,2021-06-23,19:00:00.000,780,771,Portugal,France,2,2,Group Stage,exclude,False
-3788765,55,43,2021-06-20,16:00:00.000,773,909,Switzerland,Turkey,3,1,Group Stage,exclude,False
-3788761,55,43,2021-06-18,13:00:00.000,790,908,Sweden,Slovakia,1,0,Group Stage,exclude,False
-3788760,55,43,2021-06-18,16:00:00.000,785,912,Croatia,Czech Republic,1,1,Group Stage,exclude,False
-3795108,55,43,2021-07-02,16:00:00.000,773,772,Switzerland,Spain,1,1,Quarter-finals,exclude,False
-3794687,55,43,2021-06-27,19:00:00.000,782,780,Belgium,Portugal,1,0,Round of 16,exclude,False
-3794690,55,43,2021-06-27,16:00:00.000,941,912,Netherlands,Czech Republic,0,2,Round of 16,exclude,False
-3794685,55,43,2021-06-26,19:00:00.000,914,915,Italy,Austria,2,1,Round of 16,exclude,False
-3794692,55,43,2021-06-29,19:00:00.000,790,911,Sweden,Ukraine,1,2,Round of 16,exclude,False
-3794689,55,43,2021-06-26,16:00:00.000,907,776,Wales,Denmark,0,4,Round of 16,exclude,False
-3795107,55,43,2021-07-02,19:00:00.000,782,914,Belgium,Italy,1,2,Quarter-finals,exclude,False
-3795187,55,43,2021-07-03,19:00:00.000,911,768,Ukraine,England,0,4,Quarter-finals,exclude,False
-3795220,55,43,2021-07-06,19:00:00.000,914,772,Italy,Spain,1,1,Semi-finals,exclude,False
-3794686,55,43,2021-06-28,16:00:00.000,785,772,Croatia,Spain,3,5,Round of 16,exclude,False
-3788763,55,43,2021-06-19,13:00:00.000,916,771,Hungary,France,1,1,Group Stage,exclude,False
-3795506,55,43,2021-07-11,21:00:00.000,914,768,Italy,England,1,1,Final,exclude,False
-3788769,55,43,2021-06-21,21:00:00.000,796,776,Russia,Denmark,1,4,Group Stage,exclude,False
-3788766,55,43,2021-06-20,18:00:00.000,914,907,Italy,Wales,1,0,Group Stage,exclude,False
-3788764,55,43,2021-06-19,18:00:00.000,780,770,Portugal,Germany,2,4,Group Stage,exclude,False
-3788755,55,43,2021-06-16,16:00:00.000,909,907,Turkey,Wales,0,2,Group Stage,exclude,False
-3788754,55,43,2021-06-16,21:00:00.000,914,773,Italy,Switzerland,3,0,Group Stage,exclude,False
-3788762,55,43,2021-06-19,21:00:00.000,772,789,Spain,Poland,1,1,Group Stage,exclude,False
-3788747,55,43,2021-06-13,16:00:00.000,915,2358,Austria,North Macedonia,3,1,Group Stage,exclude,False
-3788741,55,43,2021-06-11,21:00:00.000,909,914,Turkey,Italy,0,3,Group Stage,exclude,False
-3795109,55,43,2021-07-03,16:00:00.000,912,776,Czech Republic,Denmark,1,2,Quarter-finals,exclude,False
-3788770,55,43,2021-06-21,18:00:00.000,2358,941,North Macedonia,Netherlands,0,3,Group Stage,exclude,False
-3794688,55,43,2021-06-29,18:00:00.000,768,770,England,Germany,2,0,Round of 16,exclude,False
-3788774,55,43,2021-06-23,21:00:00.000,770,916,Germany,Hungary,2,2,Group Stage,exclude,False
-3788771,55,43,2021-06-22,21:00:00.000,785,942,Croatia,Scotland,3,1,Group Stage,exclude,False
-3788772,55,43,2021-06-22,21:00:00.000,912,768,Czech Republic,England,0,1,Group Stage,exclude,False
-3788768,55,43,2021-06-21,19:00:00.000,1835,782,Finland,Belgium,0,2,Group Stage,exclude,False
-3788767,55,43,2021-06-21,16:00:00.000,911,915,Ukraine,Austria,0,1,Group Stage,exclude,False
-3788753,55,43,2021-06-16,13:00:00.000,1835,796,Finland,Russia,0,1,Group Stage,exclude,False
-3788759,55,43,2021-06-18,21:00:00.000,768,942,England,Scotland,0,0,Group Stage,exclude,False
-3788757,55,43,2021-06-17,18:00:00.000,776,782,Denmark,Belgium,1,2,Group Stage,exclude,False
-3788745,55,43,2021-06-13,15:00:00.000,768,785,England,Croatia,1,0,Group Stage,exclude,False
-3795221,55,43,2021-07-07,21:00:00.000,768,776,England,Denmark,2,1,Semi-finals,exclude,False
-3788746,55,43,2021-06-13,21:00:00.000,941,911,Netherlands,Ukraine,3,2,Group Stage,exclude,False
-3794691,55,43,2021-06-28,19:00:00.000,771,773,France,Switzerland,3,3,Round of 16,exclude,False
-3788756,55,43,2021-06-17,21:00:00.000,941,915,Netherlands,Austria,2,0,Group Stage,exclude,False
-3788749,55,43,2021-06-14,16:00:00.000,789,908,Poland,Slovakia,1,2,Group Stage,exclude,False
-3788750,55,43,2021-06-14,21:00:00.000,772,790,Spain,Sweden,0,0,Group Stage,exclude,False
-3788748,55,43,2021-06-14,15:00:00.000,942,912,Scotland,Czech Republic,0,2,Group Stage,exclude,False
-3788751,55,43,2021-06-15,21:00:00.000,771,770,France,Germany,1,0,Group Stage,exclude,False
-3788752,55,43,2021-06-15,18:00:00.000,916,780,Hungary,Portugal,0,3,Group Stage,exclude,False
-3788742,55,43,2021-06-12,18:00:00.000,776,1835,Denmark,Finland,0,1,Group Stage,exclude,False
-3788775,55,43,2021-06-23,18:00:00.000,908,772,Slovakia,Spain,0,5,Group Stage,exclude,False
-3788776,55,43,2021-06-23,16:00:00.000,790,789,Sweden,Poland,3,2,Group Stage,exclude,False
-3788743,55,43,2021-06-12,19:00:00.000,782,796,Belgium,Russia,3,0,Group Stage,exclude,False
-3788744,55,43,2021-06-12,13:00:00.000,907,773,Wales,Switzerland,1,1,Group Stage,exclude,False
+3788758,55,43,2021-06-17,13:00:00.000,911,2358,Ukraine,North Macedonia,2,1,Group Stage,tourval,False
+3788773,55,43,2021-06-23,19:00:00.000,780,771,Portugal,France,2,2,Group Stage,tourval,False
+3788765,55,43,2021-06-20,16:00:00.000,773,909,Switzerland,Turkey,3,1,Group Stage,tourval,False
+3788761,55,43,2021-06-18,13:00:00.000,790,908,Sweden,Slovakia,1,0,Group Stage,tourval,False
+3788760,55,43,2021-06-18,16:00:00.000,785,912,Croatia,Czech Republic,1,1,Group Stage,tourval,False
+3795108,55,43,2021-07-02,16:00:00.000,773,772,Switzerland,Spain,1,1,Quarter-finals,tourval,False
+3794687,55,43,2021-06-27,19:00:00.000,782,780,Belgium,Portugal,1,0,Round of 16,tourval,False
+3794690,55,43,2021-06-27,16:00:00.000,941,912,Netherlands,Czech Republic,0,2,Round of 16,tourval,False
+3794685,55,43,2021-06-26,19:00:00.000,914,915,Italy,Austria,2,1,Round of 16,tourval,False
+3794692,55,43,2021-06-29,19:00:00.000,790,911,Sweden,Ukraine,1,2,Round of 16,tourval,False
+3794689,55,43,2021-06-26,16:00:00.000,907,776,Wales,Denmark,0,4,Round of 16,tourval,False
+3795107,55,43,2021-07-02,19:00:00.000,782,914,Belgium,Italy,1,2,Quarter-finals,tourval,False
+3795187,55,43,2021-07-03,19:00:00.000,911,768,Ukraine,England,0,4,Quarter-finals,tourval,False
+3795220,55,43,2021-07-06,19:00:00.000,914,772,Italy,Spain,1,1,Semi-finals,tourval,False
+3794686,55,43,2021-06-28,16:00:00.000,785,772,Croatia,Spain,3,5,Round of 16,tourval,False
+3788763,55,43,2021-06-19,13:00:00.000,916,771,Hungary,France,1,1,Group Stage,tourval,False
+3795506,55,43,2021-07-11,21:00:00.000,914,768,Italy,England,1,1,Final,tourval,False
+3788769,55,43,2021-06-21,21:00:00.000,796,776,Russia,Denmark,1,4,Group Stage,tourval,False
+3788766,55,43,2021-06-20,18:00:00.000,914,907,Italy,Wales,1,0,Group Stage,tourval,False
+3788764,55,43,2021-06-19,18:00:00.000,780,770,Portugal,Germany,2,4,Group Stage,tourval,False
+3788755,55,43,2021-06-16,16:00:00.000,909,907,Turkey,Wales,0,2,Group Stage,tourval,False
+3788754,55,43,2021-06-16,21:00:00.000,914,773,Italy,Switzerland,3,0,Group Stage,tourval,False
+3788762,55,43,2021-06-19,21:00:00.000,772,789,Spain,Poland,1,1,Group Stage,tourval,False
+3788747,55,43,2021-06-13,16:00:00.000,915,2358,Austria,North Macedonia,3,1,Group Stage,tourval,False
+3788741,55,43,2021-06-11,21:00:00.000,909,914,Turkey,Italy,0,3,Group Stage,tourval,False
+3795109,55,43,2021-07-03,16:00:00.000,912,776,Czech Republic,Denmark,1,2,Quarter-finals,tourval,False
+3788770,55,43,2021-06-21,18:00:00.000,2358,941,North Macedonia,Netherlands,0,3,Group Stage,tourval,False
+3794688,55,43,2021-06-29,18:00:00.000,768,770,England,Germany,2,0,Round of 16,tourval,False
+3788774,55,43,2021-06-23,21:00:00.000,770,916,Germany,Hungary,2,2,Group Stage,tourval,False
+3788771,55,43,2021-06-22,21:00:00.000,785,942,Croatia,Scotland,3,1,Group Stage,tourval,False
+3788772,55,43,2021-06-22,21:00:00.000,912,768,Czech Republic,England,0,1,Group Stage,tourval,False
+3788768,55,43,2021-06-21,19:00:00.000,1835,782,Finland,Belgium,0,2,Group Stage,tourval,False
+3788767,55,43,2021-06-21,16:00:00.000,911,915,Ukraine,Austria,0,1,Group Stage,tourval,False
+3788753,55,43,2021-06-16,13:00:00.000,1835,796,Finland,Russia,0,1,Group Stage,tourval,False
+3788759,55,43,2021-06-18,21:00:00.000,768,942,England,Scotland,0,0,Group Stage,tourval,False
+3788757,55,43,2021-06-17,18:00:00.000,776,782,Denmark,Belgium,1,2,Group Stage,tourval,False
+3788745,55,43,2021-06-13,15:00:00.000,768,785,England,Croatia,1,0,Group Stage,tourval,False
+3795221,55,43,2021-07-07,21:00:00.000,768,776,England,Denmark,2,1,Semi-finals,tourval,False
+3788746,55,43,2021-06-13,21:00:00.000,941,911,Netherlands,Ukraine,3,2,Group Stage,tourval,False
+3794691,55,43,2021-06-28,19:00:00.000,771,773,France,Switzerland,3,3,Round of 16,tourval,False
+3788756,55,43,2021-06-17,21:00:00.000,941,915,Netherlands,Austria,2,0,Group Stage,tourval,False
+3788749,55,43,2021-06-14,16:00:00.000,789,908,Poland,Slovakia,1,2,Group Stage,tourval,False
+3788750,55,43,2021-06-14,21:00:00.000,772,790,Spain,Sweden,0,0,Group Stage,tourval,False
+3788748,55,43,2021-06-14,15:00:00.000,942,912,Scotland,Czech Republic,0,2,Group Stage,tourval,False
+3788751,55,43,2021-06-15,21:00:00.000,771,770,France,Germany,1,0,Group Stage,tourval,False
+3788752,55,43,2021-06-15,18:00:00.000,916,780,Hungary,Portugal,0,3,Group Stage,tourval,False
+3788742,55,43,2021-06-12,18:00:00.000,776,1835,Denmark,Finland,0,1,Group Stage,tourval,False
+3788775,55,43,2021-06-23,18:00:00.000,908,772,Slovakia,Spain,0,5,Group Stage,tourval,False
+3788776,55,43,2021-06-23,16:00:00.000,790,789,Sweden,Poland,3,2,Group Stage,tourval,False
+3788743,55,43,2021-06-12,19:00:00.000,782,796,Belgium,Russia,3,0,Group Stage,tourval,False
+3788744,55,43,2021-06-12,13:00:00.000,907,773,Wales,Switzerland,1,1,Group Stage,tourval,False
 3887188,35,75,1989-05-03,21:30:00.000,227,174,Napoli,VfB Stuttgart,2,1,Final,exclude,False
 3750244,35,75,1989-04-05,,227,169,Napoli,Bayern Munich,2,0,Semi-finals,exclude,False
 3750245,35,75,1989-03-15,18:30:00.000,227,1076,Napoli,Juventus W,3,0,Quarter-finals,exclude,False

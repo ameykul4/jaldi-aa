@@ -2,14 +2,27 @@ import { bidParts, price, watchedBid } from "./bid";
 import { DEFAULT_CONFIG, type EngineConfig } from "./config";
 import { firstViolation } from "./guardrails";
 import type {
-  Action, Context, Decision, EngineState, FanProfile, SignalFrame, Tier, TickInput, TickOutput, TriggerType,
+  Action, Context, Decision, EngineState, FanProfile, MomentTrigger, SignalFrame, Tier, TickInput, TickOutput, TriggerType,
 } from "./types";
 
 export const initialState = (): EngineState => ({ alerts: [], pending: null, pendingSince: 0 });
 
-function tierFor(margin: number, profile: FanProfile, cfg: EngineConfig): Tier {
+const SET_PIECES: TriggerType[] = ["corner_awarded", "free_kick_danger"];
+
+/**
+ * T3 is rare by rule (STATE A4): it needs a real trigger of an eligible type, a high-stakes set piece, or a table swing;
+ * never leverage alone ("peak"); and at most cfg.t3.maxPerNight per night. Anything else is capped at T2.
+ */
+export function t3Allowed(cand: { type: TriggerType | "peak"; trig?: MomentTrigger }, table: number, state: EngineState, cfg: EngineConfig): boolean {
+  if (cand.type === "peak") return false;
+  if (state.alerts.filter((a) => a.tier === 3).length >= cfg.t3.maxPerNight) return false;
+  const t = cand.type as TriggerType;
+  return cfg.t3.triggers.includes(t) || (SET_PIECES.includes(t) && cand.trig?.hs === true) || table >= cfg.t3.tableStake;
+}
+
+function tierFor(margin: number, profile: FanProfile, cfg: EngineConfig, allowT3 = true): Tier {
   const en = profile.prefs.tiersEnabled;
-  let tier: Tier = margin >= cfg.tierMargins.t3 ? 3 : margin >= cfg.tierMargins.t2 ? 2 : margin >= cfg.tierMargins.t1 ? 1 : 0;
+  let tier: Tier = margin >= cfg.tierMargins.t3 && allowT3 ? 3 : margin >= cfg.tierMargins.t2 ? 2 : margin >= cfg.tierMargins.t1 ? 1 : 0;
   if (margin <= 0) return 0;
   while (tier > 0 && !(tier === 3 ? en.t3 : tier === 2 ? en.t2 : en.t1)) tier = (tier - 1) as Tier;
   return tier;
@@ -31,13 +44,16 @@ function action(tier: Tier, frame: SignalFrame): Action {
   return frame.openOnly ? "open" : "switch";
 }
 
-interface Candidate { frame: SignalFrame; type: TriggerType | "peak"; momentId: string }
+interface Candidate { frame: SignalFrame; type: TriggerType | "peak"; momentId: string; trig?: MomentTrigger }
 
 function candidates(t: number, frames: SignalFrame[], cfg: EngineConfig): Candidate[] {
   const out: Candidate[] = [];
   for (const f of frames) {
-    for (const tr of f.triggers) out.push({ frame: f, type: tr.type, momentId: `${f.matchId}:${tr.type}:${tr.team}:${Math.round(tr.w)}` });
-    if (f.triggers.length === 0 && f.imminence >= cfg.peakImminence) {
+    for (const tr of f.triggers) {
+      if (cfg.nonAlerting.includes(tr.type)) continue;
+      out.push({ frame: f, type: tr.type, momentId: `${f.matchId}:${tr.type}:${tr.team}:${Math.round(tr.w)}`, trig: tr });
+    }
+    if (!f.triggers.some((x) => !cfg.nonAlerting.includes(x.type)) && f.imminence >= cfg.peakImminence) {
       out.push({ frame: f, type: "peak", momentId: `${f.matchId}:peak:${Math.floor(t / cfg.momentWindowS)}` });
     }
   }
@@ -52,9 +68,9 @@ export function tick(input: TickInput, state: EngineState, cfg: EngineConfig = D
   const survivors: Decision[] = [];
 
   for (const c of candidates(t, frames, cfg)) {
-    const { bid, parts } = bidParts(c.frame, c.type, profile, context, cfg);
+    const { bid, parts, table } = bidParts(c.frame, c.type, profile, context, cfg, c.trig);
     const p = price(state, t, profile, context, cfg, watched, c.frame.matchId);
-    const tier = tierFor(bid - p, profile, cfg);
+    const tier = tierFor(bid - p, profile, cfg, t3Allowed(c, table, state, cfg));
     const unpredictable = cfg.unpredictable.includes(c.type as TriggerType);
     const rel = relation(c.frame, profile);
     const act = action(tier, c.frame);
@@ -63,10 +79,13 @@ export function tick(input: TickInput, state: EngineState, cfg: EngineConfig = D
       parts: { ...parts, cost: p }, tier, action: act, haptic: context.mode.kind === "meeting",
       copyKey: unpredictable ? `t${tier}.${act}.now` : `t${tier}.${act}.${c.type}.${rel}`,
       copySlots: { home: c.frame.home.name, away: c.frame.away.name, trigger: c.type },
-      spoilerSafe: true,
+      spoilerSafe: true, highStakes: c.trig?.hs === true,
     };
+    // head-start rule: an alert is only worth sending if it can still land before the moment reaches the fan's screen
+    const eventT = c.trig ? c.trig.w + cfg.leadS[c.type] : undefined;
+    const tooLate = eventT !== undefined && t + cfg.switchTimeS > eventT + profile.streamDelayS[context.source];
     const wakeListed = [c.frame.home.id, c.frame.away.id, ...(c.frame.players ?? [])].some((id) => wake.has(id));
-    const why = firstViolation(d, state, profile, context, cfg, watched, wakeListed);
+    const why = firstViolation(d, state, profile, context, cfg, watched, wakeListed) ?? (tooLate ? ("late" as const) : undefined);
     if (why) {
       const suppressed: Decision = { ...d, action: "none", suppressedBy: why };
       if (bid >= p * cfg.logFloorRatio) log.push(suppressed);
@@ -95,7 +114,7 @@ export function tick(input: TickInput, state: EngineState, cfg: EngineConfig = D
   if (pending && t - pendingSince >= cfg.collisionWindowS) {
     const out = { ...pending, t };
     emitted.push(out);
-    alerts = [...alerts, { t, matchId: out.matchId, momentId: out.momentId, bid: out.bid }];
+    alerts = [...alerts, { t, matchId: out.matchId, momentId: out.momentId, bid: out.bid, tier: out.tier }];
     pending = null;
   }
   return { state: { alerts, pending, pendingSince }, emitted, log };

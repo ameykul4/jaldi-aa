@@ -1,16 +1,21 @@
 import type { EngineConfig } from "./config";
-import type { Context, EngineState, FanProfile, Parts, SignalFrame, TriggerType } from "./types";
+import type { Context, EngineState, FanProfile, MomentTrigger, Parts, SignalFrame, TriggerType } from "./types";
 
 const clamp = (x: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, x));
 
 export interface Leverage {
   swing: number;
   stake: number;
+  /** the table part of the stake alone (used by the T3 table-swing rule) */
+  table: number;
 }
 
 /** PersonalLeverage = sum over affected entities of stake_weight x leverage (rivals count by magnitude). */
-export function personalLeverage(frame: SignalFrame, profile: FanProfile, cfg: EngineConfig): Leverage {
-  const swing = clamp((frame.leverage[0] + frame.leverage[1]) / cfg.matchLevRef, 0, 1.5);
+export function personalLeverage(frame: SignalFrame, profile: FanProfile, cfg: EngineConfig, trig?: MomentTrigger): Leverage {
+  // a set piece / post-event trigger carries its own stakes (P(goal) x |dV|); otherwise use the match's 60 s leverage
+  const swing = clamp((trig?.lev !== undefined ? trig.lev : frame.leverage[0] + frame.leverage[1]) / cfg.matchLevRef, 0, 1.5);
+  const tableScale = trig?.pGoal !== undefined ? Math.min(1, trig.pGoal / cfg.spRefP) : 1;
+  let table = 0;
   let stake = 0;
   for (const e of profile.entities) {
     if (e.type === "team" && (e.id === frame.home.id || e.id === frame.away.id)) stake += e.weight * swing;
@@ -19,9 +24,10 @@ export function personalLeverage(frame: SignalFrame, profile: FanProfile, cfg: E
   }
   for (const s of profile.linkedStakes) {
     const tl = frame.tableLeverage?.[s.teamId];
-    if (tl !== undefined) stake += s.weight * clamp(tl / cfg.tableLevRef, 0, 1.5);
+    if (tl !== undefined) table += s.weight * clamp(tl / cfg.tableLevRef, 0, 1.5) * tableScale;
   }
-  return { swing, stake };
+  stake += table;
+  return { swing, stake, table };
 }
 
 export function effectiveImminence(frame: SignalFrame, type: TriggerType | "peak", cfg: EngineConfig): number {
@@ -38,12 +44,12 @@ export function catchability(type: TriggerType | "peak", ctx: Context, profile: 
 }
 
 export function bidParts(
-  frame: SignalFrame, type: TriggerType | "peak", profile: FanProfile, ctx: Context, cfg: EngineConfig,
-): { bid: number; parts: Omit<Parts, "cost"> } {
-  const lev = personalLeverage(frame, profile, cfg);
+  frame: SignalFrame, type: TriggerType | "peak", profile: FanProfile, ctx: Context, cfg: EngineConfig, trig?: MomentTrigger,
+): { bid: number; parts: Omit<Parts, "cost">; table: number } {
+  const lev = personalLeverage(frame, profile, cfg, trig);
   const imminence = effectiveImminence(frame, type, cfg);
   const catchab = catchability(type, ctx, profile, cfg);
-  return { bid: lev.stake * imminence * catchab, parts: { leverage: lev.swing, stake: lev.stake, imminence, catchability: catchab } };
+  return { bid: lev.stake * imminence * catchab, parts: { leverage: lev.swing, stake: lev.stake, imminence, catchability: catchab }, table: lev.table };
 }
 
 /** Ambient bid of the game the fan is watching: used by the "stay" rule. */

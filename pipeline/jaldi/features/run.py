@@ -25,7 +25,7 @@ def one(args: tuple[int, int, int, str, float]) -> tuple[int, int]:
 
 def main(step: float = 10.0) -> None:
     reg = pd.read_csv(ROOT / "data" / "match_registry.csv")
-    reg = reg[reg.split.isin(["train", "test", "demo", "sandbox"])]
+    reg = reg[reg.split.isin(["train", "test", "demo", "sandbox", "tourval"])]
     jobs = [
         (int(r["match_id"]), int(r["home_team_id"]), int(r["away_team_id"]), str(r["split"]), step)
         for r in reg.to_dict("records")

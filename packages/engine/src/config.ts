@@ -25,6 +25,11 @@ export interface EngineConfig {
   leadS: Record<TriggerType | "peak", number>;
   triggerImminence: Record<TriggerType | "peak", number>;
   unpredictable: TriggerType[];
+  /** Trigger types that are model inputs only and never alert. */
+  nonAlerting: TriggerType[];
+  /** Reference P(goal) for set pieces: table leverage is scaled by min(1, pGoal / spRefP). */
+  spRefP: number;
+  t3: { triggers: TriggerType[]; maxPerNight: number; tableStake: number };
   learning: { step: number; min: number; max: number };
 }
 
@@ -52,15 +57,19 @@ export const DEFAULT_CONFIG: EngineConfig = {
   logFloorRatio: 0.25,
   wakeMinTier: 3,
   leadS: {
-    penalty_awarded: 45, free_kick_danger: 25, corner_awarded: 20, red_card: 0,
+    // set-piece leads = p25 of award -> kick on TRAIN matches (reports/08_setpiece_audit.md): penalty 57 s, free kick 25 s, corner 21 s
+    penalty_awarded: 57, free_kick_danger: 25, corner_awarded: 21, red_card: 0, goal_now: 0, penalty_kick_now: 0,
     stoppage_close_game: 60, fast_transition: 8, sustained_pressure: 20, within_one_hit: 20,
     last_over_close: 60, milestone_near: 30, hat_trick_ball: 15, peak: 10,
   },
   triggerImminence: {
-    penalty_awarded: 0.95, free_kick_danger: 0.6, corner_awarded: 0.55, red_card: 0.9,
+    penalty_awarded: 0.95, free_kick_danger: 0.6, corner_awarded: 0.55, red_card: 0.9, goal_now: 0.95, penalty_kick_now: 0.95,
     stoppage_close_game: 0.5, fast_transition: 0.5, sustained_pressure: 0.5, within_one_hit: 0.8,
     last_over_close: 0.7, milestone_near: 0.6, hat_trick_ball: 0.9, peak: 0.9,
   },
-  unpredictable: ["red_card"],
+  unpredictable: ["red_card", "goal_now", "penalty_kick_now"],
+  nonAlerting: ["fast_transition"],
+  spRefP: 0.1,
+  t3: { triggers: ["penalty_awarded", "red_card", "stoppage_close_game", "goal_now", "penalty_kick_now"], maxPerNight: 1, tableStake: 0.8 },
   learning: { step: 0.15, min: 0.5, max: 2.0 },
 };
