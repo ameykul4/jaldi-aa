@@ -1,46 +1,63 @@
-/* Jaldi Aa design tokens. Mood: a living room at night, lit by the TV. Tier colours are room light. */
+/* Jaldi Aa design tokens (CR-2): a light living room. The page is paper; the TV and the phone are the only objects,
+   the only things with shadows, and their screens stay dark like real screens. Tier colours are the only loud colours. */
 :root {
-  /* base: night room */
-  --c-night: #06080c;
-  --c-surface: #0d1218;
-  --c-raised: #151c26;
-  --c-line: #243040;
-  --c-chalk: #eaf0f6;
-  --c-dim: #8d9aab; /* 7.0:1 on night */
+  /* page */
+  --c-paper: #faf9f6;
+  --c-card: #ffffff;
+  --c-ink: #0e0e10;
+  --c-ink-2: #57565c;   /* 6.9:1 on paper */
+  --c-hair: #e6e3dc;
+  --c-wash: #f1efea;
 
-  /* tiers: cool -> amber -> hot. Each also has a shape and a label (never colour alone) */
-  --t0: #5b6778;
-  --t1: #4fc3f7;
-  --t2: #ffb224;
-  --t3: #ff4438;
-  --t1-ink: #021a26;
-  --t2-ink: #261700;
-  --t3-ink: #2a0402;
+  /* legacy names (sandbox, styleguide) mapped onto the light page */
+  --c-night: var(--c-paper);
+  --c-surface: var(--c-card);
+  --c-raised: var(--c-wash);
+  --c-line: var(--c-hair);
+  --c-chalk: var(--c-ink);
+  --c-dim: var(--c-ink-2);
 
-  /* team ambient light: set per scene, defaults are neutral */
-  --amb-a: #2a4fd0;
-  --amb-b: #c9222e;
+  /* inside the screens */
+  --scr-bg: #0a0c10;
+  --scr-raised: #171b23;
+  --scr-line: #2a303b;
+  --scr-ink: #f2f4f7;
+  --scr-dim: #a9aeb8;   /* 8.8:1 on screen */
+
+  /* live accent = T3 = primary CTA. Tiers: calm blue, amber, live red. Each also has an icon and a label. */
+  --live: #d9300a;      /* white text 4.8:1 */
+  --live-text: #c42b08; /* on paper 5.4:1 */
+  --t0: #8b8a90;
+  --t1: #2457d6;
+  --t2: #f5a000;
+  --t3: var(--live);
+  --t1-ink: #ffffff;
+  --t2-ink: #0e0e10;
+  --t3-ink: #ffffff;
+  --t1-text: #2457d6;
+  --t2-text: #8c5300;   /* amber as text on white 6.3:1 */
+  --t3-text: var(--live-text);
+
+  /* team accents (small doses only) */
+  --team-jpn: #1f4fd8;
+  --team-esp: #c8102e;
+  --team-ger: #111111;
+  --team-crc: #d21034;
 
   /* type */
   --f-display: var(--font-display), "Arial Narrow", Impact, sans-serif;
   --f-ui: var(--font-ui), system-ui, sans-serif;
-  --fs-0: 0.75rem;
-  --fs-1: 0.875rem;
-  --fs-2: 1rem;
-  --fs-3: 1.25rem;
-  --fs-4: 1.75rem;
-  --fs-5: 2.75rem;
-  --fs-6: 4.5rem;
 
-  /* space (4px base), radii, elevation */
-  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 72px;
-  --r-chip: 4px;   /* broadcast graphics: tight corners */
-  --r-card: 10px;
-  --r-phone: 38px; /* only the phone is soft */
-  --e-1: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 6px 18px rgb(0 0 0 / 0.45);
-  --e-glow: 0 0 0 1px color-mix(in srgb, var(--glow, var(--t1)) 60%, transparent), 0 0 36px color-mix(in srgb, var(--glow, var(--t1)) 35%, transparent);
+  /* 8-pt grid, radii 12/16/24 */
+  --r-chip: 999px;
+  --r-s: 12px;
+  --r-card: 16px;
+  --r-l: 24px;
+  --r-phone: 44px;
+  --e-object: 0 30px 60px -20px rgb(20 18 12 / 0.35), 0 12px 24px -12px rgb(20 18 12 / 0.25);
+  --e-1: none;
+  --e-glow: 0 0 0 1px color-mix(in srgb, var(--glow, var(--t1)) 60%, transparent), 0 0 32px color-mix(in srgb, var(--glow, var(--t1)) 40%, transparent);
 
-  /* motion: purposeful only. heat rises, bids cross, rows swap */
   --d-fast: 120ms;
   --d-med: 240ms;
   --d-slow: 600ms;
@@ -50,5 +67,4 @@
 
 @media (prefers-reduced-motion: reduce) {
   :root { --d-fast: 0ms; --d-med: 0ms; --d-slow: 0ms; }
-  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
 }

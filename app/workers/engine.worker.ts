@@ -42,5 +42,5 @@ self.onmessage = (e: MessageEvent<ToWorker>) => {
   const replayed = w < last;
   if (replayed) reset();
   advance(w);
-  (self as unknown as Worker).postMessage({ type: "decisions", w, emitted: emittedAll.filter((d) => d.t <= w), log: logAll.filter((d) => d.t <= w).slice(-50), reqId: m.reqId, replayed } satisfies FromWorker);
+  (self as unknown as Worker).postMessage({ type: "decisions", w, emitted: emittedAll.filter((d) => d.t <= w), log: logAll.filter((d) => d.t <= w).slice(-400), reqId: m.reqId, replayed } satisfies FromWorker);
 };

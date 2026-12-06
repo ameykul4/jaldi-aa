@@ -22,7 +22,8 @@ export function momentTime(d: Decision, tl: Timeline): number | null {
 export const FIFA_PLUS_CRC_GER: string | null = null;
 export const FIFA_PLUS_JPN_ESP = "https://www.plus.fifa.com/en/content/b410c3ac-7de7-456c-91a4-38d37bd2a2a4";
 
-export const DISPLAY_S: Record<number, number> = { 1: 6, 2: 15, 3: 12 };
+// how long an alert stays on the phone, in match-night seconds (it also leaves when dismissed or replaced)
+export const DISPLAY_S: Record<number, number> = { 1: 40, 2: 70, 3: 60 };
 export const TIER_LABEL = ["Quiet", "Nazar rakh", "Switch kar", "JALDI AA"];
 
 const SITUATION: Record<string, string> = {
@@ -30,25 +31,35 @@ const SITUATION: Record<string, string> = {
   stoppage_close_game: "stoppage time in a close game", fast_transition: "counter-attack building", sustained_pressure: "pressure building", goal_now: "something big just happened", penalty_kick_now: "a penalty is being taken", peak: "the game is heating up",
 };
 
-export interface AlertCopy { title: string; line: string; match: string; now: boolean }
+export interface AlertCopy { title: string; line: string; match: string; now: boolean; situation: string }
+const KIND: Record<string, string> = { corner_awarded: "Corner", free_kick_danger: "Free kick", penalty_awarded: "Penalty" };
 /** Template copy. Pre-moment alerts describe the situation; "now" alerts never say the outcome (spoiler rule). */
 export function copyFor(d: Decision): AlertCopy {
-  const match = `${d.copySlots.home ?? ""} v ${d.copySlots.away ?? ""}`;
+  const home = d.copySlots.home ?? "", away = d.copySlots.away ?? "";
+  const match = `${home} v ${away}`;
   const now = d.copyKey.endsWith(".now");
-  const sit = SITUATION[d.copySlots.trigger ?? "peak"] ?? "the game is heating up";
-  const line = now ? "Something big is happening. Look now." : sit.charAt(0).toUpperCase() + sit.slice(1) + ".";
+  const side = d.momentId.split(":")[2];
+  const team = side === "home" ? home : side === "away" ? away : "";
+  const trig = String(d.copySlots.trigger ?? "peak");
+  const sit = SITUATION[trig] ?? "the game is heating up";
+  const situation = now ? "Something big is happening" : KIND[trig] && team ? `${KIND[trig]} to ${team}` : trig === "sustained_pressure" && team ? `${team} pressing hard` : sit.charAt(0).toUpperCase() + sit.slice(1);
+  const line = now ? "Look now, before your stream shows it." : d.lookUp ? "Look up from the chat: it's your game." : d.tier >= 2 ? "It could matter for your table. Worth a look." : "Keep half an eye on it.";
   const title = d.tier === 3 ? "JALDI AA" : d.tier === 2 ? "Switch kar" : "Nazar rakh";
-  return { title, line, match, now };
+  return { title, line, match, now, situation };
 }
 
 /** Engine parts in plain words (template fallback; the LLM explanation arrives in Slice 12). */
 export function whyTemplate(d: Decision): string[] {
   const p = d.parts, pct = (x: number) => `${Math.round(x * 100)}%`;
   const out: string[] = [];
+  if (d.declared) out.push("You asked to be called for set pieces, and this one is in the top quarter by stakes (P(goal) × what a goal would change).");
+  if (d.lookUp) out.push("It is the game you are already watching, so it is a quiet nudge to look up, never a switch.");
   out.push(p.stake > 0.1 ? "A team you follow is involved, or this game changes the table for your team." : "This game only matters a little to you.");
   out.push(p.imminence >= 0.9 ? "The model rates this as one of the most dangerous spells it sees (top 10% of moments)." : `The model rates this spell at the ${pct(p.imminence)} mark of danger.`);
   out.push(p.catchability >= 0.8 ? "You can still catch it live." : `Only about ${pct(p.catchability)} of it is catchable given your stream delay.`);
-  out.push(`Your bid for attention was ${d.bid.toFixed(2)} against a price of ${d.price.toFixed(2)}, so it crossed the line${d.tier === 3 ? " by a wide margin" : ""}.`);
+  out.push(d.declared
+    ? `On its own the model valued it at ${(d.modelBid ?? d.bid).toFixed(2)}; your opt-in values it at ${d.bid.toFixed(2)} against a price of ${d.price.toFixed(2)}.`
+    : `Your bid for attention was ${d.bid.toFixed(2)} against a price of ${d.price.toFixed(2)}, so it crossed the line${d.tier === 3 ? " by a wide margin" : ""}.`);
   return out;
 }
 

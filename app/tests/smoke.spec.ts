@@ -1,54 +1,103 @@
 import AxeBuilder from "@axe-core/playwright";
+import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 
-const seek = async (p: Page, w: number) => { await p.getByRole("slider").first().fill(String(w)); await p.waitForTimeout(900); };
-const open = async (p: Page) => { await p.goto("/"); await p.getByRole("slider").first().waitFor(); await p.waitForTimeout(1000); };
+const seek = async (p: Page, w: number) => { await p.getByRole("slider", { name: "Match night timeline" }).fill(String(w)); await p.waitForTimeout(1200); };
+const open = async (p: Page, tour = false) => {
+  if (!tour) await p.addInitScript(() => { try { localStorage.setItem("jaldi-tour-seen", "1"); } catch { /* */ } });
+  await p.goto("/#demo"); await p.locator("#tour-phone").waitFor({ timeout: 20_000 }); await p.waitForTimeout(800);
+};
+const phone = (p: Page) => p.locator("#tour-phone");
+const persona = (p: Page, name: string) => p.getByRole("radiogroup", { name: "You are" }).getByRole("radio", { name }).click();
 
-test("story acts are reachable by keyboard and Act 3 reads the backtest", async ({ page }) => {
-  await open(page);
-  const story = page.getByLabel("Story");
-  await expect(story).toContainText("Group E, final round");
-  for (let i = 0; i < 3; i++) await page.keyboard.press("ArrowRight");
-  await expect(story).toContainText("held-out group-final nights");
-  await expect(story).toContainText("We do not claim every moment is caught");
+test("landing explains the problem, the product and the results from registered numbers", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Never miss the moment that matters to you.");
+  await expect(page.getByText("of Dream11 users are on a second screen during live matches.")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Inc42, March 2026" })).toHaveAttribute("href", /inc42\.com/);
+  const bt = JSON.parse(readFileSync("public/data/backtest.json", "utf8"));
+  const j = bt.groups["jaldi|office"], e = bt.groups["every_event|office"];
+  const results = page.locator("#results");
+  await expect(results).toContainText(j.alerts_per_match.toFixed(1));
+  await expect(results).toContainText(`vs ${e.alerts_per_match.toFixed(1)}`);
+  await expect(results).toContainText(`vs ${Math.round(e.outcome_revealing_share * 100)}%`);
+  await expect(results).toContainText(`${Math.round(j.recall_before_screen * 100)}%`);
 });
 
-test("with Jaldi Aa the phone shows a T3 alert; without it, generic notifications arrive late", async ({ page }) => {
+test("story: spotlights are the engine's real pre-moment calls, with auto-pause and captions", async ({ page }) => {
   await open(page);
-  const phone = page.getByLabel("Phone", { exact: true });
-  await seek(page, 665);
-  await expect(phone).toContainText("JALDI AA");
-  await expect(phone.getByRole("link", { name: "Watch the real moment" })).toHaveAttribute("href", /DtzlyXc56f4&t=\d+s/);
-  await page.getByLabel("Playback").getByRole("button", { name: "Without Jaldi Aa" }).click();
+  await page.getByRole("button", { name: "Play the story" }).click();
+  const story = page.getByRole("region", { name: "Story" });
+  await expect(story).toContainText("The night");
+  await page.keyboard.press("ArrowRight");
+  await expect(story).toContainText("Without Jaldi Aa");
+  await page.keyboard.press("ArrowRight");
+  // spotlight 1: the corner to Germany at 4627 s, called before the kick
+  await expect(story).toContainText("Corner to Germany, other game", { timeout: 20_000 });
+  await expect(story).toContainText(/called you \d+ s before the kick/);
+  await expect(phone(page)).toContainText("Switch kar");
+  await expect(phone(page)).toContainText("Corner to Germany");
+  await page.getByRole("button", { name: "Next" }).click();
+  await expect(story).toContainText("Free kick to Costa Rica, other game", { timeout: 20_000 });
+  await expect(story).toContainText("Spain's chance of going through");
+});
+
+test("T2 switch kar: countdown to the kick, and the tap changes channel", async ({ page }) => {
+  await open(page);
+  await seek(page, 5075);
+  await expect(phone(page)).toContainText("Switch kar");
+  await expect(phone(page).getByRole("img", { name: /Kick in about \d+ seconds/ })).toBeVisible();
+  await phone(page).getByRole("button", { name: "Switch to CH 2" }).click();
+  await expect(page.getByRole("tab", { name: /CH 2/ })).toHaveAttribute("aria-selected", "true");
+});
+
+test("T3 for a busy fan never shows the score; without Jaldi Aa the generic apps do", async ({ page }) => {
+  await open(page);
+  await persona(page, "Busy at work");
+  await seek(page, 664);
+  await expect(phone(page)).toContainText("JALDI AA");
+  await expect(phone(page).getByRole("alert")).not.toContainText(/\d[–-]\d/);
+  await page.getByRole("radio", { name: "Without Jaldi Aa" }).click();
   await seek(page, 720);
-  await expect(phone).toContainText("Illustrative delays");
-  await expect(phone).not.toContainText("JALDI AA");
+  await expect(phone(page)).toContainText("Goal. Japan 0–1 Spain");
 });
 
-test("switching channel and the X-ray", async ({ page }) => {
+test("X-ray: per-game gauges, grouped log and a plain-words Why", async ({ page }) => {
   await open(page);
-  await page.getByRole("button", { name: /^CH2/ }).click();
-  await expect(page.getByRole("button", { name: /^CH2/ })).toHaveAttribute("aria-pressed", "true");
-  await seek(page, 256);
-  await page.getByRole("button", { name: "X-ray", exact: true }).first().click();
-  const xr = page.getByLabel(/X-ray: why Jaldi Aa/);
-  await expect(xr).toBeVisible();
-  await xr.getByRole("button").first().click();
-  await expect(xr).toContainText("bid = stake");
+  await seek(page, 5080);
+  await page.getByRole("button", { name: "X-ray" }).click();
+  const xr = page.getByRole("region", { name: /X-ray: why Jaldi Aa/ });
+  await expect(xr).toContainText("Japan v Spain");
+  await expect(xr.getByRole("img", { name: /bid .* against price/ }).first()).toBeVisible();
+  await expect(xr).toContainText(/Held back ×\d+/);
+  await xr.getByRole("button", { name: /Switch kar · Free kick to Costa Rica/ }).click();
+  await expect(xr).toContainText("(your set-piece opt-in)");
+  // LLM or template, the explanation must name the opt-in as the reason
+  await expect(xr.locator("p[aria-live]").first()).toContainText(/asked|set.?piece/i, { timeout: 15_000 });
 });
 
-test("teaching it: 'Too much' raises the price", async ({ page }) => {
+test("teaching it: 'Too much' raises the price; preferences parse on the rules fallback", async ({ page }) => {
   await open(page);
-  await seek(page, 665);
-  await page.getByLabel("Phone", { exact: true }).getByRole("button", { name: "Too much" }).click();
-  await expect(page.getByLabel("Tell Jaldi Aa what you care about")).toContainText("×1.15");
+  await seek(page, 5075);
+  await phone(page).getByRole("button", { name: "Too much" }).click();
+  await expect(phone(page)).toContainText("×0.98");
+  await page.getByRole("button", { name: "Personalise the AI" }).click();
+  const dlg = page.getByRole("dialog");
+  await dlg.getByLabel("Your preferences").fill("Germany fan, hate Spain. No voice please.");
+  await dlg.getByRole("button", { name: "Apply" }).click();
+  await expect(dlg.getByRole("list", { name: "Parsed profile" })).toContainText("Follows Germany");
+  await expect(dlg.getByRole("list", { name: "Parsed profile" })).toContainText("Against Spain");
+  await expect(dlg).toContainText("Read by rules");
 });
 
-test("preferences box works on the rules fallback", async ({ page }) => {
-  await open(page);
-  await page.getByLabel(/Say it in your own words/).fill("Germany fan, hate Spain. No voice please.");
-  await page.getByRole("button", { name: "Apply" }).click();
-  await expect(page.getByLabel("Tell Jaldi Aa what you care about")).toContainText("follows Germany · against Spain");
+test("first-visit tour shows once and can be reopened", async ({ page }) => {
+  await open(page, true);
+  await expect(page.locator(".driver-popover")).toContainText("This is the match you're watching.");
+  await page.keyboard.press("Escape");
+  await page.reload(); await page.locator("#tour-phone").waitFor(); await page.waitForTimeout(1200);
+  await expect(page.locator(".driver-popover")).toHaveCount(0);
+  await page.getByRole("button", { name: "Guide" }).click();
+  await expect(page.locator(".driver-popover")).toBeVisible();
 });
 
 test("sandbox recomputes: DND silences the night, following the cricket team adds cross-sport alerts", async ({ page }) => {
@@ -81,30 +130,39 @@ test("no API key reaches the client bundle", async ({ page }) => {
 test("reduced motion removes alert animation", async ({ browser }) => {
   const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1300, height: 1000 } });
   const page = await ctx.newPage();
-  await open(page); await seek(page, 665);
-  const dur = await page.getByRole("alert").first().evaluate((el) => getComputedStyle(el).animationDuration);
+  await open(page); await seek(page, 5075);
+  const dur = await phone(page).getByRole("alert").first().evaluate((el) => getComputedStyle(el).animationDuration);
   expect(parseFloat(dur)).toBeLessThan(0.001);
   await ctx.close();
 });
 
+test("no horizontal scroll at 390 px and the stage stacks", async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage();
+  await open(page);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  const tv = await page.locator("#tour-tv").boundingBox(), ph = await page.locator("#tour-phone").boundingBox();
+  expect(ph!.y).toBeGreaterThan(tv!.y + tv!.height);
+  await ctx.close();
+});
+
 test("no serious or critical accessibility violations on home and sandbox", async ({ page }) => {
-  await open(page); await seek(page, 665);
-  const home = await new AxeBuilder({ page }).disableRules(["color-contrast"]).analyze();
+  await open(page); await seek(page, 5075);
+  const home = await new AxeBuilder({ page }).exclude(".driver-popover").analyze();
   await page.goto("/sandbox"); await page.getByText("Sandbox: a whole final day").waitFor(); await page.waitForTimeout(1500);
-  const sb = await new AxeBuilder({ page }).disableRules(["color-contrast"]).analyze();
+  const sb = await new AxeBuilder({ page }).analyze();
   const bad = [...home.violations, ...sb.violations].filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(bad.map((v) => `${v.id}: ${v.nodes[0]?.target}`)).toEqual([]);
 });
 
 test("visual snapshots @visual", async ({ page }) => {
-  await open(page); await seek(page, 665);
-  await expect(page.getByLabel("Phone", { exact: true })).toHaveScreenshot("phone-t3.png");
-  await page.goto("/sandbox"); await page.getByText("Sandbox: a whole final day").waitFor(); await page.waitForTimeout(1500);
-  await expect(page.getByLabel("Games")).toHaveScreenshot("sandbox-games.png");
+  await open(page); await seek(page, 5075);
+  await expect(phone(page)).toHaveScreenshot("phone-t2.png");
 });
 
 test("footer credits the data sources", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("contentinfo")).toContainText("StatsBomb Open Data");
   await expect(page.getByRole("contentinfo")).toContainText("Cricsheet");
+  await expect(page.getByRole("contentinfo")).toContainText("No footage hosted");
 });

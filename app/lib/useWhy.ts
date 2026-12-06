@@ -7,6 +7,7 @@ import type { WhyIn } from "./whyText";
 export const toWhyIn = (d: Decision): WhyIn => ({
   tier: Math.max(1, d.tier), trigger: String(d.triggerType), stake: Math.min(5, d.parts.stake), imminence: d.parts.imminence,
   catchability: d.parts.catchability, bid: Math.min(10, d.bid), price: Math.min(10, d.price), now: d.copyKey.endsWith(".now"),
+  declared: !!d.declared, lookUp: !!d.lookUp,
 });
 
 /** The "Why?" explanation: the server's reply (LLM or template, spoiler-guarded there), else the local template lines. */

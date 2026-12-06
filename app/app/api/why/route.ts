@@ -18,7 +18,10 @@ export async function POST(req: Request) {
       // spoiler guard: rule check first, LLM check second; any failure falls back to the template
       if (whySafe(out.text)) {
         const chk = await groqJson(SPOILER_CHECK_V1.system, out.text, checkSchema, SPOILER_CHECK_V1.maxTokens);
-        if (!chk.reveals_outcome) return Response.json({ source: "llm", prompt: WHY_V1.version, text: out.text });
+        // the opt-in / look-up reason is the decision's actual cause: guarantee it is stated even if the model drops it
+        const lead = w.declared && !/asked|set.?piece/i.test(out.text) ? "You asked to be called for set pieces. "
+          : w.lookUp && !/already watching|your game|look up/i.test(out.text) ? "It is the game you are already watching. " : "";
+        if (!chk.reveals_outcome) return Response.json({ source: "llm", prompt: WHY_V1.version, text: lead + out.text });
       }
     } catch { /* template below */ }
   }

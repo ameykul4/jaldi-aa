@@ -31,7 +31,7 @@ export function Row({ d }: { d: Decision }) {
       <button className="flex w-full items-baseline gap-2 text-left" aria-expanded={open} onClick={() => setOpen(!open)}>
         <span className="text-dim tabular-nums">{fmt(d.t)}</span>
         <span className="flex-1">{d.copySlots.home ?? ""} v {d.copySlots.away ?? ""} · {String(d.triggerType).replace(/_/g, " ")}</span>
-        <span style={{ color: d.tier ? `var(--t${d.tier})` : "var(--c-dim)" }}>{label}</span>
+        <span style={{ color: d.tier ? `var(--t${d.tier}-text)` : "var(--c-dim)" }}>{label}</span>
       </button>
       {open && (<div className="pl-1"><Bars d={d} />
         {d.tier > 0 && <p className="mt-1 text-xs text-chalk" aria-live="polite">{why.source === "loading" ? "…" : why.lines.join(" ")}{why.source === "llm" && <span className="text-dim"> (written by the language model, rule-checked)</span>}</p>}</div>)}
