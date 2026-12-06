@@ -26,7 +26,7 @@
 | 13 | Story mode (Acts 0–3) | ✅ done (checked in a real browser) | 2026-12-06 | slice-13 |
 | 14 | Sandbox & secondary features | ✅ done (voice input untested in a real browser: headless has no mic) | 2026-12-06 | slice-14 |
 | 15 | Quality: tests, perf, a11y | ✅ done (real-device fps still to be measured by the human; LCP 2.8 s on simulated slow mobile) | 2026-12-06 | slice-15 |
-| 16 | Deploy | ⬜ | | |
+| 16 | Deploy | ⛔ blocked: Vercel CLI not logged in (`vercel login`), Groq key expired | | |
 | 17 | README, diagrams, video, note, submission | 🟨 drafted (waits on live URL, video recording, interviews) | 2026-12-06 | |
 
 Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
