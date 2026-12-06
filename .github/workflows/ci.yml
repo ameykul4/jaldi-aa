@@ -20,3 +20,5 @@ jobs:
       - run: npm run lint --workspaces --if-present
       - run: npm test --workspaces --if-present
       - run: npm run build -w app
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e -w app

@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "echo \"no app tests yet\""
+    "test": "echo \"app tests run as e2e: npm run e2e -w app\"",
+    "e2e": "playwright test --grep-invert @visual",
+    "e2e:visual": "playwright test --update-snapshots"
   },
   "dependencies": {
     "@jaldi/engine": "^0.1.0",
@@ -21,6 +23,8 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.55.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",

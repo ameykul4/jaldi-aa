@@ -37,3 +37,8 @@ body {
 @keyframes siren { 0%,100% { opacity: 0.2; } 50% { opacity: 0.85; } }
 @keyframes tune-static { 0% { opacity: 0.9; } 100% { opacity: 0; } }
 @keyframes rise { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* CLAUDE.md §7: honour prefers-reduced-motion. State changes still happen; the movement does not. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

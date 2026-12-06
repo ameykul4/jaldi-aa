@@ -25,7 +25,7 @@
 | 12 | LLM services | ✅ done on fallbacks (Groq key expired: LLM path untested; rules/template path evaluated) | 2026-12-06 | slice-12 |
 | 13 | Story mode (Acts 0–3) | ✅ done (checked in a real browser) | 2026-12-06 | slice-13 |
 | 14 | Sandbox & secondary features | ✅ done (voice input untested in a real browser: headless has no mic) | 2026-12-06 | slice-14 |
-| 15 | Quality: tests, perf, a11y | ⬜ | | |
+| 15 | Quality: tests, perf, a11y | ✅ done (real-device fps still to be measured by the human; LCP 2.8 s on simulated slow mobile) | 2026-12-06 | slice-15 |
 | 16 | Deploy | ⬜ | | |
 | 17 | README, diagrams, video, note, submission | ⬜ | | |
 
@@ -138,6 +138,7 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 
 ---
 | 2026-12-06 | CR-1 phase B1 + D1/D2/D3 build: (B1) `app/scripts/check_links.mts` prints the real-moment links from the app's own code: goals 11' → t=791, 47' → t=3169, 50' → t=3315 (second half = p2_start 3011 + period time − 10 s; the 11' link is first-half start offset + 660.5 − 10); a free kick that was never taken gets no link. **Human to spot-check these three.** (D1) Preferences box with Web Speech voice input (hidden if unsupported), rule-parse fallback, `/api/profile-parse` source shown ('read by rules' vs 'read by the language model'); rule parser fixed so 'Germany fan, hate Spain' no longer marks Germany a rival (clause-scoped hate words; evals 18→20/22); `/api/why` wired into the Why sheet and X-ray with the local template as fallback; story flavour generator `app/scripts/gen-story-texts.mts` + prompt `story.v1` (key expired, so `story_texts.json` is source=template). (D2) Story Acts 0–3 checked in a real browser against the engine and backtest.json. (D3) X-ray panel (bid vs price bars, held-back reason, Why), learning loop (Worth it / Too much / Call me more → `updateMultiplier` → profile.priceMultiplier → worker replay; effect shown), sandbox page `/sandbox`: 9 real PL games from the final day 2015/16 on the main thread (whole-night recompute ≈0.3 s), who-you-are controls (team, mode, source, DND, tiers, budget, cricket follow), cricket-lite channel with rule triggers only (milestone_near, last_over_close, within_one_hit) and a cross-sport alert. Disclosures: cricket ball times are synthetic (Cricsheet has none) and the chase is shifted by `CRICKET_SHIFT_S` = 1400 s so its closing overs overlap the football; cricket heat counts from over 17 only (earlier version fired 'peak' alerts at ball 1 because chase heat starts high); PL table stake bands are illustrative; sandbox goal_now alerts have no table-swing term. | CR-1 | Assistant | app/components/{Xray,ProfilePanel,sandbox/Sandbox}.tsx, app/lib/{sandbox,useWhy,store,profileParse}.ts, app/scripts/{check_links,check_sandbox,check_slice14,check_story,gen-story-texts}, pipeline report/ruff fixes |
+| 2026-12-06 | Slice 15 quality: Playwright e2e suite `app/tests/smoke.spec.ts` (11 tests, all pass locally on the production build with the LLM forced off): story keyboard nav + Act 3 reads backtest.json; T3 alert + real-moment link; Without/With Jaldi Aa; channel switch + X-ray; learning loop; preferences box on rules fallback; sandbox DND + cross-sport; API fallbacks + input validation (400 on over-long input); no key in the client bundle; reduced motion; axe a11y (no serious/critical; colour-contrast rule covered by Lighthouse instead); visual snapshots (@visual, local only: platform-specific, not run in CI). CI runs `npm run e2e -w app`. Found and fixed: no `prefers-reduced-motion` handling in CSS (added), nested `<li>` in the sandbox, rule-parser rival bug. Default TV changed to 2D on screens < 900 px, weak devices and data-saver (3D stays one tap away): Lighthouse mobile performance 43 → 91. | Slice 15 | Assistant | app/tests, app/playwright.config.ts, .github/workflows, app/components/tv/Tv.tsx, app/app/globals.css |
 
 ## 5. Numbers registry (computed only)
 
@@ -206,6 +207,10 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 
 ---
 | Sandbox night, Arsenal + Gujarat Titans fan, busy, OTT (real PL final day + cricket-lite) | 5 alerts (T1 2, T2 2, T3 1); 3 without the cricket follow; 0 with DND; after one 'Too much' tap (price ×1.15) 4 alerts | `app/scripts/check_sandbox.mts`, `app/scripts/check_slice14.mjs` | cr1 | 2026-12-06 |
+| Lighthouse 12 (mobile emulation, simulated 4G + 4x CPU slowdown), production build, home | performance 91, accessibility 100, best-practices 100, SEO 100; FCP 0.8 s, LCP 2.8 s (above the 2.5 s budget), TBT 210 ms, CLS 0 (before the 2D-on-small-screens default: performance 43, LCP 7.5 s, TBT 2.5 s) | `npx lighthouse@12` (manual, localhost) | cr1 | 2026-12-06 |
+| Lighthouse, sandbox page (before the 2D change, unaffected by it) | performance 77, accessibility 100, best-practices 100, SEO 100; FCP 0.8 s, LCP 4.2 s | same | cr1 | 2026-12-06 |
+| JS size, production build (gzip) | initial JS referenced by the home HTML 233 KB; all chunks 476 KB including the lazy three.js chunk (224.6 KB); budget 1.5 MB | `.next/static/chunks` gzip scan (python one-liner in the Slice 15 session) | cr1 | 2026-12-06 |
+| Secret scan | GROQ key value found in 0 files under app/.next and 0 tracked files | grep of the key value (not printed) | cr1 | 2026-12-06 |
 
 ## 6. Sources (for README / note / claims)
 

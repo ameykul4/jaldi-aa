@@ -20,7 +20,11 @@ function onFrame() {
 function webglOk(): boolean {
   try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") ?? c.getContext("webgl")); } catch { return false; }
 }
-const weak = () => { const n = navigator as Navigator & { deviceMemory?: number }; return (n.hardwareConcurrency ?? 4) < 4 || (n.deviceMemory ?? 8) < 3; };
+// 3D is the default only on a wide screen with capable hardware and no data-saver; phones and weak devices start in 2D (the toggle stays).
+const weak = () => {
+  const n = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+  return (n.hardwareConcurrency ?? 4) < 4 || (n.deviceMemory ?? 8) < 3 || n.connection?.saveData === true || window.innerWidth < 900;
+};
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function Tv({ data }: { data: DemoData }) {

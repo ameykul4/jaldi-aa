@@ -1,7 +1,7 @@
 "use client";
 import type { Context, Decision, FanProfile } from "@jaldi/engine";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { cricketBall, cricketHeat, loadSandbox, runNight, sbHeat, sbMinute, sbScore, type SandboxData } from "../../lib/sandbox";
 import { PROFILE } from "../../lib/profile";
 import { useScene } from "../../lib/store";
@@ -86,12 +86,12 @@ function Body({ data }: { data: SandboxData }) {
           {baseline && <p className="text-xs text-chalk" aria-live="polite">At your learned price ×{profile.priceMultiplier.toFixed(2)}: {result.alerts.length} alerts. Before you taught it: {baseline.alerts.length}.</p>}
           {shown.length === 0 && <p className="py-2 text-sm text-dim">Silence is the default. Nothing has earned an interruption yet.</p>}
           <ul>{[...shown].reverse().map((a: Decision) => (
-            <li key={`${a.momentId}-${a.t}`}><Row d={a} />
-              <div className="flex gap-1 pb-2 pl-1 text-[11px]">{feedbackLog.some((f) => f.momentId === a.momentId) ? <span className="text-dim">Noted.</span> : (<>
+            <Fragment key={`${a.momentId}-${a.t}`}><Row d={a} />
+              <li className="flex list-none gap-1 pb-2 pl-1 text-[11px]">{feedbackLog.some((f) => f.momentId === a.momentId) ? <span className="text-dim">Noted.</span> : (<>
                 <button className="rounded-[var(--r-chip)] border border-line px-2 py-0.5" onClick={() => giveFeedback(a.momentId, "not_worth_it")}>Too much</button>
                 <button className="rounded-[var(--r-chip)] border border-line px-2 py-0.5" onClick={() => giveFeedback(a.momentId, "should_have_called")}>Call me more</button>
-                <button className="rounded-[var(--r-chip)] border border-line px-2 py-0.5" onClick={() => giveFeedback(a.momentId, "worth_it")}>Worth it</button></>)}</div>
-            </li>))}</ul>
+                <button className="rounded-[var(--r-chip)] border border-line px-2 py-0.5" onClick={() => giveFeedback(a.momentId, "worth_it")}>Worth it</button></>)}</li>
+            </Fragment>))}</ul>
         </section>
         <section aria-label="X-ray: what the engine weighed" className="rounded-[var(--r-card)] border border-line bg-surface p-3">
           <h2 className="display text-xl">X-ray</h2><p className="text-xs text-dim">The last moments it weighed before this time, including the ones it let go.</p>
