@@ -16,7 +16,7 @@ interface Timeline {
 }
 const load = (f: string) => JSON.parse(readFileSync(join(DATA, f), "utf8"));
 
-describe.skipIf(!have)("engine on the real Group E night (provisional config)", () => {
+describe.skipIf(!have)("engine on the real Group E night (calibrated config)", () => {
   const tls: Timeline[] = have ? [load("ch1_signals.json"), load("ch2_signals.json")] : [];
   const table = have ? load("group_e_table.json") : null;
   const frameAt = (tl: Timeline, w: number): SignalFrame => ({

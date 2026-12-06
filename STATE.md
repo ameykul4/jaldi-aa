@@ -2,7 +2,7 @@
 
 > This file is the human's proof of truth. It records every locked decision, every on-the-spot change, current status, computed numbers and sources.
 > **Rule:** if this file and any other doc disagree, this file wins. Never delete history — supersede it in the change log.
-> Last updated: 2026-12-06 (Slice 8 complete)
+> Last updated: 2026-12-06 (Slice 9 complete)
 
 ---
 
@@ -19,7 +19,7 @@
 | 6 | Decision engine | ✅ done (thresholds provisional until Slice 7) | 2026-12-06 | slice-6 |
 | 7 | Backtest & evaluation | ✅ done (modest absolute numbers, reported honestly) | 2026-12-06 | slice-7 |
 | 8 | Design system & visual direction | ✅ done (voice line TBD; no visual screenshot review yet) | 2026-12-06 | slice-8 |
-| 9 | App shell & scene | ⬜ | | |
+| 9 | App shell & scene | ✅ done (TV and phone are placeholders until Slices 10–11) | 2026-12-06 | slice-9 |
 | 10 | 3D data-broadcast TV | ⬜ | | |
 | 11 | Phone & alerts | ⬜ | | |
 | 12 | LLM services | ⬜ | | |
@@ -126,6 +126,7 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 | 2026-12-06 | Slice 6 built: pure TS engine (`packages/engine`): PersonalLeverage × Imminence × Catchability bid; price = (mode base + stay term + recency + budget pressure) × learned multiplier; tiers by margin; guardrails in fixed order (dnd, stay, threshold, asleep/meeting rules, repeat, hysteresis, cooldown, budget); 1.5 s collision window held in state; learning update. Two design bugs found by scenario tests and fixed in the engine: (1) 'stay' is checked before 'threshold' so the watched game is always labelled stay; (2) a 'peak' candidate is not generated when the frame already carries a trigger, and any alert in the same match within the moment window (120 s) counts as a repeat. Per-match budget pressure added to price after the real-data replay showed the 3-alert match budget being spent on early low-value alerts. **All thresholds/base prices in `config.ts` are PROVISIONAL and are calibrated on validation matches in Slice 7.** Added optional Decision field `haptic` (meeting mode) and suppression reason `hysteresis` beyond the PLAN's enum. | Slice 6 | Assistant | packages/engine/** |
 | 2026-12-06 | Slice 7 built: backtest data prep (265 timelines: 150 validation, 115 test; 14 simultaneous group-final nights), engine runner, calibration grid on VALIDATION only (54 configs; objective best F1 s.t. ≤3 alerts/match), one-shot test evaluation with night-level bootstrap CIs (seed 42). Engine `DEFAULT_CONFIG` updated to calibrated values; scenario tests now use a pinned fixture config in tests/helpers.ts so they stay deterministic. matchLevRef winner sits at the grid's upper edge (not explored further). tableLevRef not calibratable on club data, stays provisional. .gitignore: pipeline/data/backtest/. | Slice 7 | Assistant | packages/engine/{scripts,src/config.ts,tests}, pipeline/jaldi/backtest, pipeline/reports/07_*, app/public/data/backtest.json |
 | 2026-12-06 | Slice 8 built: tokens (app/styles/tokens.css), tier spec + sticker mapping (app/lib/tiers.ts), 7 original SVG stickers, /styleguide route, design-system.md, ATTRIBUTION.md, computed contrast table. Decisions: fonts Big Shoulders (display) + Hanken Grotesk (UI); stickers are static SVG with CSS motion (not Rive/Lottie); sound is Web Audio synthesis, no audio files; the 'Jaldi aa!' voice line is TBD (needs human recording or licensed TTS). Tier haptic patterns are design choices, not measured. | Slice 8 | Assistant | app/**, docs/design, ATTRIBUTION.md |
+| 2026-12-06 | Slice 9 built: zod-validated data loader, Zustand master clock (play/pause/speed/seek), engine in a Web Worker (forward seeks continue, backward seeks replay deterministically from 0), channel ticker with heat, live Group E table (pre-round points/GD/GF + live scores, P(top 2) from the Monte Carlo), timeline with goal and alert markers, error boundaries, loading/error states. Ticker heat = imminence × min(1, max team leverage / 0.04), thresholds 0.08/0.25/0.5 (display heuristic, not a model output). Live table order: points, GD, GF (head-to-head not applied in the live display). Playwright added as an app dev dependency. | Slice 9 | Assistant | app/{lib,workers,components,scripts}, next.config.ts |
 | 2026-12-05 | Task runner = **Makefile** (`just` not installed; PLAN allows either) | Tooling reality | Claude | Makefile |
 | 2026-12-06 | New process rule: after every slice, run a **genuine end-to-end verification** (real data/real run, not only unit tests) and show the output. Quoted: "after evrey single slice a test case is run a genuine one to see things are working fine". | Human | Human | STATE, CLAUDE.md §10 |
 
@@ -178,6 +179,7 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 | Engine tests / guardrails branch coverage | 49 passing (S1–S11 scenarios, guardrail branches, 6 property tests) / 100% | `npm test -w @jaldi/engine` | slice-6 | 2026-12-06 |
 | PROVISIONAL-config replay, busy Japan fan, Group E night | 6 alerts from 215 trigger candidates (not a result: thresholds uncalibrated) | `tests/real_data.test.ts` | slice-6 | 2026-12-06 |
 | Contrast: chalk/night, dim/night, T1/T2/T3 on raised | 17.46, 7.01, 8.55 / 9.50 / 5.00 :1 (T0 on night 3.49, non-text only) | inline script, output docs/design/contrast.txt | slice-8 | 2026-12-06 |
+| Slice 9 real-browser check (built app, real data, worker) | w=700: Spain 7 pts 98% top-2, 3 alerts; w=3400 ticker CH2 'warm'; w=6700: JPN 2–1 ESP, table Japan 6 pts 95% / Spain 4 / Germany 4 / Costa Rica 0%; backward seek resets alerts; 0 page errors | `app/scripts/check_scene.mjs` | slice-9 | 2026-12-06 |
 | Raw data on disk | 5.1 GB | `du -sh pipeline/data/raw` | slice-1 | 2026-12-06 |
 | Validation (150 matches): Jaldi calibrated vs every-event | alerts/match 2.62 vs 6.20; precision 0.130 vs 0.024; recall 0.081 vs 0.044 | `scripts/backtest.ts calibrate` | slice-7 | 2026-12-06 |
 | Test, 14 nights, office persona: Jaldi vs every-event | alerts/match 2.51 vs 2.61; precision 0.039 vs 0.021; recall 0.065 vs 0.043; outcome-revealing 0 vs 0.808 | `scripts/backtest.ts test` (CIs in pipeline/reports/07_backtest.md) | slice-7 | 2026-12-06 |
@@ -239,3 +241,4 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 | 3D performance on low-end devices | Lazy-load 3D, 2D fallback, perf budget |
 | LLM outage during review | Cached responses + preset fallback |
 | Footage rights | Deep links only, official sources only |
+- **Calibrated config emits T3 'JALDI AA' at 1:36 of Japan–Spain** (bid 0.70 vs price 0.05, a peak with no trigger). T3 rarity was not part of the calibration objective. Any retune must be done on validation matches, not by hand on the demo night. Revisit before Slice 13 (story mode).

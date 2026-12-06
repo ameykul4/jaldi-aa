@@ -1,7 +1,10 @@
+import { Scene } from "../components/Scene";
+
 export default function Home() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-black text-white">
-      <h1 className="text-4xl font-bold tracking-tight">Jaldi Aa — coming soon</h1>
+    <main className="flex-1">
+      <h1 className="sr-only">Jaldi Aa match night</h1>
+      <Scene />
     </main>
   );
 }
