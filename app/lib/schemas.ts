@@ -3,8 +3,9 @@ import { z } from "zod";
 const team = z.object({ id: z.number(), name: z.string() });
 const trigger = z.object({
   w: z.number(),
-  type: z.enum(["penalty_awarded", "free_kick_danger", "corner_awarded", "red_card", "stoppage_close_game", "fast_transition", "sustained_pressure"]),
+  type: z.enum(["penalty_awarded", "free_kick_danger", "corner_awarded", "red_card", "stoppage_close_game", "fast_transition", "sustained_pressure", "goal_now", "penalty_kick_now"]),
   team: z.enum(["home", "away", "both"]),
+  p_goal: z.number().optional(), lev: z.number().optional(), hs: z.boolean().optional(), kick_w: z.number().nullable().optional(),
 });
 const pair = z.tuple([z.number(), z.number()]);
 
@@ -63,3 +64,17 @@ export const threeSixtySchema = z.object({
   ball: z.array(z.tuple([z.number(), z.number(), z.number(), z.number(), z.number(), z.number(), z.number(), z.number()])),
 });
 export type ThreeSixty = z.infer<typeof threeSixtySchema>;
+
+const sysStats = z.object({
+  alerts_per_match: z.number(), precision: z.number().nullable(), recall_in_advance: z.number(), recall_before_screen: z.number(),
+  silent_share: z.number(), outcome_revealing_share: z.number(), tiers: z.array(z.number()),
+  ci95: z.record(z.string(), z.tuple([z.number().nullable(), z.number().nullable()])),
+}).passthrough();
+export const backtestSchema = z.object({
+  n_nights: z.number(), groups: z.record(z.string(), sysStats),
+  lift: z.record(z.string(), z.record(z.string(), z.number().nullable())),
+  chosen: z.record(z.string(), z.number()),
+}).passthrough();
+export type Backtest = z.infer<typeof backtestSchema>;
+
+export const storyTextsSchema = z.object({ source: z.string(), flavour: z.record(z.string(), z.string()) });

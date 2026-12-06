@@ -1,7 +1,7 @@
 "use client";
 import type { Decision } from "@jaldi/engine";
 import { useEffect, useState } from "react";
-import { chOf, copyFor, DISPLAY_S, genericFeed, realMomentUrl, TIER_LABEL, whyTemplate } from "../../lib/alerts";
+import { chOf, copyFor, DISPLAY_S, genericFeed, momentTime, realMomentUrl, TIER_LABEL, whyTemplate } from "../../lib/alerts";
 import type { DemoData } from "../../lib/loader";
 import { PROFILE } from "../../lib/profile";
 import { chime, sting, voice } from "../../lib/sound";
@@ -44,7 +44,8 @@ function AlertLayer({ d, data }: { d: Decision; data: DemoData }) {
   const { data: d360 } = use360();
   const [why, setWhy] = useState(false);
   const copy = copyFor(d), target = chOf(d.matchId, data.ch1.match_id), tl = target === "ch1" ? data.ch1 : data.ch2;
-  const url = realMomentUrl(target, tl, data.video, d.t);
+  const mw = momentTime(d, tl); // the real moment, never the alert time; null if it never happened
+  const url = mw === null ? null : realMomentUrl(target, tl, data.video, mw);
   const delay = PROFILE.streamDelayS.ott, remaining = delay - (w - d.t);
   const go = () => { setChannel(target); dismiss(d.momentId); };
   const tierName = `T${d.tier}`;
@@ -70,7 +71,7 @@ function AlertLayer({ d, data }: { d: Decision; data: DemoData }) {
       {d.tier === 3 && <p className="mt-1 text-center text-xs text-dim" aria-live="polite">Caption: “Jaldi aa!”</p>}
       <div className="mt-3 flex flex-wrap gap-2">
         {d.tier > 1 && <button className={btn} style={{ background: `var(--t${d.tier})`, color: `var(--t${d.tier}-ink)` }} onClick={go}>{d.tier === 3 ? "Take me there" : `Switch to CH${target === "ch1" ? 1 : 2}`}</button>}
-        {d.tier > 1 && (url
+        {d.tier > 1 && mw !== null && (url
           ? <a className={`${btn} border border-line`} href={url} target="_blank" rel="noopener noreferrer">Watch the real moment</a>
           : <span className={`${btn} border border-line text-dim`} aria-disabled title="Official highlights link pending verification">Official highlights: link pending</span>)}
         <button className={`${btn} border border-line`} onClick={() => setWhy(!why)} aria-expanded={why}>Why?</button>
@@ -114,6 +115,7 @@ export function Phone({ data }: { data: DemoData }) {
         {active && <AlertLayer key={active.momentId} d={active} data={data} />}
         {generic.length > 0 && (
           <ul className="absolute inset-x-2 top-12 space-y-1" aria-label="Notifications without Jaldi Aa">
+            <li className="px-1 text-[10px] text-dim">Illustrative delays: 20 s, 30 s, 40 s after the event</li>
             {generic.map((g) => <li key={g.key} className="rounded-xl bg-[#2b2f36] px-3 py-2 text-xs text-[#c9ced6]"><b>{g.app}</b><br />{g.text}</li>)}
           </ul>)}
         {withJaldi && !active && mode !== "asleep" && <p className="absolute inset-x-0 bottom-4 text-center text-xs text-dim">Quiet. Nothing worth your attention.</p>}

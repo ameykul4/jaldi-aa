@@ -20,8 +20,9 @@
     "leverage": {"type": "array", "items": {"type": "array", "items": {"type": "number", "minimum": 0}, "minItems": 2, "maxItems": 2}},
     "confidence": {"type": "array", "items": {"type": "number", "minimum": 0, "maximum": 1}},
     "triggers": {"type": "array", "items": {"type": "object", "required": ["w", "type", "team"],
-      "properties": {"type": {"enum": ["penalty_awarded", "free_kick_danger", "corner_awarded", "red_card", "stoppage_close_game", "fast_transition", "sustained_pressure"]},
-                     "team": {"enum": ["home", "away", "both"]}}}},
+      "properties": {"type": {"enum": ["penalty_awarded", "free_kick_danger", "corner_awarded", "red_card", "stoppage_close_game", "fast_transition", "sustained_pressure", "goal_now", "penalty_kick_now"]},
+                     "team": {"enum": ["home", "away", "both"]},
+                     "p_goal": {"type": "number"}, "lev": {"type": "number"}, "hs": {"type": "boolean"}, "kick_w": {"type": ["number", "null"]}}}},
     "moments": {"type": "array", "items": {"type": "object", "required": ["w", "type", "team", "minute", "period", "tp"]}}
   }
 }

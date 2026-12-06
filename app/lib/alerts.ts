@@ -1,6 +1,23 @@
 import type { Decision } from "@jaldi/engine";
 import type { Timeline, VideoMap } from "./schemas";
 
+const MOMENT_WINDOW_S = 120;
+const REAL_MOMENTS = new Set(["goal", "own_goal", "red_card", "big_chance"]);
+
+/**
+ * The wall time of the REAL moment an alert was about (never the alert time), or null if the moment did not happen.
+ * Set pieces: the kick. Post-event alerts: the event itself. Pressure/peak alerts: the next real moment within 120 s.
+ */
+export function momentTime(d: Decision, tl: Timeline): number | null {
+  const trig = tl.triggers.find((t) => `${tl.match_id}:${t.type}:${t.team}:${Math.round(t.w)}` === d.momentId);
+  if (trig) {
+    if (trig.type === "goal_now" || trig.type === "penalty_kick_now" || trig.type === "red_card") return trig.w;
+    if (trig.type === "corner_awarded" || trig.type === "free_kick_danger" || trig.type === "penalty_awarded") return trig.kick_w ?? null;
+  }
+  const next = tl.moments.filter((m) => REAL_MOMENTS.has(m.type) && m.w >= d.t && m.w - d.t <= MOMENT_WINDOW_S).sort((a, b) => a.w - b.w)[0];
+  return next ? next.w : null;
+}
+
 /** Official FIFA+ highlights page for Costa Rica v Germany. null until the human verifies the URL (STATE Q4). */
 export const FIFA_PLUS_CRC_GER: string | null = null;
 export const FIFA_PLUS_JPN_ESP = "https://www.plus.fifa.com/en/content/b410c3ac-7de7-456c-91a4-38d37bd2a2a4";
@@ -10,7 +27,7 @@ export const TIER_LABEL = ["Quiet", "Nazar rakh", "Switch kar", "JALDI AA"];
 
 const SITUATION: Record<string, string> = {
   penalty_awarded: "penalty awarded", corner_awarded: "corner coming", free_kick_danger: "dangerous free kick", red_card: "red card",
-  stoppage_close_game: "stoppage time, one goal in it", fast_transition: "counter-attack building", sustained_pressure: "pressure building", peak: "the game is heating up",
+  stoppage_close_game: "stoppage time in a close game", fast_transition: "counter-attack building", sustained_pressure: "pressure building", goal_now: "something big just happened", penalty_kick_now: "a penalty is being taken", peak: "the game is heating up",
 };
 
 export interface AlertCopy { title: string; line: string; match: string; now: boolean }
@@ -61,4 +78,12 @@ export function genericFeed(tls: Timeline[], w: number): Generic[] {
     all.push({ app, w: m.w + GENERIC_LAG_S[app]!, key: `${tl.match_id}-${m.w}`, text: `${m.type === "red_card" ? "Red card" : "Goal"}. ${tl.home.name} ${h}–${a} ${tl.away.name} (${m.minute}′)` });
   }));
   return all.filter((g) => g.w <= w).sort((x, y) => y.w - x.w).slice(0, 3);
+}
+
+/** Number of generic-app notifications that have arrived by wall time w (both matches, all goals and red cards). */
+export function genericCount(tls: Timeline[], w: number): number {
+  const apps = Object.keys(GENERIC_LAG_S);
+  let n = 0;
+  tls.forEach((tl) => tl.moments.filter((m) => m.type === "goal" || m.type === "own_goal" || m.type === "red_card").forEach((m, k) => { if (m.w + GENERIC_LAG_S[apps[(k + tl.match_id) % 3]!]! <= w) n++; }));
+  return n;
 }

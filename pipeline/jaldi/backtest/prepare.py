@@ -22,14 +22,17 @@ from jaldi.table.timeline import build_table_timeline
 
 OUT = ROOT / "data" / "backtest"
 STEP = 2
-TOURNAMENTS = {"WC22": (43, 106), "EURO24": (55, 282)}
+# (competition_id, season_id, role). "test" = held-out (evaluated once); "tourval" = tournament validation (calibration).
+TOURNAMENTS = {"WC22": (43, 106, "test"), "EURO24": (55, 282, "test"), "WC18": (43, 3, "tourval"), "EURO20": (55, 43, "tourval"),
+               "AFCON23": (1267, 107, "tourval"), "COPA24": (223, 282, "tourval")}
 N_VAL = 150
 SEED = 42
 
 
 def groups_and_nights(reg: pd.DataFrame) -> list[dict[str, Any]]:
     nights = []
-    for name, (cid, sid) in TOURNAMENTS.items():
+    skipped: list[str] = []
+    for name, (cid, sid, role) in TOURNAMENTS.items():
         g = reg[(reg.competition_id == cid) & (reg.season_id == sid) & (reg.stage == "Group Stage")]
         parent: dict[str, str] = {}
 
@@ -45,12 +48,15 @@ def groups_and_nights(reg: pd.DataFrame) -> list[dict[str, Any]]:
         for key, grp in g.groupby(root):
             grp = grp.sort_values(["match_date", "kick_off"])
             final2, earlier = grp.tail(2), grp.iloc[:-2]
-            assert final2.match_date.nunique() == 1, f"{name} {key}: final matches on different dates"
+            if final2.match_date.nunique() != 1 or len(grp) != 6:
+                skipped.append(f"{name} {key}: final matches on different dates or group size {len(grp)}")
+                continue
             teams = sorted(set(grp.home) | set(grp.away))
-            nights.append({"night_id": f"{name}_{'-'.join(t[:3] for t in teams)}", "tournament": name, "teams": teams,
+            nights.append({"night_id": f"{name}_{'-'.join(t[:3] for t in teams)}", "tournament": name, "role": role, "teams": teams,
                            "match_ids": [int(m) for m in final2.match_id],
                            "kick_offs_recorded": final2.kick_off.tolist(),
                            "earlier": earlier[["home", "away", "home_score", "away_score"]].to_dict("records")})
+    print("skipped groups:", skipped)
     return nights
 
 
@@ -79,7 +85,7 @@ def night_job(night: dict[str, Any]) -> str:
     table["pre_round"] = {"points": pts.tolist(), "gd": gd.tolist(), "gf": gf.tolist()}
     (OUT / "nights").mkdir(parents=True, exist_ok=True)
     (OUT / "nights" / f"{night['night_id']}.json").write_text(
-        json.dumps({**{k: night[k] for k in ("night_id", "tournament", "teams", "match_ids", "kick_offs_recorded")},
+        json.dumps({**{k: night[k] for k in ("night_id", "tournament", "role", "teams", "match_ids", "kick_offs_recorded")},
                     "table": {k: table[k] for k in ("teams", "step_s", "p_rank_le", "stake", "table_leverage", "n_sims", "seed")}},
                    separators=(",", ":")))
     return str(night["night_id"])
@@ -88,18 +94,15 @@ def night_job(night: dict[str, Any]) -> str:
 def main() -> None:
     reg = pd.read_csv(ROOT / "data" / "match_registry.csv")
     test_ids = reg[reg.in_test].match_id.astype(int).tolist()
-    train = reg[reg.split == "train"].match_id.astype(int).to_numpy()
-    folds = fold_assign(train)
-    val_pool = np.array([m for m in train if folds[int(m)] == 0])
-    rng = np.random.default_rng(SEED)
-    rng.shuffle(val_pool)
-    val_ids = [int(m) for m in val_pool[:N_VAL]]
-    jobs = [(m, "test") for m in test_ids] + [(m, "val") for m in val_ids]
+    tv_ids = reg[reg.split == "tourval"].match_id.astype(int).tolist()
+    jobs = [(m, "test") for m in test_ids] + [(m, "tourval") for m in tv_ids]
     with ProcessPoolExecutor(6) as ex:
         done = list(ex.map(timeline_job, jobs, chunksize=4))
-    print("timelines:", len(done), "(test", len(test_ids), "val", len(val_ids), ")")
+    print("timelines:", len(done), "(test", len(test_ids), "tourval", len(tv_ids), ")")
     nights = groups_and_nights(reg)
     with ProcessPoolExecutor(6) as ex:
         out = list(ex.map(night_job, nights))
-    print("nights:", len(out))
-    (OUT / "index.json").write_text(json.dumps({"test": test_ids, "val": val_ids, "nights": [n["night_id"] for n in nights]}))
+    print("nights:", len(out), {r: sum(1 for n in nights if n["role"] == r) for r in ("test", "tourval")})
+    (OUT / "index.json").write_text(json.dumps({"test": test_ids, "tourval": tv_ids,
+                                                "nights_test": [n["night_id"] for n in nights if n["role"] == "test"],
+                                                "nights_tourval": [n["night_id"] for n in nights if n["role"] == "tourval"]}))

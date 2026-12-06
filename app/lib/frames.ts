@@ -4,6 +4,12 @@ import type { GroupTable, Timeline } from "./schemas";
 export const TEAMS = ["Japan", "Spain", "Costa Rica", "Germany"] as const;
 const idx = (tl: Timeline, w: number) => Math.max(0, Math.min(Math.floor(w), tl.imminence.length - 1));
 
+/** |change in P(qualify)| per team in the 2 s either side of a goal, from the Monte Carlo table timeline. */
+function swingAround(table: GroupTable, w: number): Record<string, number> {
+  const n = table.stake.length, a = table.stake[Math.max(0, Math.floor(w) - 2)]!, b = table.stake[Math.min(n - 1, Math.floor(w) + 2)]!;
+  return Object.fromEntries(TEAMS.map((t, i) => [t, Math.abs(b[i]! - a[i]!)]));
+}
+
 export function frameAt(tl: Timeline, table: GroupTable, w: number): SignalFrame {
   const i = idx(tl, w);
   const ti = Math.max(0, Math.min(Math.floor(w), table.table_leverage.length - 1));
@@ -12,7 +18,11 @@ export function frameAt(tl: Timeline, table: GroupTable, w: number): SignalFrame
     home: { id: tl.home.name, name: tl.home.name }, away: { id: tl.away.name, name: tl.away.name },
     imminence: tl.imminence[i] ?? 0, danger: tl.danger[i] as [number, number], leverage: tl.leverage[i] as [number, number],
     confidence: tl.confidence[i] ?? 1,
-    triggers: tl.triggers.filter((t) => t.w >= Math.floor(w) && t.w < Math.floor(w) + 1).map((t) => ({ type: t.type as TriggerType, team: t.team, w: t.w })),
+    triggers: tl.triggers.filter((t) => t.w >= Math.floor(w) && t.w < Math.floor(w) + 1).map((t) => ({
+      type: t.type as TriggerType, team: t.team, w: t.w,
+      ...(t.p_goal !== undefined ? { pGoal: t.p_goal } : {}), ...(t.lev !== undefined ? { lev: t.lev } : {}), ...(t.hs !== undefined ? { hs: t.hs } : {}),
+      ...(t.type === "goal_now" ? { tableSwing: swingAround(table, t.w) } : {}),
+    })),
     tableLeverage: Object.fromEntries(TEAMS.map((n, k) => [n, table.table_leverage[ti]![k] as number])),
   };
 }

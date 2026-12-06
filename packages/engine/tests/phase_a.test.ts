@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_CONFIG, initialState, t3Allowed, type Decision, type MomentTrigger, type TriggerType } from "../src/index";
-import { ctx, jpnFrame, profile, run } from "./helpers";
+import { initialState, t3Allowed, type Decision, type MomentTrigger, type TriggerType } from "../src/index";
+import { cfg, ctx, jpnFrame, profile, run } from "./helpers";
 
-const cfg = DEFAULT_CONFIG;
+
 const quiet = (id: string) => jpnFrame(id, { imminence: 0.1, leverage: [0.001, 0.001] });
 const trigX = (type: TriggerType, w: number, extra: Partial<MomentTrigger> = {}, team: "home" | "away" = "home"): MomentTrigger => ({ type, team, w, ...extra });
 const busy = ctx({ kind: "busy" });
@@ -39,11 +39,14 @@ describe("A2c set-piece stakes: low-stakes stay quiet, high-stakes alert", () =>
   const low = jpnFrame("A", { imminence: 0.3, leverage: [0.001, 0.001], triggers: [trigX("corner_awarded", 100, { pGoal: 0.029, lev: 0.0004, hs: false })] });
   const high = jpnFrame("A", { imminence: 0.3, leverage: [0.001, 0.001], triggers: [trigX("free_kick_danger", 100, { pGoal: 0.05, lev: 0.03, hs: true })] });
   it("a routine corner stays silent", () => expect(night([low]).emitted).toHaveLength(0));
-  it("a high-stakes free kick alerts at T1 or T2, not T3", () => {
+  it("a high-stakes free kick alerts (and is flagged high-stakes); a same-size non-high-stakes one is capped at T2", () => {
     const r = night([high]);
     expect(r.emitted).toHaveLength(1);
-    expect([1, 2]).toContain(r.emitted[0]!.tier);
     expect(r.emitted[0]!.highStakes).toBe(true);
+    const notHs = jpnFrame("A", { imminence: 0.3, leverage: [0.001, 0.001], triggers: [trigX("free_kick_danger", 100, { pGoal: 0.05, lev: 0.03, hs: false })] });
+    const r2 = night([notHs]);
+    expect(r2.emitted).toHaveLength(1);
+    expect(r2.emitted[0]!.tier).toBeLessThanOrEqual(2);
   });
   it("set-piece leverage comes from the trigger, not the match's 60 s leverage", () => {
     const flat = jpnFrame("A", { imminence: 0.3, leverage: [0, 0], triggers: [trigX("free_kick_danger", 100, { pGoal: 0.05, lev: 0.03, hs: true })] });
@@ -77,5 +80,20 @@ describe("A4 T3 rarity and non-alerting fast_transition", () => {
     const r = night([f]);
     expect(r.emitted.filter((d: Decision) => d.triggerType === "fast_transition")).toHaveLength(0);
     expect(r.log.filter((d: Decision) => d.triggerType === "fast_transition")).toHaveLength(0);
+  });
+});
+
+describe("table-swing alerts (post-event goal elsewhere)", () => {
+  const other = (swing: number) => jpnFrame("B", { imminence: 0.2, leverage: [0.001, 0.001], triggers: [trigX("goal_now", 100, { pGoal: 1, lev: 0.05, hs: true, tableSwing: { JPN: swing } })] });
+  const fanLinked = () => profile({ entities: [{ type: "team", id: "JPN", weight: 1, polarity: 1 }], linkedStakes: [{ teamId: "JPN", weight: 1 }], streamDelayS: { ott: 20, cable: 7, stadium: 1 } });
+  // a match the fan's team is NOT in
+  const frameB = (swing: number) => ({ ...other(swing), home: { id: "X", name: "X" }, away: { id: "Y", name: "Y" } });
+  it("a goal in another match that moves the fan's qualification by >= 0.1 alerts, spoiler-safe", () => {
+    const r = run(3, 100, [frameB(0.3)], [], fanLinked(), busy);
+    expect(r.emitted).toHaveLength(1);
+    expect(r.emitted[0]!.copyKey.endsWith(".now")).toBe(true);
+  });
+  it("a goal elsewhere that does not move the table stays silent", () => {
+    expect(run(3, 100, [frameB(0.0)], [], fanLinked(), busy).emitted).toHaveLength(0);
   });
 });

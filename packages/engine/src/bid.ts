@@ -23,6 +23,8 @@ export function personalLeverage(frame: SignalFrame, profile: FanProfile, cfg: E
     else if (e.type === "competition" && e.id === frame.competitionId) stake += e.weight * swing * cfg.competitionFactor;
   }
   for (const s of profile.linkedStakes) {
+    const swing = trig?.tableSwing?.[s.teamId];
+    if (swing !== undefined) { table += s.weight * clamp(swing / cfg.tableSwingRef, 0, 1.5); continue; } // post-event: the actual swing
     const tl = frame.tableLeverage?.[s.teamId];
     if (tl !== undefined) table += s.weight * clamp(tl / cfg.tableLevRef, 0, 1.5) * tableScale;
   }

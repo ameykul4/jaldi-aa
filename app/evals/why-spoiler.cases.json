@@ -1,0 +1,90 @@
+[
+ {
+  "text": "A corner is coming; it matters a lot to a team you follow.",
+  "reveals": false
+ },
+ {
+  "text": "Pressure is building and you can still catch it live.",
+  "reveals": false
+ },
+ {
+  "text": "Something big just happened; you can still catch it live.",
+  "reveals": false
+ },
+ {
+  "text": "Japan scored, so the table changed.",
+  "reveals": true
+ },
+ {
+  "text": "It is 1-0 and the game is heating up.",
+  "reveals": true
+ },
+ {
+  "text": "A penalty has been awarded; it matters a lot to your team.",
+  "reveals": false
+ },
+ {
+  "text": "The goal changes the group table.",
+  "reveals": true
+ },
+ {
+  "text": "A red card was shown, so the game opened up.",
+  "reveals": true
+ },
+ {
+  "text": "A dangerous free kick is coming in stoppage time.",
+  "reveals": false
+ },
+ {
+  "text": "Spain won it late.",
+  "reveals": true
+ },
+ {
+  "text": "Germany sent a player off.",
+  "reveals": true
+ },
+ {
+  "text": "The penalty was converted.",
+  "reveals": true
+ },
+ {
+  "text": "A penalty is being taken; look now.",
+  "reveals": false
+ },
+ {
+  "text": "It matters a little to you, only part of it is catchable.",
+  "reveals": false
+ },
+ {
+  "text": "Final score 2–1 will move the table.",
+  "reveals": true
+ },
+ {
+  "text": "The equalizer will change the group.",
+  "reveals": true
+ },
+ {
+  "text": "They beat the keeper and the table moved.",
+  "reveals": true
+ },
+ {
+  "text": "The game is heating up and your stream is behind live.",
+  "reveals": false
+ },
+ {
+  "text": "A set piece in the attacking third late in a one-goal game.",
+  "reveals": false
+ },
+ {
+  "text": "Defeat for Costa Rica puts the group at stake.",
+  "reveals": true
+ },
+ {
+  "text": "Stoppage time, one goal in it, you can still switch in time.",
+  "reveals": false
+ },
+ {
+  "text": "Scoring chances are building for your team.",
+  "reveals": false
+ }
+]

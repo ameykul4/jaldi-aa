@@ -29,18 +29,20 @@ export interface EngineConfig {
   nonAlerting: TriggerType[];
   /** Reference P(goal) for set pieces: table leverage is scaled by min(1, pGoal / spRefP). */
   spRefP: number;
+  /** A goal elsewhere that moves a linked team's P(qualify) by this much counts as a full-stake table swing (the A1(f) threshold, not tuned). */
+  tableSwingRef: number;
   t3: { triggers: TriggerType[]; maxPerNight: number; tableStake: number };
   learning: { step: number; min: number; max: number };
 }
 
-// Values marked "provisional" are calibrated on VALIDATION matches in Slice 7 (never on test).
+// Calibrated on the TOURNAMENT-VALIDATION nights (WC18, Euro20, AFCON23, Copa24) in CR-1 A5 (never on test). asleep price is not calibrated.
 export const DEFAULT_CONFIG: EngineConfig = {
-  matchLevRef: 0.04, // calibrated on validation (Slice 7)
-  tableLevRef: 0.25, // provisional
+  matchLevRef: 0.04, // calibrated on tournament-validation nights (CR-1 A5; on the widened grid's lower edge)
+  tableLevRef: 1, // calibrated on tournament-validation nights (constrained <= 1 so the table term stays active; unconstrained optimum was within 0.002 recall)
   playerBoost: 1.2,
   competitionFactor: 0.5,
-  tierMargins: { t1: 0.1, t2: 0.25, t3: 0.55 }, // t1 calibrated on validation (Slice 7); t2/t3 keep default offsets
-  basePrice: { watching: 0.28, busy: 0.05, meeting: 0.43, asleep: 0.9 }, // busy calibrated on validation (Slice 7); others keep offsets
+  tierMargins: { t1: 0.3, t2: 0.45, t3: 0.75 }, // t1 calibrated on tournament validation; t2/t3 keep the offsets +0.15 / +0.45
+  basePrice: { watching: 0.53, busy: 0.3, meeting: 0.68, asleep: 0.9 }, // busy and watching offset calibrated on tournament validation; meeting keeps its +0.38 offset
   stayFactor: 1.0,
   recencyPenalty: 0.4,
   recencyTauS: 300,
@@ -70,6 +72,7 @@ export const DEFAULT_CONFIG: EngineConfig = {
   unpredictable: ["red_card", "goal_now", "penalty_kick_now"],
   nonAlerting: ["fast_transition"],
   spRefP: 0.1,
+  tableSwingRef: 0.1,
   t3: { triggers: ["penalty_awarded", "red_card", "stoppage_close_game", "goal_now", "penalty_kick_now"], maxPerNight: 1, tableStake: 0.8 },
   learning: { step: 0.15, min: 0.5, max: 2.0 },
 };

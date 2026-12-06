@@ -205,6 +205,11 @@ def build_timeline(events: pd.DataFrame, home_id: int, away_id: int, names: dict
         side = ("home" if r.team_id == home_id else "away") if kind == "red_card" else ("home" if scorer_home else "away")
         moments.append({"w": round(w_r, 1), "type": kind, "team": side, "player": r.player_name,
                         "minute": int(r.minute), "period": int(r.period), "tp": round(float(r.t_period_s), 1)})
+    # big chances (shot xG >= 0.3, excluding penalties and goals): a labelled moment type for the backtest and the X-ray
+    for _, r in ev[(ev.type == "Shot") & (ev.xg >= 0.3) & (ev.subtype != "Penalty") & ~ev.is_goal & (ev.period <= 2)].iterrows():
+        w_r = float(r.t_period_s if r.period == 1 else l1 + BREAK_S + r.t_period_s)
+        moments.append({"w": round(w_r, 1), "type": "big_chance", "team": "home" if r.team_id == home_id else "away", "player": r.player_name,
+                        "minute": int(r.minute), "period": int(r.period), "tp": round(float(r.t_period_s), 1), "xg": round(float(r.xg), 3)})
     moments.sort(key=lambda m: m["w"])
 
     return {

@@ -5,6 +5,7 @@ import { DEFAULT_CONFIG, initialState, tick, type Context, type Decision, type E
 export const cfg: EngineConfig = {
   ...DEFAULT_CONFIG,
   matchLevRef: 0.02,
+  tableLevRef: 0.25,
   tierMargins: { t1: 0.0, t2: 0.15, t3: 0.45 },
   basePrice: { watching: 0.35, busy: 0.12, meeting: 0.5, asleep: 0.9 },
 };

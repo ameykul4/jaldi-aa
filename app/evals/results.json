@@ -1,0 +1,56 @@
+{
+ "prompts": [
+  "profile-parse.v1",
+  "spoiler-check.v1"
+ ],
+ "n_profile": 22,
+ "n_spoiler": 22,
+ "profile_rules": {
+  "pass": 18,
+  "total": 22,
+  "failed": [
+   {
+    "id": "p09",
+    "fails": [
+     "polarity"
+    ]
+   },
+   {
+    "id": "p11",
+    "fails": [
+     "polarity"
+    ]
+   },
+   {
+    "id": "p17",
+    "fails": [
+     "polarity"
+    ]
+   },
+   {
+    "id": "p21",
+    "fails": [
+     "t1"
+    ]
+   }
+  ]
+ },
+ "spoiler_rules": {
+  "tp": 11,
+  "fn": 0,
+  "fp": 3,
+  "tn": 8,
+  "accuracy": 0.8636363636363636,
+  "missed": [],
+  "false_alarms": [
+   "A set piece in the attacking third late in a one-goal game.",
+   "Stoppage time, one goal in it, you can still switch in time.",
+   "Scoring chances are building for your team."
+  ]
+ },
+ "why_template": {
+  "safe": 18,
+  "total": 18
+ },
+ "llm_status": "LLM path not run: groq_401"
+}

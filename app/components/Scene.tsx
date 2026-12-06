@@ -7,6 +7,7 @@ import { useScene } from "../lib/store";
 import type { FromWorker, ToWorker } from "../workers/engine.worker";
 import { ErrorBoundary } from "./ErrorBoundary";
 import { Phone, RoomDim } from "./phone/Phone";
+import { Story } from "./story/Story";
 import { Tv } from "./tv/Tv";
 import { Controls, TableView, Ticker, Timeline } from "./panels";
 
@@ -69,6 +70,7 @@ export function Scene() {
     <div className="mx-auto grid w-full max-w-6xl gap-5 p-4 lg:grid-cols-[1fr_320px]">
       <ErrorBoundary label="TV">
         <section aria-label="TV" className="order-2 lg:order-1 space-y-3">
+          <Story data={data} />
           <Tv data={data} />
           <Ticker data={data} />
           <Timeline data={data} alerts={shown} />

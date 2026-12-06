@@ -71,6 +71,8 @@ export interface MomentTrigger {
   pGoal?: number;
   lev?: number;
   hs?: boolean;
+  /** Post-event goals: |change in P(qualify)| per team id, measured from the table simulation just before/after the goal. */
+  tableSwing?: Record<string, number>;
 }
 
 export interface SignalFrame {
