@@ -215,6 +215,7 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 | Lighthouse 12 (mobile emulation, simulated 4G + 4x CPU slowdown), production build, home | performance 91, accessibility 100, best-practices 100, SEO 100; FCP 0.8 s, LCP 2.8 s (above the 2.5 s budget), TBT 210 ms, CLS 0 (before the 2D-on-small-screens default: performance 43, LCP 7.5 s, TBT 2.5 s) | `npx lighthouse@12` (manual, localhost) | cr1 | 2026-12-06 |
 | Lighthouse, sandbox page (before the 2D change, unaffected by it) | performance 77, accessibility 100, best-practices 100, SEO 100; FCP 0.8 s, LCP 4.2 s | same | cr1 | 2026-12-06 |
 | JS size, production build (gzip) | initial JS referenced by the home HTML 233 KB; all chunks 476 KB including the lazy three.js chunk (224.6 KB); budget 1.5 MB | `.next/static/chunks` gzip scan (python one-liner in the Slice 15 session) | cr1 | 2026-12-06 |
+| Lighthouse 12 (default mobile throttling) on the live URL https://jaldi-aa.vercel.app, home | performance 0.64, accessibility 1.00, LCP 2.5 s, TBT 940 ms (local production build scored 91 earlier; the live number is lower and is the one to quote) | `npx lighthouse@12 https://jaldi-aa.vercel.app --only-categories=performance,accessibility` | 554aba5 | 2026-12-06 |
 | Secret scan | GROQ key value found in 0 files under app/.next and 0 tracked files | grep of the key value (not printed) | cr1 | 2026-12-06 |
 
 ## 6. Sources (for README / note / claims)
