@@ -1,11 +1,5 @@
 {
- "chosen": {
-  "busy": 0.3,
-  "t1": 0.3,
-  "matchLevRef": 0.04,
-  "tableLevRef": 1,
-  "watchOff": 0.23
- },
+ "chosen": {},
  "params": {
   "horizonS": 120,
   "leadMinS": 10,
@@ -28,38 +22,51 @@
  "big_moment_definition": "goals, penalties awarded, red cards, high-stakes set pieces, big chances (xG>=0.3), table swings (|dP(qualify)|>=0.10); fixed before tuning (STATE A1)",
  "groups": {
   "jaldi|night_owl": {
-   "alerts": 0,
-   "alerts_per_match": 0,
-   "precision": null,
+   "alerts": 26,
+   "alerts_per_match": 0.23214285714285715,
+   "precision": 0.7692307692307693,
    "recall_in_advance": 0,
    "recall_before_screen": 0,
    "median_lead_s": null,
-   "silent_share": 1,
+   "silent_share": 0.998672873453758,
    "outcome_revealing_share": 0,
    "big_moments": 14,
    "tiers": [
     0,
-    0,
+    26,
     0,
     0
    ],
    "t3_excess": 0,
    "runs": 56,
-   "by_trigger": {},
-   "set_piece_alerts": {
-    "high_stakes": 0,
-    "low_stakes": 0,
-    "high_share": null
+   "by_trigger": {
+    "penalty_awarded": 14,
+    "sustained_pressure": 8,
+    "free_kick_danger": 4
    },
-   "pre_moment_lead_s": {},
+   "set_piece_alerts": {
+    "high_stakes": 4,
+    "low_stakes": 0,
+    "high_share": 1
+   },
+   "pre_moment_lead_s": {
+    "penalty_awarded": {
+     "n": 10,
+     "median": 160.9000000000001
+    },
+    "free_kick_danger": {
+     "n": 4,
+     "median": 80.90000000000009
+    }
+   },
    "ci95": {
     "alerts_per_match": [
-     0,
-     0
+     0.16071428571428573,
+     0.30357142857142855
     ],
     "precision": [
-     null,
-     null
+     0.5,
+     1
     ],
     "recall_in_advance": [
      0,
@@ -70,8 +77,8 @@
      0
     ],
     "silent_share": [
-     1,
-     1
+     0.9982641664077482,
+     0.9990951667456515
     ]
    }
   },
@@ -181,24 +188,26 @@
    }
   },
   "random|night_owl": {
-   "alerts": 0,
-   "alerts_per_match": 0,
-   "precision": null,
-   "recall_in_advance": 0,
-   "recall_before_screen": 0,
-   "median_lead_s": null,
-   "silent_share": 1,
+   "alerts": 520,
+   "alerts_per_match": 0.23214285714285715,
+   "precision": 0.05961538461538462,
+   "recall_in_advance": 0.0035714285714285713,
+   "recall_before_screen": 0.0035714285714285713,
+   "median_lead_s": 11.557447936152812,
+   "silent_share": 0.9986728734537581,
    "outcome_revealing_share": 0,
    "big_moments": 280,
    "tiers": [
     0,
-    0,
+    520,
     0,
     0
    ],
    "t3_excess": 0,
    "runs": 1120,
-   "by_trigger": {},
+   "by_trigger": {
+    "random": 520
+   },
    "set_piece_alerts": {
     "high_stakes": 0,
     "low_stakes": 0,
@@ -207,24 +216,24 @@
    "pre_moment_lead_s": {},
    "ci95": {
     "alerts_per_match": [
-     0,
-     0
+     0.16071428571428573,
+     0.30357142857142855
     ],
     "precision": [
-     null,
-     null
+     0.040625,
+     0.07931034482758621
     ],
     "recall_in_advance": [
      0,
-     0
+     0.0125
     ],
     "recall_before_screen": [
      0,
-     0
+     0.0125
     ],
     "silent_share": [
-     1,
-     1
+     0.9982641664077481,
+     0.9990951667456514
     ]
    }
   },
@@ -408,10 +417,10 @@
   "random|office": {
    "alerts": 3160,
    "alerts_per_match": 1.4107142857142858,
-   "precision": 0.04968354430379747,
-   "recall_in_advance": 0.02286184210526316,
-   "recall_before_screen": 0.028289473684210528,
-   "median_lead_s": 70.61748530426985,
+   "precision": 0.05443037974683544,
+   "recall_in_advance": 0.02532894736842105,
+   "recall_before_screen": 0.030263157894736843,
+   "median_lead_s": 63.73433971356144,
    "silent_share": 0.9919608292892864,
    "outcome_revealing_share": 0,
    "big_moments": 6080,
@@ -438,16 +447,16 @@
      1.6071428571428572
     ],
     "precision": [
-     0.03795620437956204,
-     0.06133720930232558
+     0.04470588235294118,
+     0.06503067484662577
     ],
     "recall_in_advance": [
-     0.018160377358490565,
-     0.027515723270440252
+     0.021026490066225166,
+     0.02896678966789668
     ],
     "recall_before_screen": [
-     0.022865853658536585,
-     0.03402985074626866
+     0.025082508250825083,
+     0.034657039711191336
     ],
     "silent_share": [
      0.9908231668507036,
@@ -624,10 +633,10 @@
   "random|multi_game": {
    "alerts": 2160,
    "alerts_per_match": 0.9642857142857143,
-   "precision": 0.043055555555555555,
-   "recall_in_advance": 0.01310344827586207,
-   "recall_before_screen": 0.01689655172413793,
-   "median_lead_s": 62.27770219764216,
+   "precision": 0.055092592592592596,
+   "recall_in_advance": 0.01706896551724138,
+   "recall_before_screen": 0.021206896551724138,
+   "median_lead_s": 63.80209245798176,
    "silent_share": 0.9945125003952521,
    "outcome_revealing_share": 0,
    "big_moments": 5800,
@@ -654,16 +663,16 @@
      1.1785714285714286
     ],
     "precision": [
-     0.03260869565217391,
-     0.05454545454545454
+     0.040336134453781515,
+     0.07267441860465117
     ],
     "recall_in_advance": [
-     0.009631147540983606,
-     0.016946308724832215
+     0.012318840579710146,
+     0.023214285714285715
     ],
     "recall_before_screen": [
-     0.012916666666666667,
-     0.020666666666666667
+     0.01551094890510949,
+     0.028076923076923076
     ],
     "silent_share": [
      0.993330881846409,
@@ -674,24 +683,24 @@
  },
  "lift": {
   "night_owl": {
-   "precision_vs_random": null,
-   "recall_before_screen_vs_random": null,
-   "precision_vs_every_event": null,
+   "precision_vs_random": 12.903225806451612,
+   "recall_before_screen_vs_random": 0,
+   "precision_vs_every_event": 1.7278106508875741,
    "recall_before_screen_vs_every_event": null,
-   "precision_vs_close_game": null,
+   "precision_vs_close_game": 10.10989010989011,
    "recall_before_screen_vs_close_game": 0
   },
   "office": {
-   "precision_vs_random": 15.031847133757962,
-   "recall_before_screen_vs_random": 14.651162790697674,
+   "precision_vs_random": 13.720930232558139,
+   "recall_before_screen_vs_random": 13.695652173913043,
    "precision_vs_every_event": 1.6775073028237584,
    "recall_before_screen_vs_every_event": 0.9843750000000001,
    "precision_vs_close_game": 9.815551537070524,
    "recall_before_screen_vs_close_game": 18
   },
   "multi_game": {
-   "precision_vs_random": 22.36559139784946,
-   "recall_before_screen_vs_random": 22.448979591836736,
+   "precision_vs_random": 17.478991596638654,
+   "recall_before_screen_vs_random": 17.88617886178862,
    "precision_vs_every_event": 2.162962962962963,
    "recall_before_screen_vs_every_event": 0.859375,
    "precision_vs_close_game": 12.656084656084655,

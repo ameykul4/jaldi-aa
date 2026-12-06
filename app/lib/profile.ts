@@ -1,4 +1,4 @@
-import type { Context, FanProfile } from "@jaldi/engine";
+import { DEFAULT_CONFIG, updateMultiplier, type Context, type FanProfile } from "@jaldi/engine";
 
 /** Demo fan: follows Japan. Stream delay values are illustrative (sourced range: a feed leads TV by ≥4 s, HLS up to 30 s late; see STATE Sources). */
 export const PROFILE: FanProfile = {
@@ -10,3 +10,15 @@ export const PROFILE: FanProfile = {
   priceMultiplier: 1,
 };
 export const CONTEXT: Context = { mode: { kind: "busy" }, dnd: false, source: "ott" };
+
+/**
+ * CR-2 demo persona: "Multi-game fan, supports Japan, follows the table, wants to be called for set pieces".
+ * Built only through the real paths: the set-piece opt-in preference, plus ONE "Call me more" tap through the engine's
+ * own bounded learning update (price x 0.85). Nothing here edits a decision.
+ */
+export const DEMO_PERSONA: FanProfile = {
+  ...PROFILE,
+  prefs: { ...PROFILE.prefs, callFor: { setPieces: true } },
+  priceMultiplier: updateMultiplier(PROFILE.priceMultiplier, "should_have_called", DEFAULT_CONFIG),
+};
+export const DEMO_PERSONA_NOTE = "Supports Japan · follows the Group E table · call me for set pieces";

@@ -141,3 +141,33 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+def optin() -> None:
+    """CR-2: the 'call me for set pieces' opt-in cutoff (75th percentile of S on the SAME seeded train sample).
+
+    Re-derives S from the stored P(goal) table and the same seeded match sample, checks that the stored 90th-percentile
+    cutoff is reproduced exactly, then records the 50/75/90th percentiles. Train only; nothing here looks at test or demo.
+    """
+    path = ROOT / "config" / "setpiece_stakes.json"
+    cfg = json.loads(path.read_text())
+    pg: dict[str, dict[str, float]] = cfg["p_goal"]
+    reg = pd.read_csv(ROOT / "data" / "match_registry.csv")
+    train = reg[reg.split == "train"].match_id.astype(int).tolist()
+    rng = np.random.default_rng(SEED)
+    sample = rng.choice(np.array(train), size=N_SAMPLE, replace=False)
+    meta = reg.set_index("match_id")
+    jobs = [
+        (int(m), int(meta.loc[m, "home_team_id"]), int(meta.loc[m, "away_team_id"])) for m in sample
+    ]
+    with ProcessPoolExecutor() as ex:
+        dvs = [x for r in ex.map(_dv, jobs, chunksize=10) for x in r]
+    s_vals = np.array([pg[k].get(z, pg[k]["_type"]) * abs(dv) for k, z, dv in dvs])
+    p90 = float(np.quantile(s_vals, 0.9))
+    if abs(p90 - cfg["high_stakes_S"]) > 1e-12:
+        raise SystemExit(f"cannot reproduce the stored cutoff: {p90} vs {cfg['high_stakes_S']}")
+    cfg["stakes_quantiles"] = {q: float(np.quantile(s_vals, float(q))) for q in ("0.5", "0.75", "0.9")}
+    cfg["opt_in_S"] = cfg["stakes_quantiles"]["0.75"]
+    cfg["opt_in_quantile"] = 0.75
+    path.write_text(json.dumps(cfg, indent=1))
+    print(f"reproduced p90={p90:.6f}; n={len(s_vals)}; quantiles={cfg['stakes_quantiles']}")

@@ -7,7 +7,8 @@ export function firstViolation(
   watched: number, wakeListed: boolean,
 ): Suppressed | undefined {
   if (ctx.dnd) return "dnd";
-  if (ctx.mode.kind === "watching" && (ctx.mode.matchId === d.matchId || d.bid <= watched * cfg.stayFactor)) return "stay";
+  // stay: never pull the fan off the game they are watching; a look-up nudge about that same game is not a pull (CR-2 S1)
+  if (ctx.mode.kind === "watching" && (ctx.mode.matchId === d.matchId ? !d.lookUp : d.bid <= watched * cfg.stayFactor)) return "stay";
   if (d.tier === 0) return "threshold";
   if (ctx.mode.kind === "asleep" && !(wakeListed && d.tier >= cfg.wakeMinTier)) return "threshold";
   if (ctx.mode.kind === "meeting" && d.tier < 3) return "threshold";

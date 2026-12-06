@@ -21,26 +21,26 @@ First-pass grid 365 configs (busy price × t1 margin × matchLevRef × tableLevR
 
 | persona | system | alerts/match | precision (CI) | recall in advance | recall before screen (CI) | silent | outcome-revealing |
 |---|---|---|---|---|---|---|---|
-| night_owl | jaldi | 0.00 | n/a [n/a] | 0.000 | 0.000 [0.000, 0.000] | 1.000 | 0.000 |
+| night_owl | jaldi | 0.23 | 0.769 [0.500, 1.000] | 0.000 | 0.000 [0.000, 0.000] | 0.999 | 0.000 |
 | night_owl | every_event | 2.61 | 0.445 [0.354, 0.521] | 0.000 | 0.000 [0.000, 0.000] | 0.985 | 0.808 |
 | night_owl | close_game | 0.82 | 0.076 [0.019, 0.170] | 0.000 | 0.071 [0.000, 0.333] | 0.995 | 0.000 |
-| night_owl | random | 0.00 | n/a [n/a] | 0.000 | 0.000 [0.000, 0.000] | 1.000 | 0.000 |
+| night_owl | random | 0.23 | 0.060 [0.041, 0.079] | 0.004 | 0.004 [0.000, 0.013] | 0.999 | 0.000 |
 | office | jaldi | 1.41 | 0.747 [0.667, 0.814] | 0.072 | 0.414 [0.359, 0.481] | 0.992 | 0.000 |
 | office | every_event | 2.61 | 0.445 [0.354, 0.521] | 0.026 | 0.421 [0.346, 0.503] | 0.985 | 0.808 |
 | office | close_game | 0.82 | 0.076 [0.019, 0.170] | 0.007 | 0.023 [0.006, 0.048] | 0.995 | 0.000 |
-| office | random | 1.41 | 0.050 [0.038, 0.061] | 0.023 | 0.028 [0.023, 0.034] | 0.992 | 0.000 |
+| office | random | 1.41 | 0.054 [0.045, 0.065] | 0.025 | 0.030 [0.025, 0.035] | 0.992 | 0.000 |
 | multi_game | jaldi | 0.96 | 0.963 [0.909, 1.000] | 0.021 | 0.379 [0.310, 0.459] | 0.995 | 0.000 |
 | multi_game | every_event | 2.61 | 0.445 [0.354, 0.521] | 0.028 | 0.441 [0.358, 0.541] | 0.985 | 0.808 |
 | multi_game | close_game | 0.82 | 0.076 [0.019, 0.170] | 0.007 | 0.021 [0.006, 0.041] | 0.995 | 0.000 |
-| multi_game | random | 0.96 | 0.043 [0.033, 0.055] | 0.013 | 0.017 [0.013, 0.021] | 0.995 | 0.000 |
+| multi_game | random | 0.96 | 0.055 [0.040, 0.073] | 0.017 | 0.021 [0.016, 0.028] | 0.995 | 0.000 |
 
 Lift of Jaldi Aa (ratio of the metric):
 
 | persona | precision vs random | recall-before-screen vs random | precision vs every-event | recall-before-screen vs every-event |
 |---|---|---|---|---|
-| night_owl | n/a× | n/a× | n/a× | n/a× |
-| office | 15.0× | 14.7× | 1.68× | 0.98× |
-| multi_game | 22.4× | 22.4× | 2.16× | 0.86× |
+| night_owl | 12.9× | 0.0× | 1.73× | n/a× |
+| office | 13.7× | 13.7× | 1.68× | 0.98× |
+| multi_game | 17.5× | 17.9× | 2.16× | 0.86× |
 
 ### Where the alerts go (Jaldi Aa, office persona)
 
@@ -60,7 +60,7 @@ Single-match nights (office fan follows the home team, other test matches):
 
 ## Honest reading
 
-- Jaldi Aa does **not** beat the every-event baseline on recall before the screen (the CIs overlap); the baseline gets there with about 1.8x the alerts (office), and 81% of its alerts reveal the outcome. Jaldi Aa's gain is precision (1.7x to 2.2x the baseline; 15x to 22x random) and silence, with 0% outcome-revealing alerts.
+- Jaldi Aa does **not** beat the every-event baseline on recall before the screen (the CIs overlap); the baseline gets there with about 1.8x the alerts (office), and 81% of its alerts reveal the outcome. Jaldi Aa's gain is precision (1.7x to 2.2x the baseline; 14x to 17x random) and silence, with 0% outcome-revealing alerts.
 - Most of the recall comes from the post-event head-start path (a spoiler-free 'now' alert ahead of the delayed stream). Recall *in advance* (before the moment happens) is low (single digits), as expected for rare events.
 - The night-owl persona (already watching the followed team's match) receives no alerts at all, by the stay rule; their metrics are empty, not good.
 - Euro 2020 / AFCON 2023 best-third-place rules are not modelled (top-2 qualification only).

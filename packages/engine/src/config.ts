@@ -33,6 +33,12 @@ export interface EngineConfig {
   tableSwingRef: number;
   t3: { triggers: TriggerType[]; maxPerNight: number; tableStake: number };
   learning: { step: number; min: number; max: number };
+  /** CR-2 S1: pre-moment trigger types that may send a look-up nudge about the match being watched. */
+  lookUpTypes: TriggerType[];
+  /** CR-2 S4: set-piece types covered by the "call me for set pieces" opt-in. */
+  setPieceTypes: TriggerType[];
+  /** CR-2 S4: opt-in stakes cutoff on S = P(goal) x |dV| (train p75; pipeline/config/setpiece_stakes.json opt_in_S). */
+  optInS: number;
 }
 
 // Calibrated on the TOURNAMENT-VALIDATION nights (WC18, Euro20, AFCON23, Copa24) in CR-1 A5 (never on test). asleep price is not calibrated.
@@ -75,4 +81,7 @@ export const DEFAULT_CONFIG: EngineConfig = {
   tableSwingRef: 0.1,
   t3: { triggers: ["penalty_awarded", "red_card", "stoppage_close_game", "goal_now", "penalty_kick_now"], maxPerNight: 1, tableStake: 0.8 },
   learning: { step: 0.15, min: 0.5, max: 2.0 },
+  lookUpTypes: ["penalty_awarded", "free_kick_danger", "corner_awarded", "sustained_pressure", "stoppage_close_game"],
+  setPieceTypes: ["penalty_awarded", "free_kick_danger", "corner_awarded"],
+  optInS: 0.008783622413850181, // train p75 of S, same seeded sample as the p90 high-stakes cutoff (python -m jaldi.setpiece optin)
 };

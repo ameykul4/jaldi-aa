@@ -30,6 +30,8 @@ export interface FanProfile {
     tiersEnabled: { t1: boolean; t2: boolean; t3: boolean };
     voice: boolean;
     wakeList: string[];
+    /** CR-2: the fan asked to be called for set pieces ("call me for set pieces"). See EngineConfig.optInS. */
+    callFor?: { setPieces?: boolean };
   };
   streamDelayS: { ott: number; cable: number; stadium: number };
   budget: { perMatch: number; perHour: number };
@@ -115,6 +117,12 @@ export interface Decision {
   copySlots: Record<string, string>;
   spoilerSafe: boolean;
   highStakes?: boolean;
+  /** CR-2 S1: a look-up nudge about the match the fan is already watching (T1 at most; never a switch). */
+  lookUp?: boolean;
+  /** CR-2 S4: the bid is the fan's declared value for an opted-in set piece (price + T2 margin), not the model's. */
+  declared?: boolean;
+  /** The model's own bid, before any declared value. Equals bid unless declared. */
+  modelBid?: number;
 }
 
 export interface AlertRecord {

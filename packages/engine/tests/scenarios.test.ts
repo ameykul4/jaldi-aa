@@ -1,15 +1,37 @@
 import { describe, expect, it } from "vitest";
-import { initialState, updateMultiplier } from "../src/index";
+import { DEFAULT_CONFIG, initialState, updateMultiplier } from "../src/index";
 import { cfg, ctx, frame, jpnFrame, profile, run, trig } from "./helpers";
 
 const hot = (id: string, over = {}) => jpnFrame(id, { imminence: 0.95, triggers: [trig("penalty_awarded", 100)], ...over });
 const quiet = (id: string) => jpnFrame(id, { imminence: 0.2 });
 
 describe("golden scenarios S1-S11", () => {
-  it("S1 watching + texting: a moment in the game being watched is never an alert (stay)", () => {
+  it("S1 watching + texting (CR-2): a pre-moment in the watched game is a T1 look-up nudge, never a switch", () => {
     const r = run(3, 100, [hot("A")], [quiet("A")], profile(), ctx({ kind: "watching", matchId: "A" }));
+    expect(r.emitted).toHaveLength(1);
+    expect(r.emitted[0]!.tier).toBe(1);
+    expect(r.emitted[0]!.action).toBe("nudge");
+    expect(r.emitted[0]!.lookUp).toBe(true);
+    expect(r.emitted[0]!.copyKey).toBe("t1.nudge.penalty_awarded.watching");
+  });
+
+  it("S1b a post-event moment in the watched game is still never an alert (stay): the fan sees it on screen", () => {
+    const goal = jpnFrame("A", { imminence: 0.95, triggers: [trig("goal_now", 100)] });
+    const r = run(3, 100, [goal], [quiet("A")], profile(), ctx({ kind: "watching", matchId: "A" }));
     expect(r.emitted).toHaveLength(0);
     expect(r.log.some((d) => d.suppressedBy === "stay")).toBe(true);
+  });
+
+  it("S1c no look-up nudge about a watched game the fan has no stake in", () => {
+    const other = frame("A", { imminence: 0.95, triggers: [trig("penalty_awarded", 100)] });
+    const r = run(3, 100, [other], [frame("A")], profile(), ctx({ kind: "watching", matchId: "A" }));
+    expect(r.emitted).toHaveLength(0);
+  });
+
+  it("S1d look-up nudges respect a disabled T1", () => {
+    const p = profile({ prefs: { tiersEnabled: { t1: false, t2: true, t3: true }, voice: true, wakeList: [] } });
+    const r = run(3, 100, [hot("A")], [quiet("A")], p, ctx({ kind: "watching", matchId: "A" }));
+    expect(r.emitted).toHaveLength(0);
   });
 
   it("S2 busy: a followed team's penalty reaches the fan as the top tier", () => {
@@ -174,5 +196,34 @@ describe("budget pressure", () => {
     const otherMatch = price({ ...initialState(), alerts: [0, 1].map((i) => ({ t: 100 + i, matchId: "A", momentId: `m${i}`, bid: 1 })) }, 1000, p, c, cfg, 0, "B");
     expect(two).toBeGreaterThan(none);
     expect(otherMatch).toBeLessThan(two);
+  });
+
+  it("S12 (CR-2 S4) opted-in set piece in another game: T2 switch at the award, declared value shown, never T3", () => {
+    const sp = (lev: number) => jpnFrame("B", { imminence: 0.3, triggers: [{ type: "corner_awarded", team: "home", w: 100, pGoal: 0.03, lev }] });
+    const on = profile({ prefs: { tiersEnabled: { t1: true, t2: true, t3: true }, voice: true, wakeList: [], callFor: { setPieces: true } } });
+    const busy = ctx({ kind: "busy" });
+    const D = DEFAULT_CONFIG; // the shipped config: on it the model alone values a corner far below a switch
+    const go = (f: ReturnType<typeof sp>, p: typeof on, c: typeof busy) => run(3, 100, [f], [quiet("B")], p, c, initialState(), D);
+    const r = go(sp(D.optInS), on, busy);
+    expect(r.emitted).toHaveLength(1);
+    expect(r.emitted[0]!.tier).toBe(2);
+    expect(r.emitted[0]!.action).toBe("switch");
+    expect(r.emitted[0]!.declared).toBe(true);
+    expect(r.emitted[0]!.modelBid!).toBeLessThan(r.emitted[0]!.bid);
+    // below the opt-in cutoff, or without the opt-in, the model's own (small) value decides: silence
+    expect(go(sp(D.optInS * 0.99), on, busy).emitted).toHaveLength(0);
+    expect(go(sp(D.optInS), profile(), busy).emitted).toHaveLength(0);
+    // guardrails still apply: meeting mode lets only T3 through, DND blocks all
+    expect(go(sp(D.optInS), on, ctx({ kind: "meeting" })).emitted).toHaveLength(0);
+    expect(go(sp(D.optInS), on, ctx({ kind: "busy" }, { dnd: true })).emitted).toHaveLength(0);
+  });
+
+  it("S13 (CR-2) the stay rule still holds for opted-in set pieces when the watched game is hotter", () => {
+    const sp = jpnFrame("B", { imminence: 0.3, triggers: [{ type: "corner_awarded", team: "home", w: 100, pGoal: 0.03, lev: 0.02 }] });
+    const on = profile({ prefs: { tiersEnabled: { t1: true, t2: true, t3: true }, voice: true, wakeList: [], callFor: { setPieces: true } } });
+    const hotWatched = jpnFrame("W", { imminence: 1, leverage: [0.2, 0.2] });
+    const r = run(3, 100, [hotWatched, sp], [hotWatched, quiet("B")], on, ctx({ kind: "watching", matchId: "W" }));
+    expect(r.emitted.filter((d) => d.matchId === "B")).toHaveLength(0);
+    expect(r.log.some((d) => d.matchId === "B" && d.suppressedBy === "stay")).toBe(true);
   });
 });

@@ -67,19 +67,35 @@ export function tick(input: TickInput, state: EngineState, cfg: EngineConfig = D
   const log: Decision[] = [];
   const survivors: Decision[] = [];
 
+  const watchingId = context.mode.kind === "watching" ? context.mode.matchId : undefined;
   for (const c of candidates(t, frames, cfg)) {
-    const { bid, parts, table } = bidParts(c.frame, c.type, profile, context, cfg, c.trig);
-    const p = price(state, t, profile, context, cfg, watched, c.frame.matchId);
-    const tier = tierFor(bid - p, profile, cfg, t3Allowed(c, table, state, cfg));
-    const unpredictable = cfg.unpredictable.includes(c.type as TriggerType);
+    const own = c.frame.matchId === watchingId;
     const rel = relation(c.frame, profile);
-    const act = action(tier, c.frame);
+    const m = bidParts(c.frame, c.type, profile, context, cfg, c.trig);
+    // the stay term prices a pull AWAY from the watched game; a nudge about that game itself is not priced against itself
+    const pFull = price(state, t, profile, context, cfg, own ? 0 : watched, c.frame.matchId);
+    // CR-2 S4: an opted-in set piece above the opt-in stakes cutoff is worth a switch to this fan (declared value, shown as such)
+    const declared = profile.prefs.callFor?.setPieces === true && rel !== "other" && cfg.setPieceTypes.includes(c.type as TriggerType)
+      && (c.trig?.lev ?? 0) >= cfg.optInS;
+    // declared value = "just worth a switch" against the price WITHOUT the stay term; the watched game is then guarded once, by the
+    // stay guardrail (bid vs the watched game's own bid), not twice (CR-2: counting it in the price too turned every switch into a T1)
+    const p = declared && !own ? price(state, t, profile, context, cfg, 0, c.frame.matchId) : pFull;
+    const bid = declared ? Math.max(m.bid, p + cfg.tierMargins.t2 + 1e-9) : m.bid;
+    const allowT3 = t3Allowed(c, m.table, state, cfg) && m.bid - p >= cfg.tierMargins.t3;
+    // CR-2 S1: about the watched game, only pre-moment triggers the fan cares about, and only as a T1 look-up nudge
+    const lookUp = own && rel !== "other" && cfg.lookUpTypes.includes(c.type as TriggerType);
+    let tier = tierFor(bid - p, profile, cfg, allowT3);
+    if (own) tier = Math.min(tier, profile.prefs.tiersEnabled.t1 ? 1 : 0) as Tier;
+    const unpredictable = cfg.unpredictable.includes(c.type as TriggerType);
+    const act = own ? (tier > 0 ? "nudge" : "none") : action(tier, c.frame);
+    const parts = m.parts;
     const d: Decision = {
       t, momentId: c.momentId, matchId: c.frame.matchId, triggerType: c.type, bid, price: p,
       parts: { ...parts, cost: p }, tier, action: act, haptic: context.mode.kind === "meeting",
-      copyKey: unpredictable ? `t${tier}.${act}.now` : `t${tier}.${act}.${c.type}.${rel}`,
+      copyKey: unpredictable ? `t${tier}.${act}.now` : own ? `t${tier}.nudge.${c.type}.watching` : `t${tier}.${act}.${c.type}.${rel}`,
       copySlots: { home: c.frame.home.name, away: c.frame.away.name, trigger: c.type },
       spoilerSafe: true, highStakes: c.trig?.hs === true,
+      ...(lookUp ? { lookUp: true } : {}), ...(declared ? { declared: true } : {}), modelBid: m.bid,
     };
     // head-start rule: an alert is only worth sending if it can still land before the moment reaches the fan's screen
     const eventT = c.trig ? c.trig.w + cfg.leadS[c.type] : undefined;

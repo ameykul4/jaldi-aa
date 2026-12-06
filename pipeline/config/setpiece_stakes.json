@@ -25,5 +25,12 @@
  "n_train_set_pieces": 45940,
  "n_sample_matches": 300,
  "seed": 42,
- "fit_split": "train"
+ "fit_split": "train",
+ "stakes_quantiles": {
+  "0.5": 0.005938503863385413,
+  "0.75": 0.008783622413850181,
+  "0.9": 0.012470736536931752
+ },
+ "opt_in_S": 0.008783622413850181,
+ "opt_in_quantile": 0.75
 }

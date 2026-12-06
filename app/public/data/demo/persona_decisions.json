@@ -1,0 +1,466 @@
+{
+ "persona": {
+  "callFor": {
+   "setPieces": true
+  },
+  "priceMultiplier": 0.85,
+  "entities": [
+   {
+    "type": "team",
+    "id": "Japan",
+    "weight": 1,
+    "polarity": 1
+   }
+  ],
+  "linkedStakes": [
+   {
+    "teamId": "Japan",
+    "weight": 1
+   }
+  ],
+  "streamDelayS": {
+   "ott": 20,
+   "cable": 7,
+   "stadium": 1
+  }
+ },
+ "optInS": 0.008783622413850181,
+ "watching_ch1": {
+  "emitted": [
+   {
+    "id": "watching_ch1:4627:3857292:corner_awarded:away:4625",
+    "t": 4627,
+    "match": "CRC-GER",
+    "matchId": "3857292",
+    "trigger": "corner_awarded",
+    "tier": 2,
+    "action": "switch",
+    "bid": 0.901,
+    "modelBid": 0.017,
+    "price": 0.451,
+    "declared": true,
+    "lookUp": false,
+    "copyKey": "t2.switch.corner_awarded.table",
+    "kick_w": 4652.5,
+    "kick_lead_s": 25.5,
+    "next_moment": {
+     "type": "big_chance",
+     "w": 4665.3,
+     "lead_s": 38.3
+    }
+   },
+   {
+    "id": "watching_ch1:5071:3857292:free_kick_danger:home:5070",
+    "t": 5071,
+    "match": "CRC-GER",
+    "matchId": "3857292",
+    "trigger": "free_kick_danger",
+    "tier": 2,
+    "action": "switch",
+    "bid": 1.12,
+    "modelBid": 0.013,
+    "price": 0.67,
+    "declared": true,
+    "lookUp": false,
+    "copyKey": "t2.switch.free_kick_danger.table",
+    "kick_w": 5104.1,
+    "kick_lead_s": 33.1,
+    "next_moment": {
+     "type": "own_goal",
+     "w": 5110.3,
+     "lead_s": 39.3
+    }
+   },
+   {
+    "id": "watching_ch1:5357:3857255:sustained_pressure:away:5355",
+    "t": 5357,
+    "match": "JPN-ESP",
+    "matchId": "3857255",
+    "trigger": "sustained_pressure",
+    "tier": 1,
+    "action": "nudge",
+    "bid": 1.036,
+    "modelBid": 1.036,
+    "price": 0.724,
+    "declared": false,
+    "lookUp": true,
+    "copyKey": "t1.nudge.sustained_pressure.watching",
+    "kick_w": null,
+    "kick_lead_s": null,
+    "next_moment": null
+   },
+   {
+    "id": "watching_ch1:5598:3857292:corner_awarded:away:5597",
+    "t": 5598,
+    "match": "CRC-GER",
+    "matchId": "3857292",
+    "trigger": "corner_awarded",
+    "tier": 2,
+    "action": "switch",
+    "bid": 1.337,
+    "modelBid": 0.049,
+    "price": 0.887,
+    "declared": true,
+    "lookUp": false,
+    "copyKey": "t2.switch.corner_awarded.table",
+    "kick_w": 5632.4,
+    "kick_lead_s": 34.4,
+    "next_moment": null
+   }
+  ],
+  "heldPreMoment": [
+   {
+    "t": 506,
+    "match": "JPN-ESP",
+    "trigger": "corner_awarded",
+    "tier": 0,
+    "bid": 0.201,
+    "price": 0.451,
+    "declared": false,
+    "why": "threshold"
+   },
+   {
+    "t": 532,
+    "match": "JPN-ESP",
+    "trigger": "sustained_pressure",
+    "tier": 0,
+    "bid": 0.267,
+    "price": 0.451,
+    "declared": false,
+    "why": "threshold"
+   },
+   {
+    "t": 659,
+    "match": "JPN-ESP",
+    "trigger": "sustained_pressure",
+    "tier": 0,
+    "bid": 0.477,
+    "price": 0.451,
+    "declared": false,
+    "why": "threshold"
+   },
+   {
+    "t": 2149,
+    "match": "JPN-ESP",
+    "trigger": "sustained_pressure",
+    "tier": 0,
+    "bid": 0.443,
+    "price": 0.451,
+    "declared": false,
+    "why": "threshold"
+   },
+   {
+    "t": 5520,
+    "match": "CRC-GER",
+    "trigger": "corner_awarded",
+    "tier": 2,
+    "bid": 1.381,
+    "price": 0.931,
+    "declared": true,
+    "why": "hysteresis"
+   },
+   {
+    "t": 5624,
+    "match": "JPN-ESP",
+    "trigger": "sustained_pressure",
+    "tier": 0,
+    "bid": 1.264,
+    "price": 1.046,
+    "declared": false,
+    "why": "threshold"
+   },
+   {
+    "t": 5634,
+    "match": "CRC-GER",
+    "trigger": "corner_awarded",
+    "tier": 2,
+    "bid": 1.627,
+    "price": 1.177,
+    "declared": true,
+    "why": "repeat"
+   },
+   {
+    "t": 6376,
+    "match": "JPN-ESP",
+    "trigger": "stoppage_close_game",
+    "tier": 0,
+    "bid": 0.236,
+    "price": 0.759,
+    "declared": false,
+    "why": "threshold"
+   }
+  ]
+ },
+ "busy": {
+  "emitted": [
+   {
+    "id": "busy:662:3857255:goal_now:away:661",
+    "t": 662,
+    "match": "JPN-ESP",
+    "matchId": "3857255",
+    "trigger": "goal_now",
+    "tier": 3,
+    "action": "switch",
+    "bid": 2.844,
+    "modelBid": 2.844,
+    "price": 0.255,
+    "declared": false,
+    "lookUp": false,
+    "copyKey": "t3.switch.now",
+    "kick_w": 660.5,
+    "kick_lead_s": -1.5,
+    "next_moment": null
+   },
+   {
+    "id": "busy:3845:3857255:goal_now:home:3844",
+    "t": 3845,
+    "match": "JPN-ESP",
+    "matchId": "3857255",
+    "trigger": "goal_now",
+    "tier": 2,
+    "action": "switch",
+    "bid": 2.76,
+    "modelBid": 2.76,
+    "price": 0.397,
+    "declared": false,
+    "lookUp": false,
+    "copyKey": "t2.switch.now",
+    "kick_w": 3843.6,
+    "kick_lead_s": -1.4,
+    "next_moment": null
+   },
+   {
+    "id": "busy:3991:3857255:goal_now:home:3990",
+    "t": 3991,
+    "match": "JPN-ESP",
+    "matchId": "3857255",
+    "trigger": "goal_now",
+    "tier": 2,
+    "action": "switch",
+    "bid": 2.731,
+    "modelBid": 2.731,
+    "price": 0.749,
+    "declared": false,
+    "lookUp": false,
+    "copyKey": "t2.switch.now",
+    "kick_w": 3989.5,
+    "kick_lead_s": -1.5,
+    "next_moment": null
+   },
+   {
+    "id": "busy:4627:3857292:corner_awarded:away:4625",
+    "t": 4627,
+    "match": "CRC-GER",
+    "matchId": "3857292",
+    "trigger": "corner_awarded",
+    "tier": 2,
+    "action": "switch",
+    "bid": 0.888,
+    "modelBid": 0.017,
+    "price": 0.438,
+    "declared": true,
+    "lookUp": false,
+    "copyKey": "t2.switch.corner_awarded.table",
+    "kick_w": 4652.5,
+    "kick_lead_s": 25.5,
+    "next_moment": {
+     "type": "big_chance",
+     "w": 4665.3,
+     "lead_s": 38.3
+    }
+   },
+   {
+    "id": "busy:5071:3857292:free_kick_danger:home:5070",
+    "t": 5071,
+    "match": "CRC-GER",
+    "matchId": "3857292",
+    "trigger": "free_kick_danger",
+    "tier": 2,
+    "action": "switch",
+    "bid": 0.995,
+    "modelBid": 0.013,
+    "price": 0.545,
+    "declared": true,
+    "lookUp": false,
+    "copyKey": "t2.switch.free_kick_danger.table",
+    "kick_w": 5104.1,
+    "kick_lead_s": 33.1,
+    "next_moment": {
+     "type": "own_goal",
+     "w": 5110.3,
+     "lead_s": 39.3
+    }
+   },
+   {
+    "id": "busy:5522:3857292:corner_awarded:away:5521",
+    "t": 5522,
+    "match": "CRC-GER",
+    "matchId": "3857292",
+    "trigger": "corner_awarded",
+    "tier": 2,
+    "action": "switch",
+    "bid": 1.064,
+    "modelBid": 0.025,
+    "price": 0.614,
+    "declared": true,
+    "lookUp": false,
+    "copyKey": "t2.switch.corner_awarded.table",
+    "kick_w": 5550.8,
+    "kick_lead_s": 28.8,
+    "next_moment": null
+   }
+  ],
+  "heldPreMoment": [
+   {
+    "t": 296,
+    "match": "CRC-GER",
+    "trigger": "sustained_pressure",
+    "tier": 0,
+    "bid": 0.091,
+    "price": 0.255,
+    "declared": false,
+    "why": "threshold"
+   },
+   {
+    "t": 506,
+    "match": "JPN-ESP",
+    "trigger": "corner_awarded",
+    "tier": 0,
+    "bid": 0.201,
+    "price": 0.255,
+    "declared": false,
+    "why": "threshold"
+   },
+   {
+    "t": 532,
+    "match": "JPN-ESP",
+    "trigger": "sustained_pressure",
+    "tier": 0,
+    "bid": 0.267,
+    "price": 0.255,
+    "declared": false,
+    "why": "threshold"
+   },
+   {
+    "t": 659,
+    "match": "JPN-ESP",
+    "trigger": "sustained_pressure",
+    "tier": 0,
+    "bid": 0.477,
+    "price": 0.255,
+    "declared": false,
+    "why": "threshold"
+   },
+   {
+    "t": 1671,
+    "match": "CRC-GER",
+    "trigger": "sustained_pressure",
+    "tier": 0,
+    "bid": 0.099,
+    "price": 0.338,
+    "declared": false,
+    "why": "threshold"
+   },
+   {
+    "t": 2128,
+    "match": "CRC-GER",
+    "trigger": "sustained_pressure",
+    "tier": 0,
+    "bid": 0.091,
+    "price": 0.328,
+    "declared": false,
+    "why": "threshold"
+   },
+   {
+    "t": 2149,
+    "match": "JPN-ESP",
+    "trigger": "sustained_pressure",
+    "tier": 0,
+    "bid": 0.443,
+    "price": 0.399,
+    "declared": false,
+    "why": "threshold"
+   },
+   {
+    "t": 5284,
+    "match": "CRC-GER",
+    "trigger": "sustained_pressure",
+    "tier": 0,
+    "bid": 0.236,
+    "price": 0.705,
+    "declared": false,
+    "why": "threshold"
+   },
+   {
+    "t": 5355,
+    "match": "JPN-ESP",
+    "trigger": "sustained_pressure",
+    "tier": 0,
+    "bid": 1.036,
+    "price": 0.812,
+    "declared": false,
+    "why": "threshold"
+   },
+   {
+    "t": 5596,
+    "match": "CRC-GER",
+    "trigger": "corner_awarded",
+    "tier": 2,
+    "bid": 1.396,
+    "price": 0.946,
+    "declared": true,
+    "why": "repeat"
+   },
+   {
+    "t": 5624,
+    "match": "JPN-ESP",
+    "trigger": "sustained_pressure",
+    "tier": 1,
+    "bid": 1.264,
+    "price": 0.922,
+    "declared": false,
+    "why": "hysteresis"
+   },
+   {
+    "t": 5634,
+    "match": "CRC-GER",
+    "trigger": "corner_awarded",
+    "tier": 2,
+    "bid": 1.364,
+    "price": 0.914,
+    "declared": true,
+    "why": "repeat"
+   },
+   {
+    "t": 6256,
+    "match": "CRC-GER",
+    "trigger": "sustained_pressure",
+    "tier": 0,
+    "bid": 0.231,
+    "price": 0.709,
+    "declared": false,
+    "why": "threshold"
+   },
+   {
+    "t": 6376,
+    "match": "JPN-ESP",
+    "trigger": "stoppage_close_game",
+    "tier": 0,
+    "bid": 0.236,
+    "price": 0.7,
+    "declared": false,
+    "why": "threshold"
+   },
+   {
+    "t": 6660,
+    "match": "CRC-GER",
+    "trigger": "sustained_pressure",
+    "tier": 0,
+    "bid": 0.243,
+    "price": 0.688,
+    "declared": false,
+    "why": "threshold"
+   }
+  ]
+ }
+}
