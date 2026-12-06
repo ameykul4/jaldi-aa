@@ -1,0 +1,11 @@
+flowchart TD
+  S["Signals each second<br/>danger, imminence, leverage,<br/>triggers, table swing"] --> B["Bid = Personal leverage x Imminence x Catchability"]
+  P["Price = base price for your situation<br/>+ stay, recency, pressure terms<br/>x what you taught it"] --> D{"Bid above price?"}
+  B --> D
+  D -- no --> Q["T0 Quiet: log it, say nothing"]
+  D -- yes --> G["Guardrails, in order:<br/>do not disturb, stay with your game, tier off,<br/>asleep, meeting, repeat, flip-flop, cool-down,<br/>budget, too late"]
+  G -- "blocked" --> Q
+  G -- "passed" --> T["Tier by margin over the price<br/>T3 only for eligible triggers, max one a night"]
+  T --> A["T1 Nazar rakh / T2 Switch kar / T3 JALDI AA"]
+  A --> F["Tap: Worth it, Too much, Call me more<br/>nudges the price, bounded"]
+  F --> P

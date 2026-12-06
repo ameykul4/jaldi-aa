@@ -1,0 +1,13 @@
+flowchart LR
+  FD["Live data feed"] --> ES["Event stream"]
+  ES --> GS["Game-state service<br/>models in-process"]
+  GS --> TB["Table service"]
+  GS --> GT["Game-level gate<br/>is anything hot?"]
+  TB --> GT
+  GT --> IX["Inverted index<br/>team and player to fans"]
+  IX --> PS["Per-fan scoring<br/>atomic budgets"]
+  PS --> CW["Collision window<br/>one best moment"]
+  CW --> DL["Push delivery"]
+  DL --> FAN["Fan's phone, tap opens the match"]
+  FAN -. "feedback" .-> PS
+  KS["Feature flag + kill switch"] -.-> PS

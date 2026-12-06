@@ -1,0 +1,20 @@
+flowchart LR
+  subgraph Offline["Offline: Python pipeline"]
+    SB["StatsBomb open data<br/>events + 360 frames"] --> N["Canonical events"]
+    N --> FE["Live-available features"]
+    FE --> M["M-Danger, M-Result<br/>calibrated"]
+    N --> TS["Group table<br/>Monte Carlo, seeded"]
+    M --> SG["Per-second signals<br/>and triggers"]
+    TS --> SG
+    SG --> J["Static JSON"]
+  end
+  subgraph Browser["Browser"]
+    J --> L["Loader, zod validated"]
+    L --> W["Web Worker: decision engine<br/>pure, time is an input"]
+    W --> UI["Phone, TV, story, X-ray, sandbox"]
+  end
+  subgraph Server["Server routes, optional"]
+    UI -. "preferences, Why" .-> R["/api/profile-parse, /api/why<br/>rate limit, token cap, spoiler guard"]
+    R -.-> LLM["Groq LLM, key server-side only"]
+    R -. "LLM off or failing" .-> FB["Rules and templates"]
+  end

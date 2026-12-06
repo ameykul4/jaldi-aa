@@ -1,0 +1,11 @@
+flowchart LR
+  A["SourceAdapter protocol"] --> R["ReplayAdapter<br/>historical events, today"]
+  A --> LF["LiveFeedAdapter<br/>stub, for a real provider"]
+  R --> C["Canonical event schema<br/>with corrections"]
+  LF --> C
+  C --> FR["Feature registry<br/>live_available true only"]
+  FR --> TR["Train: men's club seasons<br/>split by match"]
+  TR --> CAL["Calibrate on tournament validation<br/>WC18, Euro20, AFCON23, Copa24"]
+  CAL --> TE["Test once: WC22 + Euro24"]
+  TE --> BT["Backtest vs every-event and random<br/>bootstrap CIs over nights"]
+  BT --> MC["Model cards, reports"]
