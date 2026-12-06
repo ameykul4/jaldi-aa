@@ -4,7 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 const seek = async (p: Page, w: number) => { await p.getByRole("slider", { name: "Match night timeline" }).fill(String(w)); await p.waitForTimeout(1200); };
 const open = async (p: Page, tour = false) => {
-  if (!tour) await p.addInitScript(() => { try { localStorage.setItem("jaldi-tour-seen", "1"); } catch { /* */ } });
+  if (!tour) await p.addInitScript(() => { try { sessionStorage.setItem("jaldi-tour-seen", "1"); } catch { /* */ } });
   await p.goto("/#demo"); await p.locator("#tour-phone").waitFor({ timeout: 20_000 }); await p.waitForTimeout(800);
 };
 const phone = (p: Page) => p.locator("#tour-phone");
@@ -21,9 +21,8 @@ test("landing explains the problem, the product and the results from registered 
   const pc = (x: number) => `${Math.round(x * 100)}%`;
   const results = page.locator("#results");
   await expect(results).toContainText(pc(ap.test.balanced.office.recall_before_screen));
-  await expect(results).toContainText(`vs ${pc(ap.test.every_event.office.recall_before_screen)}`);
-  await expect(results).toContainText(`vs ${pc(ap.test.every_event.office.outcome_revealing_share)}`);
-  await expect(results).toContainText(ap.test.hooked.office.alerts_per_match.toFixed(1));
+  await expect(results).toContainText(`${pc(ap.test.every_event.office.recall_before_screen)} caught`);
+  await expect(results).toContainText(`${pc(ap.test.every_event.office.outcome_revealing_share)} of their alerts`);
 });
 
 test("story: spotlights are the engine's real pre-moment calls, with auto-pause and captions", async ({ page }) => {

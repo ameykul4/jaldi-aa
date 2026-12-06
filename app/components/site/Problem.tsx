@@ -1,29 +1,32 @@
 import { ATTENTION_SOURCE, SECOND_SCREEN_SOURCE } from "../../lib/site";
 import { AttentionStrip } from "./AttentionStrip";
 
-/* Small original illustrations (inline SVG): a phone on reels, a TV with a second channel, a laptop with the match in a tab. */
+/* Small original illustrations (inline SVG): a phone on reels beside chat bubbles, cricket on the TV with football on a laptop, a laptop with the match in a tab. */
 function Reels() {
   return (
     <svg viewBox="0 0 120 90" className="h-20 w-auto" aria-hidden>
-      <rect x="38" y="4" width="44" height="82" rx="9" fill="var(--c-ink)" />
-      <rect x="42" y="12" width="36" height="66" rx="4" fill="#2a2d36" />
-      <rect x="42" y="12" width="36" height="40" rx="4" fill="var(--t1)" opacity=".75" />
-      <path d="M56 26l10 6-10 6z" fill="#fff" />
-      <rect x="46" y="58" width="22" height="3" rx="1.5" fill="#fff" opacity=".7" /><rect x="46" y="64" width="16" height="3" rx="1.5" fill="#fff" opacity=".4" />
-      <path d="M72 58c-2-2-5 0-3 3l3 3 3-3c2-3-1-5-3-3z" fill="var(--live)" />
-      <path d="M14 30c6-6 14-6 20 0M18 36c4-4 8-4 12 0" stroke="var(--c-ink-2)" strokeWidth="2.5" fill="none" strokeLinecap="round" />
-      <text x="96" y="40" fontSize="22" fill="var(--c-ink-2)">zZ</text>
+      <rect x="10" y="4" width="44" height="82" rx="9" fill="var(--c-ink)" />
+      <rect x="14" y="12" width="36" height="66" rx="4" fill="var(--t1)" opacity=".8" />
+      <path d="M28 36l10 6-10 6z" fill="#fff" />
+      <rect x="18" y="64" width="20" height="3" rx="1.5" fill="#fff" opacity=".7" /><rect x="18" y="70" width="14" height="3" rx="1.5" fill="#fff" opacity=".45" />
+      <path d="M44 60c-2-2-5 0-3 3l3 3 3-3c2-3-1-5-3-3z" fill="var(--live)" />
+      <rect x="62" y="10" width="48" height="16" rx="8" fill="var(--c-hair)" /><rect x="68" y="16" width="30" height="4" rx="2" fill="var(--c-ink-2)" opacity=".6" />
+      <rect x="70" y="32" width="44" height="16" rx="8" fill="var(--t2)" /><rect x="76" y="38" width="22" height="4" rx="2" fill="var(--c-ink)" opacity=".6" />
+      <rect x="62" y="54" width="40" height="16" rx="8" fill="var(--c-hair)" /><circle cx="72" cy="62" r="2" fill="var(--c-ink-2)" /><circle cx="80" cy="62" r="2" fill="var(--c-ink-2)" /><circle cx="88" cy="62" r="2" fill="var(--c-ink-2)" />
     </svg>
   );
 }
 function TwoGames() {
   return (
     <svg viewBox="0 0 120 90" className="h-20 w-auto" aria-hidden>
-      <rect x="6" y="10" width="76" height="48" rx="4" fill="var(--c-ink)" /><rect x="10" y="14" width="68" height="40" rx="2" fill="#1f6b3a" />
-      <circle cx="44" cy="34" r="8" fill="none" stroke="#fff" strokeOpacity=".7" /><line x1="44" y1="14" x2="44" y2="54" stroke="#fff" strokeOpacity=".7" />
-      <rect x="30" y="60" width="28" height="4" rx="2" fill="var(--c-hair)" />
-      <rect x="66" y="40" width="48" height="32" rx="4" fill="var(--c-ink)" stroke="var(--t2)" strokeWidth="2.5" /><rect x="70" y="44" width="40" height="24" rx="2" fill="#1f6b3a" />
-      <text x="90" y="86" textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--t2-text)">CH 2 ?</text>
+      <rect x="4" y="8" width="72" height="46" rx="4" fill="var(--c-ink)" /><rect x="8" y="12" width="64" height="38" rx="2" fill="#2f7d3f" />
+      <ellipse cx="40" cy="31" rx="26" ry="15" fill="none" stroke="#fff" strokeOpacity=".5" /><rect x="36" y="22" width="8" height="18" rx="1" fill="#c9a86a" />
+      <rect x="26" y="56" width="28" height="4" rx="2" fill="var(--c-hair)" />
+      <text x="40" y="72" textAnchor="middle" fontSize="9" fontWeight="700" fill="var(--c-ink-2)">CRICKET</text>
+      <rect x="66" y="36" width="50" height="32" rx="3" fill="var(--c-ink)" stroke="var(--t2)" strokeWidth="2.5" /><rect x="70" y="40" width="42" height="24" rx="2" fill="#1f6b3a" />
+      <circle cx="91" cy="52" r="6" fill="none" stroke="#fff" strokeOpacity=".7" /><line x1="91" y1="40" x2="91" y2="64" stroke="#fff" strokeOpacity=".7" />
+      <path d="M60 70h62l-4 5H64z" fill="var(--c-ink-2)" />
+      <text x="91" y="87" textAnchor="middle" fontSize="9" fontWeight="700" fill="var(--t2-text)">FOOTBALL ?</text>
     </svg>
   );
 }
@@ -40,8 +43,8 @@ function AtWork() {
 }
 
 const CARDS = [
-  { art: Reels, title: "Scrolling reels in the lull", line: "Ten quiet minutes, so it’s reels. Then the roar from the TV: the goal already happened, and a replay never feels the same." },
-  { art: TwoGames, title: "Two games, one table", line: "Japan v Spain on the TV, but Costa Rica v Germany decides the group too. A corner there could change everything, and nobody tells you." },
+  { art: Reels, title: "Reels, chats, watch-alongs", line: "Ten quiet minutes, so it’s reels, the group chat or a watch-along stream. Then the roar from the TV: the goal already happened, and a replay never feels the same." },
+  { art: TwoGames, title: "Two sports, one night", line: "An IPL chase on the TV, a Champions League night on the laptop, and the other group game deciding your table. Something big starts in one, and nobody tells you where to look." },
   { art: AtWork, title: "At work, still hooked", line: "The match is in a tab behind a spreadsheet. Wants the moments that matter, not a buzz for every throw-in." },
 ];
 
@@ -78,7 +81,11 @@ export function Problem() {
             </li>
           ))}
         </ul>
-        <p className="mt-10 max-w-3xl text-xl font-medium md:text-2xl">Today&rsquo;s alerts arrive after the moment, all equally loud, and often spoil it. Jaldi Aa calls you back before it happens.</p>
+        <div className="mt-12 max-w-4xl">
+          <p className="text-xl font-medium text-ink-2 md:text-2xl">Today&rsquo;s alerts arrive after the moment, all equally loud, and often spoil it.</p>
+          <p className="display mt-3 text-[clamp(2rem,4.5vw,3.4rem)] leading-[1.02]">Jaldi Aa calls you back before it happens.</p>
+          <p className="mt-3 text-lg text-ink-2">&ldquo;Jaldi aa!&rdquo; means &ldquo;come quick!&rdquo;, what every Indian fan yells from the TV room when the game is about to turn. Now your phone yells it for you.</p>
+        </div>
       </div>
     </section>
   );

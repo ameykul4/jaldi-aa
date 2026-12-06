@@ -43,7 +43,7 @@ export default function Stage() {
   useStageEngine(data); useClock();
   // test hook: lets the e2e/screenshot scripts drive the real store (no data or decisions are injected through it)
   useEffect(() => { (window as unknown as { __jaldi?: typeof useScene }).__jaldi = useScene; }, []);
-  // first visit: the guide starts by itself once the TV is actually on screen; if the visitor came for the story, it plays after
+  // CR-4: every new browser session that reaches the demo: the guide starts by itself once the TV is actually on screen; if the visitor came for the story, it plays after
   const root = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const tv = root.current?.querySelector("#tour-tv");
@@ -65,7 +65,6 @@ export default function Stage() {
   return (
     <div ref={root} className="space-y-4">
       <RoomDim />
-      <BriefPanel data={data} />
       <StoryBar data={data} />
       <div className="relative grid items-end gap-x-10 gap-y-8 md:grid-cols-[minmax(0,1fr)_minmax(200px,260px)] lg:grid-cols-[minmax(0,65fr)_minmax(0,25fr)]">
         <ErrorBoundary label="TV">
@@ -84,6 +83,7 @@ export default function Stage() {
         <XrayPanel data={data} />
       </div>
       <Dock data={data} alerts={shown} onGuide={() => void runTour()} />
+      <BriefPanel data={data} />
       <div className="grid items-start gap-4 md:grid-cols-[minmax(0,65fr)_minmax(0,35fr)]">
         <TableCard data={data} />
         <Legend />

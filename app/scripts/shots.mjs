@@ -8,7 +8,7 @@ const browser = await chromium.launch();
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 for (const [W, H] of widths) {
   const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
-  await ctx.addInitScript(() => { try { localStorage.setItem("jaldi-tour-seen", "1"); } catch {} });
+  await ctx.addInitScript(() => { try { sessionStorage.setItem("jaldi-tour-seen", "1"); } catch {} });
   const page = await ctx.newPage();
   const errors = []; page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(base, { waitUntil: "networkidle" });
