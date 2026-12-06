@@ -23,7 +23,7 @@ export const minuteAt = (tl: Timeline, w: number): { period: number; label: stri
   const p = tl.period[i] ?? 0;
   if (p === 0) return { period: 0, label: "HT" };
   const base = p === 1 ? 0 : 45;
-  return { period: p, label: `${Math.floor(base + (tl.tp[i] ?? 0) / 60) + 1}'` };
+  return { period: p, label: `${Math.floor(base + (tl.tp[i] ?? 0) / 60)}'` };
 };
 
 /** Heat 0..3 from the engine's own inputs: imminence scaled by the team-level leverage of the match. */

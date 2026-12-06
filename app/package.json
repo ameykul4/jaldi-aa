@@ -12,9 +12,11 @@
   },
   "dependencies": {
     "@jaldi/engine": "^0.1.0",
+    "@react-three/fiber": "^9.8.2",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "three": "^0.180.0",
     "zod": "^4.6.7",
     "zustand": "^5.1.0"
   },
@@ -23,6 +25,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.180.0",
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",

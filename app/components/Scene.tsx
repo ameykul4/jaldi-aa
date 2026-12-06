@@ -2,10 +2,10 @@
 import { useEffect, useRef, useState } from "react";
 import type { Context, Decision, FanProfile } from "@jaldi/engine";
 import { loadDemo, type DemoData } from "../lib/loader";
-import { minuteAt, scoreAt } from "../lib/frames";
 import { useScene } from "../lib/store";
 import type { FromWorker, ToWorker } from "../workers/engine.worker";
 import { ErrorBoundary } from "./ErrorBoundary";
+import { Tv } from "./tv/Tv";
 import { Controls, TableView, Ticker, Timeline } from "./panels";
 
 const PROFILE: FanProfile = {
@@ -55,7 +55,7 @@ function useClock() {
 export function Scene() {
   const [data, setData] = useState<DemoData | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const { w, channel, withJaldi, alerts, setEnd } = useScene();
+  const { withJaldi, alerts, setEnd } = useScene();
   useEffect(() => {
     loadDemo().then((d) => { setData(d); setEnd(Math.floor(Math.max(d.ch1.end_wall_s, d.ch2.end_wall_s))); }).catch((e: Error) => setError(e.message));
   }, [setEnd]);
@@ -64,20 +64,12 @@ export function Scene() {
 
   if (error) return <div role="alert" className="p-6 text-t3">Could not load the match night: {error}</div>;
   if (!data) return <div role="status" className="p-6 text-dim">Loading match night…</div>;
-  const tl = channel === "ch1" ? data.ch1 : data.ch2;
-  const [h, a] = scoreAt(tl, w);
   const shown: Decision[] = withJaldi ? alerts : [];
   return (
     <div className="mx-auto grid w-full max-w-6xl gap-5 p-4 lg:grid-cols-[1fr_320px]">
       <ErrorBoundary label="TV">
         <section aria-label="TV" className="order-2 lg:order-1 space-y-3">
-          <div className="grid aspect-video place-items-center rounded-[var(--r-card)] border border-line bg-surface">
-            <div className="text-center">
-              <p className="text-dim">{minuteAt(tl, w).label} · CH{channel === "ch1" ? 1 : 2}</p>
-              <p className="display text-6xl">{tl.home.name} {h}–{a} {tl.away.name}</p>
-              <p className="mt-2 text-xs text-dim">Broadcast renderer arrives in Slice 10</p>
-            </div>
-          </div>
+          <Tv data={data} />
           <Ticker data={data} />
           <Timeline data={data} alerts={shown} />
           <Controls />

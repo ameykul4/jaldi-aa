@@ -56,3 +56,10 @@ export const videoMapSchema = z.object({
   moments: z.array(z.object({ w: z.number(), type: z.string(), url: z.string(), link_t: z.number() }).passthrough()),
 }).passthrough();
 export type VideoMap = z.infer<typeof videoMapSchema>;
+
+export const threeSixtySchema = z.object({
+  match_id: z.number(), note: z.string(),
+  frames: z.array(z.object({ w: z.number(), players: z.array(z.tuple([z.number(), z.number(), z.number(), z.number()])) })),
+  ball: z.array(z.tuple([z.number(), z.number(), z.number(), z.number(), z.number(), z.number(), z.number(), z.number()])),
+});
+export type ThreeSixty = z.infer<typeof threeSixtySchema>;

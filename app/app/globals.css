@@ -35,3 +35,4 @@ body {
 @keyframes heat-pulse { 0%,100% { opacity: 0.55; } 50% { opacity: 1; } }
 @keyframes ripple { from { transform: scale(0.4); opacity: 0.9; } to { transform: scale(2.2); opacity: 0; } }
 @keyframes siren { 0%,100% { opacity: 0.2; } 50% { opacity: 0.85; } }
+@keyframes tune-static { 0% { opacity: 0.9; } 100% { opacity: 0; } }
