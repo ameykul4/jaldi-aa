@@ -33,7 +33,10 @@ export async function readBrief(text: string, current: FanProfile): Promise<{ pr
     if (!r.ok) throw new Error(String(r.status));
     const j = (await r.json()) as { source: string; profile: ParsedProfile }; parsed = j.profile; source = j.source === "llm" ? "llm" : "rules";
   } catch { parsed = parseProfileRules(t); }
-  const base = toFanProfile(parsed);
+  // Switches (tiers, voice) come from the deterministic rules, which only turn something off when the text asks for it;
+  // live check: the LLM read "Japan fan, keep me hooked" as T1-only with no voice. The LLM keeps teams, stakes and the wake list.
+  const rules = parseProfileRules(t);
+  const base = toFanProfile({ ...parsed, tiers: rules.tiers, voice: rules.voice });
   const appetite = appetiteFromText(t, current.prefs.appetite ?? "big");
   const max = explicitMax(t);
   const budget = max ? { perMatch: max, perHour: max * 2 } : { ...DEFAULT_CONFIG.appetite[appetite].budget };
