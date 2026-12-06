@@ -1,26 +1,37 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "../styles/tokens.css";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-night: var(--c-night);
+  --color-surface: var(--c-surface);
+  --color-raised: var(--c-raised);
+  --color-line: var(--c-line);
+  --color-chalk: var(--c-chalk);
+  --color-dim: var(--c-dim);
+  --color-t1: var(--t1);
+  --color-t2: var(--t2);
+  --color-t3: var(--t3);
+  --font-display: var(--f-display);
+  --font-sans: var(--f-ui);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html { color-scheme: dark; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--c-night);
+  color: var(--c-chalk);
+  font-family: var(--f-ui);
+  font-variant-numeric: tabular-nums;
 }
+.display { font-family: var(--f-display); font-weight: 800; text-transform: uppercase; letter-spacing: 0.01em; line-height: 0.95; }
+:focus-visible { outline: 2px solid var(--c-chalk); outline-offset: 3px; }
+
+/* tier surfaces: colour + shape glyph + label always travel together */
+.tier { --glow: var(--t1); border-radius: var(--r-card); background: var(--c-raised); box-shadow: var(--e-1); }
+.tier[data-tier="1"] { --glow: var(--t1); }
+.tier[data-tier="2"] { --glow: var(--t2); }
+.tier[data-tier="3"] { --glow: var(--t3); }
+.tier-edge { border-left: 4px solid var(--glow); }
+
+@keyframes heat-pulse { 0%,100% { opacity: 0.55; } 50% { opacity: 1; } }
+@keyframes ripple { from { transform: scale(0.4); opacity: 0.9; } to { transform: scale(2.2); opacity: 0; } }
+@keyframes siren { 0%,100% { opacity: 0.2; } 50% { opacity: 0.85; } }

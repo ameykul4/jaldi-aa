@@ -1,0 +1,54 @@
+/* Jaldi Aa design tokens. Mood: a living room at night, lit by the TV. Tier colours are room light. */
+:root {
+  /* base: night room */
+  --c-night: #06080c;
+  --c-surface: #0d1218;
+  --c-raised: #151c26;
+  --c-line: #243040;
+  --c-chalk: #eaf0f6;
+  --c-dim: #8d9aab; /* 7.0:1 on night */
+
+  /* tiers: cool -> amber -> hot. Each also has a shape and a label (never colour alone) */
+  --t0: #5b6778;
+  --t1: #4fc3f7;
+  --t2: #ffb224;
+  --t3: #ff4438;
+  --t1-ink: #021a26;
+  --t2-ink: #261700;
+  --t3-ink: #2a0402;
+
+  /* team ambient light: set per scene, defaults are neutral */
+  --amb-a: #2a4fd0;
+  --amb-b: #c9222e;
+
+  /* type */
+  --f-display: var(--font-display), "Arial Narrow", Impact, sans-serif;
+  --f-ui: var(--font-ui), system-ui, sans-serif;
+  --fs-0: 0.75rem;
+  --fs-1: 0.875rem;
+  --fs-2: 1rem;
+  --fs-3: 1.25rem;
+  --fs-4: 1.75rem;
+  --fs-5: 2.75rem;
+  --fs-6: 4.5rem;
+
+  /* space (4px base), radii, elevation */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 72px;
+  --r-chip: 4px;   /* broadcast graphics: tight corners */
+  --r-card: 10px;
+  --r-phone: 38px; /* only the phone is soft */
+  --e-1: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 6px 18px rgb(0 0 0 / 0.45);
+  --e-glow: 0 0 0 1px color-mix(in srgb, var(--glow, var(--t1)) 60%, transparent), 0 0 36px color-mix(in srgb, var(--glow, var(--t1)) 35%, transparent);
+
+  /* motion: purposeful only. heat rises, bids cross, rows swap */
+  --d-fast: 120ms;
+  --d-med: 240ms;
+  --d-slow: 600ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-snap: cubic-bezier(0.5, 0, 0.1, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --d-fast: 0ms; --d-med: 0ms; --d-slow: 0ms; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}

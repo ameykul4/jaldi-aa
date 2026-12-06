@@ -2,7 +2,7 @@
 
 > This file is the human's proof of truth. It records every locked decision, every on-the-spot change, current status, computed numbers and sources.
 > **Rule:** if this file and any other doc disagree, this file wins. Never delete history — supersede it in the change log.
-> Last updated: 2026-12-06 (Slice 7 complete)
+> Last updated: 2026-12-06 (Slice 8 complete)
 
 ---
 
@@ -18,7 +18,7 @@
 | 5 | Signals, triggers & table simulation | ✅ done (human to spot-check 2 video links) | 2026-12-06 | slice-5 |
 | 6 | Decision engine | ✅ done (thresholds provisional until Slice 7) | 2026-12-06 | slice-6 |
 | 7 | Backtest & evaluation | ✅ done (modest absolute numbers, reported honestly) | 2026-12-06 | slice-7 |
-| 8 | Design system & visual direction | ⬜ | | |
+| 8 | Design system & visual direction | ✅ done (voice line TBD; no visual screenshot review yet) | 2026-12-06 | slice-8 |
 | 9 | App shell & scene | ⬜ | | |
 | 10 | 3D data-broadcast TV | ⬜ | | |
 | 11 | Phone & alerts | ⬜ | | |
@@ -125,6 +125,7 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 | 2026-12-06 | Slice 5 built: per-second signal timelines (wp, danger 60/120 s, imminence, leverage, confidence, triggers) for both demo matches (1 s) and the 9 PL sandbox matches (5 s); seeded Monte Carlo table simulator (Group E: top-2 qualification; PL: stake bands) with table leverage; video sync map; 360 export (home always attacks +x); cricket-lite signals (rule-based, synthetic ball times); app JSON + manifest in `app/public/data` (0.9 MB gz total). Decisions: imminence = percentile of M-Danger(60 s) on the VALIDATION fold (config/imminence_reference.json); match leverage per team = P(goal in 60 s) × |ΔV| with V = P(win)+0.5·P(draw) from M-Result with score_diff±1; MC goal rates decay from current danger to the training base rate with τ=120 s; expected total play time 5,733 s (mean of 600 training matches); 'corner awarded' is RECONSTRUCTED as the time of the event before the kick (replay simulation of a live feed's award event, never a model feature); tie-breaks = points, GD, GF, head-to-head winner bonus (pairwise only), then seeded lot (fair play cannot be simulated; 3-way h2h mini-tables approximated). Triggers fired are signals, not alerts: the engine (Slice 6) decides. Win-probability-trend feature NOT used (deferred; leverage uses M-Result counterfactuals instead). | Slice 5 | Assistant | pipeline/jaldi/signals, table, export, cricket_lite; docs/schema; app/public/data |
 | 2026-12-06 | Slice 6 built: pure TS engine (`packages/engine`): PersonalLeverage × Imminence × Catchability bid; price = (mode base + stay term + recency + budget pressure) × learned multiplier; tiers by margin; guardrails in fixed order (dnd, stay, threshold, asleep/meeting rules, repeat, hysteresis, cooldown, budget); 1.5 s collision window held in state; learning update. Two design bugs found by scenario tests and fixed in the engine: (1) 'stay' is checked before 'threshold' so the watched game is always labelled stay; (2) a 'peak' candidate is not generated when the frame already carries a trigger, and any alert in the same match within the moment window (120 s) counts as a repeat. Per-match budget pressure added to price after the real-data replay showed the 3-alert match budget being spent on early low-value alerts. **All thresholds/base prices in `config.ts` are PROVISIONAL and are calibrated on validation matches in Slice 7.** Added optional Decision field `haptic` (meeting mode) and suppression reason `hysteresis` beyond the PLAN's enum. | Slice 6 | Assistant | packages/engine/** |
 | 2026-12-06 | Slice 7 built: backtest data prep (265 timelines: 150 validation, 115 test; 14 simultaneous group-final nights), engine runner, calibration grid on VALIDATION only (54 configs; objective best F1 s.t. ≤3 alerts/match), one-shot test evaluation with night-level bootstrap CIs (seed 42). Engine `DEFAULT_CONFIG` updated to calibrated values; scenario tests now use a pinned fixture config in tests/helpers.ts so they stay deterministic. matchLevRef winner sits at the grid's upper edge (not explored further). tableLevRef not calibratable on club data, stays provisional. .gitignore: pipeline/data/backtest/. | Slice 7 | Assistant | packages/engine/{scripts,src/config.ts,tests}, pipeline/jaldi/backtest, pipeline/reports/07_*, app/public/data/backtest.json |
+| 2026-12-06 | Slice 8 built: tokens (app/styles/tokens.css), tier spec + sticker mapping (app/lib/tiers.ts), 7 original SVG stickers, /styleguide route, design-system.md, ATTRIBUTION.md, computed contrast table. Decisions: fonts Big Shoulders (display) + Hanken Grotesk (UI); stickers are static SVG with CSS motion (not Rive/Lottie); sound is Web Audio synthesis, no audio files; the 'Jaldi aa!' voice line is TBD (needs human recording or licensed TTS). Tier haptic patterns are design choices, not measured. | Slice 8 | Assistant | app/**, docs/design, ATTRIBUTION.md |
 | 2026-12-05 | Task runner = **Makefile** (`just` not installed; PLAN allows either) | Tooling reality | Claude | Makefile |
 | 2026-12-06 | New process rule: after every slice, run a **genuine end-to-end verification** (real data/real run, not only unit tests) and show the output. Quoted: "after evrey single slice a test case is run a genuine one to see things are working fine". | Human | Human | STATE, CLAUDE.md §10 |
 
@@ -176,6 +177,7 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 | Cricket 1359544 triggers | milestone_near (over 18), last_over_close (over 20), within_one_hit (over 20); 123 deliveries | `jaldi.cricket_lite.signals` | slice-5 | 2026-12-06 |
 | Engine tests / guardrails branch coverage | 49 passing (S1–S11 scenarios, guardrail branches, 6 property tests) / 100% | `npm test -w @jaldi/engine` | slice-6 | 2026-12-06 |
 | PROVISIONAL-config replay, busy Japan fan, Group E night | 6 alerts from 215 trigger candidates (not a result: thresholds uncalibrated) | `tests/real_data.test.ts` | slice-6 | 2026-12-06 |
+| Contrast: chalk/night, dim/night, T1/T2/T3 on raised | 17.46, 7.01, 8.55 / 9.50 / 5.00 :1 (T0 on night 3.49, non-text only) | inline script, output docs/design/contrast.txt | slice-8 | 2026-12-06 |
 | Raw data on disk | 5.1 GB | `du -sh pipeline/data/raw` | slice-1 | 2026-12-06 |
 | Validation (150 matches): Jaldi calibrated vs every-event | alerts/match 2.62 vs 6.20; precision 0.130 vs 0.024; recall 0.081 vs 0.044 | `scripts/backtest.ts calibrate` | slice-7 | 2026-12-06 |
 | Test, 14 nights, office persona: Jaldi vs every-event | alerts/match 2.51 vs 2.61; precision 0.039 vs 0.021; recall 0.065 vs 0.043; outcome-revealing 0 vs 0.808 | `scripts/backtest.ts test` (CIs in pipeline/reports/07_backtest.md) | slice-7 | 2026-12-06 |
