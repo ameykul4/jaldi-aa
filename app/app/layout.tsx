@@ -13,7 +13,16 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${display.variable} ${ui.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <footer className="mx-auto w-full max-w-6xl px-4 pb-8 pt-4 text-xs text-dim">
+          <p>
+            Football data: StatsBomb Open Data (non-commercial, attribution required). Cricket data: Cricsheet (Open Data Commons Attribution).
+            No match footage is hosted here; &ldquo;Watch the real moment&rdquo; opens official FIFA sources. A design prototype for Dream11, not a Dream11 product.
+            Fonts, sounds and stickers: see ATTRIBUTION.md in the repository.
+          </p>
+        </footer>
+      </body>
     </html>
   );
 }

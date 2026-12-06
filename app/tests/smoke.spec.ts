@@ -102,3 +102,9 @@ test("visual snapshots @visual", async ({ page }) => {
   await page.goto("/sandbox"); await page.getByText("Sandbox: a whole final day").waitFor(); await page.waitForTimeout(1500);
   await expect(page.getByLabel("Games")).toHaveScreenshot("sandbox-games.png");
 });
+
+test("footer credits the data sources", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("contentinfo")).toContainText("StatsBomb Open Data");
+  await expect(page.getByRole("contentinfo")).toContainText("Cricsheet");
+});

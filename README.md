@@ -227,6 +227,8 @@ make dev        # run the app (http://localhost:3000)
 make test
 ```
 
+**Deploy (Vercel).** Import the repo, set the Root Directory to `app`, enable "Include source files outside of the Root Directory" (the app uses the `packages/engine` workspace), and add `GROQ_API_KEY` as a server-side environment variable. Nothing else is needed; the LLM paths fall back to rules and templates if it is missing.
+
 The app needs no key. To enable the language-model paths, put `GROQ_API_KEY=...` in `app/.env.local` (git-ignored; server-side only). Without it the rule and template fallbacks answer, and the end-to-end tests run that way.
 
 ## 15. Credits and licences
