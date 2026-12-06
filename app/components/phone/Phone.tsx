@@ -1,9 +1,9 @@
 "use client";
 import type { Decision } from "@jaldi/engine";
 import { useEffect, useState } from "react";
-import { chOf, copyFor, DISPLAY_S, genericFeed, momentTime, realMomentUrl, TIER_LABEL, whyTemplate } from "../../lib/alerts";
+import { chOf, copyFor, DISPLAY_S, genericFeed, momentTime, realMomentUrl, TIER_LABEL } from "../../lib/alerts";
 import type { DemoData } from "../../lib/loader";
-import { PROFILE } from "../../lib/profile";
+import { useWhy } from "../../lib/useWhy";
 import { chime, sting, voice } from "../../lib/sound";
 import { useScene, type FanMode } from "../../lib/store";
 import { kit } from "../../lib/tvstate";
@@ -40,13 +40,15 @@ function Ring({ remaining, total }: { remaining: number; total: number }) {
 }
 
 function AlertLayer({ d, data }: { d: Decision; data: DemoData }) {
-  const { w, setChannel, dismiss } = useScene();
+  const { w, setChannel, dismiss, giveFeedback, feedbackLog } = useScene();
   const { data: d360 } = use360();
   const [why, setWhy] = useState(false);
   const copy = copyFor(d), target = chOf(d.matchId, data.ch1.match_id), tl = target === "ch1" ? data.ch1 : data.ch2;
   const mw = momentTime(d, tl); // the real moment, never the alert time; null if it never happened
   const url = mw === null ? null : realMomentUrl(target, tl, data.video, mw);
-  const delay = PROFILE.streamDelayS.ott, remaining = delay - (w - d.t);
+  const delay = useScene.getState().profile.streamDelayS.ott, remaining = delay - (w - d.t);
+  const whyRes = useWhy(d, why);
+  const given = feedbackLog.find((f) => f.momentId === d.momentId);
   const go = () => { setChannel(target); dismiss(d.momentId); };
   const tierName = `T${d.tier}`;
   const frame = d.tier === 3 ? "absolute inset-2 z-20 flex flex-col justify-between pt-12" : d.tier === 2 ? "absolute inset-x-2 top-12 z-20" : "absolute inset-x-3 top-11 z-20";
@@ -77,7 +79,14 @@ function AlertLayer({ d, data }: { d: Decision; data: DemoData }) {
         <button className={`${btn} border border-line`} onClick={() => setWhy(!why)} aria-expanded={why}>Why?</button>
         <button className={`${btn} text-dim`} onClick={() => dismiss(d.momentId)}>Dismiss</button>
       </div>
-      {why && <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-chalk">{whyTemplate(d).map((l) => <li key={l}>{l}</li>)}</ul>}
+      {why && <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-chalk" aria-live="polite">{whyRes.lines.map((l) => <li key={l}>{l}</li>)}</ul>}
+      <div className="mt-2 flex flex-wrap items-center gap-1 text-[11px]" role="group" aria-label="Was this worth it?">
+        {given ? <span className="text-dim">Thanks. Your price for interruptions is now ×{useScene.getState().profile.priceMultiplier.toFixed(2)}.</span> : (<>
+          <span className="text-dim">Worth it?</span>
+          <button className="rounded-[var(--r-chip)] border border-line px-2 py-0.5" onClick={() => giveFeedback(d.momentId, "worth_it")}>Yes</button>
+          <button className="rounded-[var(--r-chip)] border border-line px-2 py-0.5" onClick={() => giveFeedback(d.momentId, "not_worth_it")}>Too much</button>
+          <button className="rounded-[var(--r-chip)] border border-line px-2 py-0.5" onClick={() => giveFeedback(d.momentId, "should_have_called")}>Call me more</button></>)}
+      </div>
     </div>
   );
 }

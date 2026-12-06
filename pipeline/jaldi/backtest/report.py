@@ -1,3 +1,4 @@
+# ruff: noqa: ISC004  (report lines are intentionally split across string literals)
 """python -m jaldi.backtest.report -> reports/07_backtest.md from 07_calibration.json + 07_backtest.json (TS runner outputs)."""
 
 from __future__ import annotations

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import type { Decision } from "@jaldi/engine";
-import { CONTEXT, PROFILE } from "../lib/profile";
+import { CONTEXT } from "../lib/profile";
 import { loadDemo, type DemoData } from "../lib/loader";
 import { useScene } from "../lib/store";
 import type { FromWorker, ToWorker } from "../workers/engine.worker";
@@ -9,6 +9,8 @@ import { ErrorBoundary } from "./ErrorBoundary";
 import { Phone, RoomDim } from "./phone/Phone";
 import { Story } from "./story/Story";
 import { Tv } from "./tv/Tv";
+import { Xray } from "./Xray";
+import { ProfilePanel } from "./ProfilePanel";
 import { Controls, TableView, Ticker, Timeline } from "./panels";
 
 function useEngine(data: DemoData | null) {
@@ -25,19 +27,20 @@ function useEngine(data: DemoData | null) {
       if (e.data.type === "ready") { ready.current = true; return; }
       if (e.data.reqId === req.current) setDecisions(e.data.emitted, e.data.log);
     };
-    wk.postMessage({ type: "init", ch1: data.ch1, ch2: data.ch2, table: data.table, profile: PROFILE, context: CONTEXT } satisfies ToWorker);
+    wk.postMessage({ type: "init", ch1: data.ch1, ch2: data.ch2, table: data.table, profile: useScene.getState().profile, context: CONTEXT } satisfies ToWorker);
     return () => { wk.terminate(); worker.current = null; ready.current = false; };
   }, [data, setDecisions]);
   const mode = useScene((s) => s.mode);
   const watchLog = useScene((s) => s.watchLog);
+  const profile = useScene((s) => s.profile);
   const sec = Math.floor(w);
   // a new mode or watch history re-runs the night from 0 so the replay stays deterministic
   useEffect(() => {
-    if (worker.current) worker.current.postMessage({ type: "config", mode, watchLog } satisfies ToWorker);
-  }, [mode, watchLog, data]);
+    if (worker.current) worker.current.postMessage({ type: "config", mode, watchLog, profile } satisfies ToWorker);
+  }, [mode, watchLog, profile, data]);
   useEffect(() => {
     if (worker.current) worker.current.postMessage({ type: "seek", w: sec, reqId: ++req.current } satisfies ToWorker);
-  }, [sec, data, mode, watchLog]);
+  }, [sec, data, mode, watchLog, profile]);
 }
 
 function useClock() {
@@ -75,12 +78,14 @@ export function Scene() {
           <Ticker data={data} />
           <Timeline data={data} alerts={shown} />
           <Controls />
+          <Xray />
         </section>
       </ErrorBoundary>
       <ErrorBoundary label="Phone">
         <aside aria-label="Phone and table" className="order-1 lg:order-2 space-y-4">
           <Phone data={data} />
           <div className="rounded-[var(--r-card)] bg-surface p-3"><TableView data={data} /></div>
+          <ProfilePanel />
         </aside>
       </ErrorBoundary>
     </div>

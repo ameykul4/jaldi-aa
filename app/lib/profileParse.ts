@@ -14,16 +14,19 @@ export type ParsedProfile = z.infer<typeof profileOutSchema>;
 export const MAX_INPUT = 280;
 
 /** Deterministic keyword fallback. Also the reference the LLM path is compared against in the eval set. */
-export function parseProfileRules(text: string): ParsedProfile {
+export function parseProfileRules(text: string, known: readonly string[] = TEAMS_KNOWN): ParsedProfile {
   const t = text.slice(0, MAX_INPUT);
   const low = t.toLowerCase();
-  const found = TEAMS_KNOWN.filter((n) => low.includes(n.toLowerCase()));
+  const found = known.filter((n) => low.includes(n.toLowerCase()));
   const hateWords = /\b(hate|can't stand|cant stand|rival|against|want .* to lose|hope .* lose)\b/;
   const entities: ParsedProfile["entities"] = [];
   for (const n of found) {
     const i = low.indexOf(n.toLowerCase());
-    const before = low.slice(Math.max(0, i - 45), i + n.length + 12);
-    const negative = hateWords.test(before) && !/\b(my|support|love|follow|fan of)\b/.test(before.slice(-30));
+    // the clause up to this team (after the last comma/full stop/"but"), so "Germany fan, hate Spain" does not make Germany a rival
+    const clauseStart = Math.max(low.lastIndexOf(",", i), low.lastIndexOf(".", i), low.lastIndexOf(" but ", i), 0);
+    const before = low.slice(clauseStart, i + n.length);
+    const rivalAfter = /^\s*(is|are)?\s*(my |our )?(rivals?|enem(y|ies)|nemesis)\b/.test(low.slice(i + n.length, i + n.length + 24));
+    const negative = (hateWords.test(before) && !/\b(my|support|love|follow|fan of)\b/.test(before.slice(-30))) || rivalAfter;
     entities.push({ type: "team", name: n, weight: negative ? 0.8 : /\b(also|and also|like|a bit)\b/.test(before) ? 0.6 : 1, polarity: negative ? -1 : 1 });
   }
   const followed = entities.filter((e) => e.polarity === 1).map((e) => e.name);
@@ -32,7 +35,7 @@ export function parseProfileRules(text: string): ParsedProfile {
   const biggest = /\b(only the biggest|only huge|only the huge|only critical|only the critical|only emergencies)\b/.test(low);
   const noVoice = /\b(no voice|no sound|silent|mute|quiet)\b/.test(low);
   const wake = (low.match(/wake me (?:up )?(?:for|if|when) ([a-z ]+)/)?.[1] ?? "").trim();
-  const wakeList = TEAMS_KNOWN.filter((n) => wake.includes(n.toLowerCase()));
+  const wakeList = known.filter((n) => wake.includes(n.toLowerCase()));
   const nMatch = low.match(/\b(?:at most|max(?:imum)?|no more than|only)\s+(\d)\s*(?:alerts?|pings?|times?|notifications?)/);
   const per = nMatch ? Math.min(6, Math.max(1, Number(nMatch[1]))) : few ? 2 : 3;
   return {

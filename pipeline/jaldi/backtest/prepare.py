@@ -10,11 +10,9 @@ import json
 from concurrent.futures import ProcessPoolExecutor
 from typing import Any
 
-import numpy as np
 import pandas as pd
 
 from jaldi.export.demo import match_timeline
-from jaldi.models.train import fold_assign
 from jaldi.signals.timeline import ROOT
 from jaldi.table.sim import TableSim
 from jaldi.table.standings import standings

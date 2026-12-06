@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- evidence script reads untyped JSON */
 // CR-1 B1: lists the real-moment deep links for the human to spot-check, using the app's own mapping code.
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";

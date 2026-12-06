@@ -1,0 +1,9 @@
+{
+ "source": "template",
+ "flavour": {
+  "act0": "Two games kick off at the same time. Your team is in one of them, and their fate depends on both.",
+  "act1": "The phone buzzes after the fact, and it tells you the score before you have seen it.",
+  "act2": "Jaldi Aa stays quiet until something is about to matter to you, then points at the right screen.",
+  "act3": "Claims here are relative and measured on matches the model never saw."
+ }
+}

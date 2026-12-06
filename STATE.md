@@ -22,9 +22,9 @@
 | 9 | App shell & scene | ✅ done (TV and phone are placeholders until Slices 10–11) | 2026-12-06 | slice-9 |
 | 10 | 3D data-broadcast TV | ✅ done (fps measured on a laptop only) | 2026-12-06 | slice-10 |
 | 11 | Phone & alerts | ✅ done (CH2 real-moment link disabled until human verifies FIFA+ URL) | 2026-12-06 | slice-11 |
-| 12 | LLM services | ⬜ | | |
-| 13 | Story mode (Acts 0–3) | ⬜ | | |
-| 14 | Sandbox & secondary features | ⬜ | | |
+| 12 | LLM services | ✅ done on fallbacks (Groq key expired: LLM path untested; rules/template path evaluated) | 2026-12-06 | slice-12 |
+| 13 | Story mode (Acts 0–3) | ✅ done (checked in a real browser) | 2026-12-06 | slice-13 |
+| 14 | Sandbox & secondary features | ✅ done (voice input untested in a real browser: headless has no mic) | 2026-12-06 | slice-14 |
 | 15 | Quality: tests, perf, a11y | ⬜ | | |
 | 16 | Deploy | ⬜ | | |
 | 17 | README, diagrams, video, note, submission | ⬜ | | |
@@ -137,6 +137,7 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 *(Every future on-the-spot change goes here first, quoting the request.)*
 
 ---
+| 2026-12-06 | CR-1 phase B1 + D1/D2/D3 build: (B1) `app/scripts/check_links.mts` prints the real-moment links from the app's own code: goals 11' → t=791, 47' → t=3169, 50' → t=3315 (second half = p2_start 3011 + period time − 10 s; the 11' link is first-half start offset + 660.5 − 10); a free kick that was never taken gets no link. **Human to spot-check these three.** (D1) Preferences box with Web Speech voice input (hidden if unsupported), rule-parse fallback, `/api/profile-parse` source shown ('read by rules' vs 'read by the language model'); rule parser fixed so 'Germany fan, hate Spain' no longer marks Germany a rival (clause-scoped hate words; evals 18→20/22); `/api/why` wired into the Why sheet and X-ray with the local template as fallback; story flavour generator `app/scripts/gen-story-texts.mts` + prompt `story.v1` (key expired, so `story_texts.json` is source=template). (D2) Story Acts 0–3 checked in a real browser against the engine and backtest.json. (D3) X-ray panel (bid vs price bars, held-back reason, Why), learning loop (Worth it / Too much / Call me more → `updateMultiplier` → profile.priceMultiplier → worker replay; effect shown), sandbox page `/sandbox`: 9 real PL games from the final day 2015/16 on the main thread (whole-night recompute ≈0.3 s), who-you-are controls (team, mode, source, DND, tiers, budget, cricket follow), cricket-lite channel with rule triggers only (milestone_near, last_over_close, within_one_hit) and a cross-sport alert. Disclosures: cricket ball times are synthetic (Cricsheet has none) and the chase is shifted by `CRICKET_SHIFT_S` = 1400 s so its closing overs overlap the football; cricket heat counts from over 17 only (earlier version fired 'peak' alerts at ball 1 because chase heat starts high); PL table stake bands are illustrative; sandbox goal_now alerts have no table-swing term. | CR-1 | Assistant | app/components/{Xray,ProfilePanel,sandbox/Sandbox}.tsx, app/lib/{sandbox,useWhy,store,profileParse}.ts, app/scripts/{check_links,check_sandbox,check_slice14,check_story,gen-story-texts}, pipeline report/ruff fixes |
 
 ## 5. Numbers registry (computed only)
 
@@ -197,13 +198,14 @@ Legend: ⬜ not started · 🟨 in progress · ✅ done · ⛔ blocked
 | Test, multi-game persona: Jaldi | precision 0.963 (CI 0.909 to 1.000), recall before screen 0.379, recall in advance 0.021 | same | cr1 | 2026-12-06 |
 | Night-owl persona (watching own match) | 0 alerts (stay rule); metrics are empty, not good | same | cr1 | 2026-12-06 |
 | Demo night, busy Japan fan (OTT) | 4 alerts: 3 JPN-ESP goal 'now' alerts (T3, T2, T2) + 1 table-swing alert for the CRC-GER goal at 5112 s (T1); 27 set pieces, 0 high-stakes | `packages/engine/scripts/demo_night.ts` | cr1 | 2026-12-06 |
-| LLM evals, rules/template path (no valid key yet) | profile parse 18/22 pass; spoiler rule guard 19/22 correct (0 missed outcomes, 3 conservative false alarms); why-template safe 18/18; LLM path not run (Groq key expired) | `app/scripts/run-evals.mts` (app/evals/results.json) | cr1 | 2026-12-06 |
+| LLM evals, rules/template path (no valid key yet) | profile parse 20/22 pass (rules; 18/22 before the clause-scoped rival fix of 2026-12-06); spoiler rule guard 19/22 correct (0 missed outcomes, 3 conservative false alarms); why-template safe 18/18; LLM path not run (Groq key expired) | `app/scripts/run-evals.mts` (app/evals/results.json) | cr1 | 2026-12-06 |
 | Raw data on disk | 5.1 GB | `du -sh pipeline/data/raw` | slice-1 | 2026-12-06 |
 | Validation (150 matches): Jaldi calibrated vs every-event | alerts/match 2.62 vs 6.20; precision 0.130 vs 0.024; recall 0.081 vs 0.044 | `scripts/backtest.ts calibrate` | slice-7 | 2026-12-06 |
 | Test, 14 nights, office persona: Jaldi vs every-event | alerts/match 2.51 vs 2.61; precision 0.039 vs 0.021; recall 0.065 vs 0.043; outcome-revealing 0 vs 0.808 | `scripts/backtest.ts test` (CIs in pipeline/reports/07_backtest.md) | slice-7 | 2026-12-06 |
 | Test, multi-game persona: Jaldi vs every-event | precision 0.059 vs 0.021; recall 0.040 vs 0.048 | same | slice-7 | 2026-12-06 |
 
 ---
+| Sandbox night, Arsenal + Gujarat Titans fan, busy, OTT (real PL final day + cricket-lite) | 5 alerts (T1 2, T2 2, T3 1); 3 without the cricket follow; 0 with DND; after one 'Too much' tap (price ×1.15) 4 alerts | `app/scripts/check_sandbox.mts`, `app/scripts/check_slice14.mjs` | cr1 | 2026-12-06 |
 
 ## 6. Sources (for README / note / claims)
 

@@ -6,23 +6,11 @@
  "n_profile": 22,
  "n_spoiler": 22,
  "profile_rules": {
-  "pass": 18,
+  "pass": 20,
   "total": 22,
   "failed": [
    {
-    "id": "p09",
-    "fails": [
-     "polarity"
-    ]
-   },
-   {
     "id": "p11",
-    "fails": [
-     "polarity"
-    ]
-   },
-   {
-    "id": "p17",
     "fails": [
      "polarity"
     ]
